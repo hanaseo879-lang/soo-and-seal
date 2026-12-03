@@ -1,0 +1,9 @@
+art-16-skateboard
+art-17-coffee-laptop
+art-18-gaming
+art-19-selfie-street
+art-20-bicycle
+art-child-prince
+art-child-princess
+art-child-scholar
+art-child-modern
