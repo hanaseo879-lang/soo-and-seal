@@ -18,39 +18,47 @@ const BRAND = {
 
 /* ───────────── 2. DATA ───────────── */
 /* 실제로 완성된 초상화 15점만 라이브에 노출한다.
-   Child · Baby 를 골라도 같은 초상화가 그대로 보이고, 호칭만 세자·옹주처럼
-   아이용으로 바뀐다(그림은 업로드한 아이 사진의 얼굴로 다시 그려진다).
+   Child · Baby(0–11)에는 전용 아이 초상화 4점(세자·옹주·꼬마 선비·현대 믹스 아이)을
+   따로 가지고 있다. childArt 가 붙은 캐릭터만 Child 목록에 남기고, 나이대를 바꾸면
+   그림도 그 캐릭터의 아이 그림으로 바뀐다 — 어른 그림이 아이 자리에 뜨는 일은 없다.
    단, 성인 전용 컨셉(ageOnly:'adult')은 Child · Baby / Youth · Teen 목록에서
    아예 숨긴다 — 기생(Royal Muse)처럼 아동에게 오해를 살 수 있는 컨셉과
    스포츠카 운전(Sunset King)처럼 어린이에게 부자연스러운 장면. */
 const CHARACTERS = [
-  { id:'king',       art:'art-01-king',       cat:'classic', tone:'dark',  labels:{ adult:['King','왕'],                youth:['Young King','젊은 왕'],        child:['Crown Prince','세자'] } },
-  { id:'queen',      art:'art-02-queen',      cat:'classic', tone:'dark',  labels:{ adult:['Queen','중전'],              youth:['Young Queen','젊은 중전'],     child:['Royal Princess','옹주'] } },
+  { id:'king',       art:'art-01-king',       childArt:'art-child-prince',   cat:'classic', tone:'dark',  labels:{ adult:['King','왕'],                youth:['Young King','젊은 왕'],        child:['Crown Prince','세자'] } },
+  { id:'queen',      art:'art-02-queen',      childArt:'art-child-princess', cat:'classic', tone:'dark',  labels:{ adult:['Queen','중전'],              youth:['Young Queen','젊은 중전'],     child:['Royal Princess','옹주'] } },
   { id:'general',    art:'art-03-general',    cat:'classic', tone:'light', labels:{ adult:['Admiral','이순신'],           youth:['Young Admiral','젊은 장군'],   child:['Little General','꼬마 장군'] } },
   { id:'kpop',       art:'art-04-kpop',       cat:'classic', tone:'light', labels:{ adult:['K-Pop Fusion','퓨전 한복'],    youth:['K-Pop Idol','아이돌'],         child:['K-Pop Star','꼬마 스타'] } },
   { id:'gisaeng',    art:'art-05-gisaeng',    cat:'classic', tone:'dark',  ageOnly:['adult'], labels:{ adult:['Royal Muse','기생'],           youth:['Young Muse','젊은 예인'],      child:['Little Dancer','꼬마 예인'] } },
   { id:'noble-lady', art:'art-06-noble-lady', cat:'classic', tone:'dark',  labels:{ adult:['Noble Lady','아씨'],           youth:['Young Lady','아가씨'],         child:['Little Lady','꼬마 아씨'] } },
   { id:'blacksmith', art:'art-07-blacksmith', cat:'classic', tone:'light', labels:{ adult:['Master Blacksmith','대장장이'], youth:['Apprentice Smith','도제'],     child:['Little Smith','꼬마 장인'] } },
-  { id:'scholar',    art:'art-08-scholar',    cat:'classic', tone:'dark',  labels:{ adult:['Noble Scholar','선비'],        youth:['Young Scholar','젊은 선비'],   child:['Little Scholar','꼬마 선비'] } },
+  { id:'scholar',    art:'art-08-scholar',    childArt:'art-child-scholar',  cat:'classic', tone:'dark',  labels:{ adult:['Noble Scholar','선비'],        youth:['Young Scholar','젊은 선비'],   child:['Little Scholar','꼬마 선비'] } },
   { id:'physician',  art:'art-09-physician',  cat:'classic', tone:'dark',  labels:{ adult:['Royal Physician','의녀'],      youth:['Young Healer','젊은 의녀'],    child:['Little Healer','꼬마 의녀'] } },
   { id:'warrior',    art:'art-10-warrior',    cat:'classic', tone:'light', labels:{ adult:['Royal Sword Master','암행어사'], youth:['Young Guardian','젊은 무사'], child:['Little Guardian','꼬마 무사'] } },
   { id:'smartphone', art:'art-11-smartphone', cat:'modern', tone:'dark', badge:'Modern Mix', labels:{ adult:['Cafe King','카페 왕'],       youth:['Cafe Prince','카페 세자'],    child:['Phone Prince','꼬마 왕'] } },
   { id:'beach',      art:'art-12-beach-sunglasses', cat:'modern', tone:'dark', badge:'Modern Mix', labels:{ adult:['Beach Muse','해변 아씨'], youth:['Sunny Muse','햇살 아가씨'], child:['Beach Girl','꼬마 해변'] } },
   { id:'subway',     art:'art-13-subway',     cat:'modern', tone:'dark', badge:'Modern Mix', labels:{ adult:['Commute Scholar','출근 선비'], youth:['Subway Scholar','지하철 선비'], child:['Platform Kid','꼬마 지하철'] } },
-  { id:'headset',    art:'art-14-headset',    cat:'modern', tone:'dark', badge:'Modern Mix', labels:{ adult:['Music Muse','음악 아씨'], youth:['Playlist Muse','플레이리스트'], child:['Little Listener','꼬마 음악'] } },
+  { id:'headset',    art:'art-14-headset',    childArt:'art-child-modern',   cat:'modern', tone:'dark', badge:'Modern Mix', labels:{ adult:['Music Muse','음악 아씨'], youth:['Playlist Muse','플레이리스트'], child:['Modern Kid','꼬마 믹스'] } },
   { id:'sportscar',  art:'art-15-sportscar',  cat:'modern', tone:'light', ageOnly:['adult'], badge:'Modern Mix', labels:{ adult:['Sunset King','드라이브 왕'], youth:['Coastal King','해안 왕'], child:['Little Driver','꼬마 드라이버'] } }
 ];
 
-const ART_FOR = (c) => c.art;
+/* 나이대에 맞는 그림 파일 — Child 에서는 그 캐릭터의 아이 그림(childArt)이 있으면 그것을 쓴다. */
+const ART_FOR = (c, age = 'adult') => (age === 'child' && c.childArt) ? c.childArt : c.art;
 
 /* ── 나이대 오픈 스위치 ──────────────────────────────────────────────
-   Child · Baby(0–11)는 아이 초상화(세자·옹주 그림)가 아직 준비 중이라
-   지금은 버튼을 숨기고 Adult · Youth 만 보여준다.
-   아이 그림이 들어오면 이 값을 true 로 바꾸면 버튼이 다시 나타난다. */
-const CHILD_AGE_ENABLED = false;
+   아이 초상화 4점(세자·옹주·꼬마 선비·현대 믹스 아이)이 들어왔으므로
+   Child · Baby(0–11) 버튼을 다시 연다. */
+const CHILD_AGE_ENABLED = true;
 
-/* 나이대별 노출 규칙 — 성인 전용 컨셉은 다른 나이대 목록에 올리지 않는다. */
-const charAllowed = (c, age) => !c.ageOnly || c.ageOnly.includes(age);
+/* 나이대별 노출 규칙
+   ① 성인 전용 컨셉은 다른 나이대 목록에 올리지 않는다.
+   ② Child 에서는 아이 그림(childArt)이 있는 캐릭터만 보여준다 —
+      아이를 골랐는데 어른 그림이 뜨는 일이 없도록. */
+const charAllowed = (c, age) => {
+  if (c.ageOnly && !c.ageOnly.includes(age)) return false;
+  if (age === 'child' && !c.childArt) return false;
+  return true;
+};
 const charsForAge = (age = state.age) => CHARACTERS.filter(c => charAllowed(c, age));
 const gridCharsFor = (age = state.age, cat = state.charCat) => {
   const list = charsForAge(age);
@@ -516,6 +524,7 @@ const el = {
   charGrid: $('#charGrid'),
   charFilter: $('#charFilter'),
   charAgeNote: $('#charAgeNote'),
+  charIntro: $('#charIntro'),
   ageChips: $('#ageChips'),
   portraitPkgs: $('#portraitPkgs'),
   calliPkgs: $('#calliPkgs'),
@@ -646,12 +655,24 @@ function renderCharacters() {
       if (small) small.textContent = String(n);
     });
   }
+  if (el.charIntro) {
+    const n = charsForAge(state.age).length;
+    const classic = gridCharsFor(state.age, 'classic').length;
+    const modern = gridCharsFor(state.age, 'modern').length;
+    el.charIntro.textContent = state.age === 'child'
+      ? `${n} figures painted for children — Crown Prince · Royal Princess · Little Scholar · Modern Kid. Each is painted around your own child's face.`
+      : `${n} figures — ${classic} from the Joseon archive, ${modern} modern mix-and-match. Each is painted around your own face.`;
+  }
   if (el.charAgeNote) {
     const hidden = CHARACTERS.filter(c => !charAllowed(c, state.age));
-    el.charAgeNote.hidden = hidden.length === 0;
-    el.charAgeNote.textContent = hidden.length
-      ? `${hidden.map(c => c.labels.adult[0]).join(' · ')} ${hidden.length > 1 ? 'are' : 'is'} adult-only and hidden for ${AGE_NAME[state.age]}.`
-      : '';
+    let note = '';
+    if (state.age === 'child') {
+      note = 'Only the four figures painted with a child costume are shown for Child · Baby. Switch to Adult or Youth · Teen for the other eleven.';
+    } else if (hidden.length) {
+      note = `${hidden.map(c => c.labels.adult[0]).join(' · ')} ${hidden.length > 1 ? 'are' : 'is'} adult-only and hidden for ${AGE_NAME[state.age]}.`;
+    }
+    el.charAgeNote.hidden = !note;
+    el.charAgeNote.textContent = note;
   }
 }
 

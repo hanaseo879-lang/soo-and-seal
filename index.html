@@ -157,7 +157,7 @@
             <div class="chips" id="ageChips" role="radiogroup" aria-label="Subject age">
               <button class="chip is-active" data-age="adult" role="radio" aria-checked="true">Adult<small>Grown-up</small></button>
               <button class="chip" data-age="youth" role="radio" aria-checked="false">Youth · Teen<small>12–19</small></button>
-              <!-- Child · Baby (0–11): 아이 초상화가 준비될 때까지 숨김. app.js 의 CHILD_AGE_ENABLED = true 로 다시 켠다. -->
+              <!-- Child · Baby (0–11): 전용 아이 초상화 4점(세자·옹주·꼬마 선비·현대 믹스)으로 열려 있다. app.js 의 CHILD_AGE_ENABLED 스위치로 켜고 끈다. -->
               <button class="chip" data-age="child" role="radio" aria-checked="false">Child · Baby<small>0–11</small></button>
             </div>
           </section>
@@ -165,7 +165,7 @@
           <section class="field-group">
             <header class="field-head">
               <span class="step">03</span>
-              <div><h3>Choose a character</h3><p>Fifteen figures — ten from the Joseon archive, five modern mix-and-match. Each is painted around your own face.</p></div>
+              <div><h3>Choose a character</h3><p id="charIntro">Fifteen figures — ten from the Joseon archive, five modern mix-and-match. Each is painted around your own face.</p></div>
             </header>
             <div class="char-filter" id="charFilter" role="radiogroup" aria-label="Character collection">
               <button type="button" class="fchip is-active" data-char-cat="all" role="radio" aria-checked="true">All <small>15</small></button>
