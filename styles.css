@@ -283,8 +283,8 @@ h2 em{font-style:italic}
 .upload-meta{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
 .upload-meta b{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .upload-meta span{font-size:10.5px;color:var(--muted)}
-.upload-meta .ok{display:flex;align-items:center;gap:5px;color:var(--ink-2);letter-spacing:.02em}
-.upload-meta .ok svg{width:12px;height:12px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round}
+.upload-meta .ok{display:flex;align-items:flex-start;gap:5px;color:var(--ink-2);letter-spacing:.02em}
+.upload-meta .ok svg{width:12px;height:12px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;margin-top:3px;flex:none}
 .upload-tools{display:flex;gap:6px}
 .icon-btn{
   width:34px;height:34px;display:grid;place-items:center;background:var(--paper);
@@ -744,6 +744,8 @@ h2 em{font-style:italic}
   .name-out-kr{font-size:21px}
   .preview-wrap{padding:14px}
   .preview-note{min-height:0}
+  .ref-photo{width:52px;padding:3px}
+  .ref-photo img{height:46px}
   .craft{padding:72px 0}
   .craft-steps h3{font-size:22px}
   .craft-images{margin-top:28px}
