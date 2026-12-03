@@ -17,40 +17,28 @@ const BRAND = {
 };
 
 /* ───────────── 2. DATA ───────────── */
-/* kid: Child · Baby 를 고르면 이 초상화로 바뀐다.
-   prince(왕·장군 계열) · princess(중전·아씨·기생·의녀 계열) ·
-   scholar(선비·대장장이·암행어사 계열) · modern(현대 믹스매치 계열) */
-const CHILD_ART = {
-  prince:   'art-child-prince',
-  princess: 'art-child-princess',
-  scholar:  'art-child-scholar',
-  modern:   'art-child-modern'
-};
-
+/* 실제로 완성된 초상화 15점만 라이브에 노출한다.
+   Child · Baby 를 골라도 같은 초상화가 그대로 보이고, 호칭만 세자·옹주처럼
+   아이용으로 바뀐다(그림은 업로드한 아이 사진의 얼굴로 다시 그려진다). */
 const CHARACTERS = [
-  { id:'king',       art:'art-01-king',       cat:'classic', tone:'dark',  kid:'prince',   labels:{ adult:['King','왕'],                youth:['Young King','젊은 왕'],        child:['Crown Prince','세자'] } },
-  { id:'queen',      art:'art-02-queen',      cat:'classic', tone:'dark',  kid:'princess', labels:{ adult:['Queen','중전'],              youth:['Young Queen','젊은 중전'],     child:['Royal Princess','옹주'] } },
-  { id:'general',    art:'art-03-general',    cat:'classic', tone:'light', kid:'prince',   labels:{ adult:['Admiral','이순신'],           youth:['Young Admiral','젊은 장군'],   child:['Little General','꼬마 장군'] } },
-  { id:'kpop',       art:'art-04-kpop',       cat:'classic', tone:'light', kid:'princess', labels:{ adult:['K-Pop Fusion','퓨전 한복'],    youth:['K-Pop Idol','아이돌'],         child:['K-Pop Star','꼬마 스타'] } },
-  { id:'gisaeng',    art:'art-05-gisaeng',    cat:'classic', tone:'dark',  kid:'princess', labels:{ adult:['Royal Muse','기생'],           youth:['Young Muse','젊은 예인'],      child:['Little Dancer','꼬마 예인'] } },
-  { id:'noble-lady', art:'art-06-noble-lady', cat:'classic', tone:'dark',  kid:'princess', labels:{ adult:['Noble Lady','아씨'],           youth:['Young Lady','아가씨'],         child:['Little Lady','꼬마 아씨'] } },
-  { id:'blacksmith', art:'art-07-blacksmith', cat:'classic', tone:'light', kid:'scholar',  labels:{ adult:['Master Blacksmith','대장장이'], youth:['Apprentice Smith','도제'],     child:['Little Smith','꼬마 장인'] } },
-  { id:'scholar',    art:'art-08-scholar',    cat:'classic', tone:'dark',  kid:'scholar',  labels:{ adult:['Noble Scholar','선비'],        youth:['Young Scholar','젊은 선비'],   child:['Little Scholar','꼬마 선비'] } },
-  { id:'physician',  art:'art-09-physician',  cat:'classic', tone:'dark',  kid:'princess', labels:{ adult:['Royal Physician','의녀'],      youth:['Young Healer','젊은 의녀'],    child:['Little Healer','꼬마 의녀'] } },
-  { id:'warrior',    art:'art-10-warrior',    cat:'classic', tone:'light', kid:'scholar',  labels:{ adult:['Royal Sword Master','암행어사'], youth:['Young Guardian','젊은 무사'], child:['Little Guardian','꼬마 무사'] } },
-  { id:'smartphone', art:'art-11-smartphone', cat:'modern', tone:'dark', badge:'Modern Mix', kid:'modern', labels:{ adult:['Cafe King','카페 왕'],       youth:['Cafe Prince','카페 세자'],    child:['Phone Prince','꼬마 왕'] } },
-  { id:'beach',      art:'art-12-beach-sunglasses', cat:'modern', tone:'dark', badge:'Modern Mix', kid:'modern', labels:{ adult:['Beach Muse','해변 아씨'], youth:['Sunny Muse','햇살 아가씨'], child:['Beach Girl','꼬마 해변'] } },
-  { id:'subway',     art:'art-13-subway',     cat:'modern', tone:'dark', badge:'Modern Mix', kid:'modern', labels:{ adult:['Commute Scholar','출근 선비'], youth:['Subway Scholar','지하철 선비'], child:['Platform Kid','꼬마 지하철'] } },
-  { id:'headset',    art:'art-14-headset',    cat:'modern', tone:'dark', badge:'Modern Mix', kid:'modern', labels:{ adult:['Music Muse','음악 아씨'], youth:['Playlist Muse','플레이리스트'], child:['Little Listener','꼬마 음악'] } },
-  { id:'sportscar',  art:'art-15-sportscar',  cat:'modern', tone:'light', badge:'Modern Mix', kid:'modern', labels:{ adult:['Sunset King','드라이브 왕'], youth:['Coastal King','해안 왕'], child:['Little Driver','꼬마 드라이버'] } },
-  { id:'skateboard', art:'art-16-skateboard', cat:'modern', tone:'light', badge:'Modern Mix', kid:'modern', labels:{ adult:['Skate Scholar','스케이트 선비'], youth:['Skater Teen','스케이터'], child:['Little Skater','꼬마 스케이터'] } },
-  { id:'coffee',     art:'art-17-coffee-laptop', cat:'modern', tone:'light', badge:'Modern Mix', kid:'modern', labels:{ adult:['Laptop Muse','노트북 아씨'], youth:['Cafe Teen','카페 아가씨'], child:['Little Barista','꼬마 바리스타'] } },
-  { id:'gaming',     art:'art-18-gaming',     cat:'modern', tone:'dark', badge:'Modern Mix', kid:'modern', labels:{ adult:['Gamer King','게임 왕'], youth:['Game Prince','게임 세자'], child:['Little Gamer','꼬마 게이머'] } },
-  { id:'selfie',     art:'art-19-selfie-street', cat:'modern', tone:'light', badge:'Modern Mix', kid:'modern', labels:{ adult:['Street Selfie','셀피 스타'], youth:['Street Muse','거리 아가씨'], child:['Selfie Kid','꼬마 셀피'] } },
-  { id:'bicycle',    art:'art-20-bicycle',    cat:'modern', tone:'light', badge:'Modern Mix', kid:'modern', labels:{ adult:['Han River Rider','한강 라이더'], youth:['River Rider','강변 라이더'], child:['Bike Kid','꼬마 자전거'] } }
+  { id:'king',       art:'art-01-king',       cat:'classic', tone:'dark',  labels:{ adult:['King','왕'],                youth:['Young King','젊은 왕'],        child:['Crown Prince','세자'] } },
+  { id:'queen',      art:'art-02-queen',      cat:'classic', tone:'dark',  labels:{ adult:['Queen','중전'],              youth:['Young Queen','젊은 중전'],     child:['Royal Princess','옹주'] } },
+  { id:'general',    art:'art-03-general',    cat:'classic', tone:'light', labels:{ adult:['Admiral','이순신'],           youth:['Young Admiral','젊은 장군'],   child:['Little General','꼬마 장군'] } },
+  { id:'kpop',       art:'art-04-kpop',       cat:'classic', tone:'light', labels:{ adult:['K-Pop Fusion','퓨전 한복'],    youth:['K-Pop Idol','아이돌'],         child:['K-Pop Star','꼬마 스타'] } },
+  { id:'gisaeng',    art:'art-05-gisaeng',    cat:'classic', tone:'dark',  labels:{ adult:['Royal Muse','기생'],           youth:['Young Muse','젊은 예인'],      child:['Little Dancer','꼬마 예인'] } },
+  { id:'noble-lady', art:'art-06-noble-lady', cat:'classic', tone:'dark',  labels:{ adult:['Noble Lady','아씨'],           youth:['Young Lady','아가씨'],         child:['Little Lady','꼬마 아씨'] } },
+  { id:'blacksmith', art:'art-07-blacksmith', cat:'classic', tone:'light', labels:{ adult:['Master Blacksmith','대장장이'], youth:['Apprentice Smith','도제'],     child:['Little Smith','꼬마 장인'] } },
+  { id:'scholar',    art:'art-08-scholar',    cat:'classic', tone:'dark',  labels:{ adult:['Noble Scholar','선비'],        youth:['Young Scholar','젊은 선비'],   child:['Little Scholar','꼬마 선비'] } },
+  { id:'physician',  art:'art-09-physician',  cat:'classic', tone:'dark',  labels:{ adult:['Royal Physician','의녀'],      youth:['Young Healer','젊은 의녀'],    child:['Little Healer','꼬마 의녀'] } },
+  { id:'warrior',    art:'art-10-warrior',    cat:'classic', tone:'light', labels:{ adult:['Royal Sword Master','암행어사'], youth:['Young Guardian','젊은 무사'], child:['Little Guardian','꼬마 무사'] } },
+  { id:'smartphone', art:'art-11-smartphone', cat:'modern', tone:'dark', badge:'Modern Mix', labels:{ adult:['Cafe King','카페 왕'],       youth:['Cafe Prince','카페 세자'],    child:['Phone Prince','꼬마 왕'] } },
+  { id:'beach',      art:'art-12-beach-sunglasses', cat:'modern', tone:'dark', badge:'Modern Mix', labels:{ adult:['Beach Muse','해변 아씨'], youth:['Sunny Muse','햇살 아가씨'], child:['Beach Girl','꼬마 해변'] } },
+  { id:'subway',     art:'art-13-subway',     cat:'modern', tone:'dark', badge:'Modern Mix', labels:{ adult:['Commute Scholar','출근 선비'], youth:['Subway Scholar','지하철 선비'], child:['Platform Kid','꼬마 지하철'] } },
+  { id:'headset',    art:'art-14-headset',    cat:'modern', tone:'dark', badge:'Modern Mix', labels:{ adult:['Music Muse','음악 아씨'], youth:['Playlist Muse','플레이리스트'], child:['Little Listener','꼬마 음악'] } },
+  { id:'sportscar',  art:'art-15-sportscar',  cat:'modern', tone:'light', badge:'Modern Mix', labels:{ adult:['Sunset King','드라이브 왕'], youth:['Coastal King','해안 왕'], child:['Little Driver','꼬마 드라이버'] } }
 ];
 
-const ART_FOR = (c, age) => (age === 'child' && c.kid ? CHILD_ART[c.kid] : c.art);
+const ART_FOR = (c) => c.art;
 
 const CHAR_CATS = [
   { id:'all',     name:'All',               n:CHARACTERS.length },
@@ -107,106 +95,102 @@ const SCRIPTS = [
   { id:'classic', name:'Classic', font:'var(--kmyeongjo)' }
 ];
 
-const SEALS = [
-  { id:'ancient', name:'Ancient Seal', ko:'고대 전서 · 상형 문양' },
-  { id:'carved',  name:'Carved Jade',  ko:'음각 백문' },
-  { id:'circle',  name:'Round Bronze', ko:'원형 동인' },
-  { id:'oval',    name:'Tall Oval',    ko:'장방 타원인' }
+/* ── 낙관 문양 6종 ─────────────────────────────────────────
+   이름을 넣던 자리 도장을 한국 전통 문양(백문)으로 바꿨다 —
+   Royal Crest(용) · 연꽃 · 매화 · 태극 · 학 · 구름문.
+   모두 인라인 SVG로 그려 어떤 크기에서도 또렷하다. */
+const SEAL_PATTERNS = [
+  { id:'dragon', name:'Royal Crest',  ko:'용 · 왕실 문장' },
+  { id:'lotus',  name:'Lotus',        ko:'연꽃' },
+  { id:'plum',   name:'Plum Blossom', ko:'매화' },
+  { id:'taeguk', name:'Taeguk',       ko:'태극' },
+  { id:'crane',  name:'Crane',        ko:'학' },
+  { id:'cloud',  name:'Cloud Scroll', ko:'구름문' }
 ];
 
-/* ── 도장 아트 ────────────────────────────────────────────
-   고대 전서풍 글씨 + 회문(雷紋) 모서리 + 이중 인장 테, 돌도장을 찍은 질감.
-   모두 인라인 SVG로 그려 어떤 크기에서도 또렷하다.
-   ──────────────────────────────────────────────────────── */
-const SEAL_INK = '#A32B21';
-const SEAL_PAPER = '#FBF0E1';
-const SEAL_RATIO = { 1: 1, 2: 1.16, 3: 1.46, 4: 1.72 };
-let sealUid = 0;
+const SEAL_INK = '#9E2B22';
+const SEAL_PAPER = '#FBF5EC';
 
-function sealCorner(x, y, s, rot, color, sw) {
-  const k = s / 20;
-  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${k.toFixed(4)})">` +
-    `<path d="M0 0 H20 V8 H8 V16 H14" fill="none" stroke="${color}" ` +
-    `stroke-width="${(sw / k).toFixed(3)}" stroke-linecap="square" stroke-linejoin="miter"/></g>`;
-}
-
-function sealGlyphs(chars, cx, top, bottom, color) {
-  const list = Array.from(chars || '이').slice(0, 4);
-  const n = Math.max(1, list.length);
-  const cell = (bottom - top) / n;
-  const fs = cell * 0.96;
-  return list.map((ch, i) => {
-    const cy = top + cell * (i + 0.5);
-    return `<text x="${cx.toFixed(2)}" y="${cy.toFixed(2)}" text-anchor="middle" dominant-baseline="central" ` +
-      `font-family="K-Gugi", serif" font-size="${fs.toFixed(2)}" fill="${color}" stroke="${color}" ` +
-      `stroke-width="${(fs * 0.055).toFixed(2)}" stroke-linejoin="round" paint-order="stroke" ` +
-      `textLength="${(fs * 0.92).toFixed(2)}" lengthAdjust="spacingAndGlyphs">${esc(ch)}</text>`;
-  }).join('');
-}
-
-function sealSVG(chars, style = 'ancient') {
-  const list = Array.from(String(chars || '이')).slice(0, 4);
-  const n = Math.max(1, list.length);
-  const ratio = style === 'circle' ? 1 : (SEAL_RATIO[Math.min(4, n)] || 1.46);
-  const W = 100;
-  const H = 100 * ratio;
-  const uid = ++sealUid;
-  const seed = 5 + n * 11 + style.length * 3;
-  const parts = [];
-  let glyphs = '', frame = '', corners = '';
-
-  if (style === 'carved' || style === 'ancient') {
-    const pad = 5.2, t = Math.max(2.2, 4.0), inset = pad + t;
-    const inner = inset + 4.5;
-    const carved = style === 'carved';
-    const field = carved ? SEAL_INK : `url(#pg${uid})`;
-    const line = carved ? SEAL_PAPER : SEAL_INK;
-    parts.push(`<rect x="${pad}" y="${pad * 0.5}" width="${W - pad * 2}" height="${H - pad}" fill="${field}"/>`);
-    const cs = Math.min(W, H) * 0.145;
-    const o = inner + 2.2;
-    corners = sealCorner(o, o, cs, 0, line, 1.9) + sealCorner(W - o, o, cs, 90, line, 1.9) +
-              sealCorner(W - o, H - o, cs, 180, line, 1.9) + sealCorner(o, H - o, cs, 270, line, 1.9);
-    frame = `<rect x="${inset.toFixed(2)}" y="${inset.toFixed(2)}" width="${(W - inset * 2).toFixed(2)}" ` +
-      `height="${(H - inset * 2).toFixed(2)}" fill="none" stroke="${line}" stroke-width="${(t * (carved ? 0.52 : 0.60)).toFixed(2)}"/>` +
-      `<rect x="${inner.toFixed(2)}" y="${inner.toFixed(2)}" width="${(W - inner * 2).toFixed(2)}" ` +
-      `height="${(H - inner * 2).toFixed(2)}" fill="none" stroke="${line}" stroke-width="0.55" opacity=".78"/>`;
-    glyphs = sealGlyphs(list.join(''), W / 2, inner + 4.5, H - inner - 3, line);
-  } else if (style === 'oval') {
-    const pad = 5, rx = W / 2 - pad, ry = H / 2 - pad;
-    parts.push(`<ellipse cx="${W / 2}" cy="${H / 2}" rx="${rx}" ry="${ry}" fill="url(#rg${uid})"/>`);
-    frame = `<ellipse cx="${W / 2}" cy="${H / 2}" rx="${(rx * 0.84).toFixed(2)}" ry="${(ry * 0.88).toFixed(2)}" ` +
-      `fill="none" stroke="${SEAL_PAPER}" stroke-width="2.6" opacity=".9"/>`;
-    glyphs = sealGlyphs(list.join(''), W / 2, H / 2 - ry * 0.68, H / 2 + ry * 0.68, SEAL_PAPER);
-  } else { /* circle */
-    const pad = 5, r = W / 2 - pad;
-    parts.push(`<circle cx="${W / 2}" cy="${H / 2}" r="${r}" fill="url(#rg${uid})"/>`);
-    frame = `<circle cx="${W / 2}" cy="${H / 2}" r="${(r * 0.86).toFixed(2)}" fill="none" stroke="${SEAL_PAPER}" stroke-width="2.8" opacity=".92"/>`;
-    corners = [[0, -1], [1, 0], [0, 1], [-1, 0]].map(([dx, dy]) =>
-      `<circle cx="${(W / 2 + r * 0.9 * dx).toFixed(2)}" cy="${(H / 2 + r * 0.9 * dy).toFixed(2)}" r="1.5" fill="${SEAL_PAPER}" opacity=".9"/>`).join('');
-    glyphs = sealGlyphs(list.join(''), W / 2, H / 2 - r * 0.72, H / 2 + r * 0.72, SEAL_PAPER);
+const MOTIF = {
+  /* 태극 — 음양이 감긴 원, 두 눈 */
+  taeguk(c, bg) {
+    return `<circle cx="50" cy="50" r="31" fill="${c}"/>` +
+      `<path d="M50 19A31 31 0 0 1 50 81Z" fill="${bg}"/>` +
+      `<circle cx="50" cy="65.5" r="15.5" fill="${bg}"/>` +
+      `<circle cx="50" cy="34.5" r="15.5" fill="${c}"/>` +
+      `<circle cx="50" cy="34.5" r="5.4" fill="${bg}"/>` +
+      `<circle cx="50" cy="65.5" r="5.4" fill="${c}"/>`;
+  },
+  /* 연꽃 — 세 겹 꽃잎과 수면선 */
+  lotus(c) {
+    return `<g fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">` +
+        `<path d="M50 82C45 68 45 45 50 22c5 23 5 46 0 60z"/>` +
+        `<path d="M50 82C43 75 33 62 30 45 41 53 47 67 50 82z"/>` +
+        `<path d="M50 82c7-7 17-20 20-37C59 53 53 67 50 82z"/>` +
+        `<path d="M31 86c8 4.4 30 4.4 38 0"/>` +
+      `</g>`;
+  },
+  /* 매화 — 다섯 꽃잎, 수술 */
+  plum(c) {
+    const petals = [[50,30.5],[67.6,43.3],[60.9,64],[39.1,64],[32.4,43.3]];
+    const stamens = [0,72,144,216,288].map(a => {
+      const t = a * Math.PI / 180;
+      const x1 = 50 + Math.cos(t) * 4.6, y1 = 49 + Math.sin(t) * 4.6;
+      const x2 = 50 + Math.cos(t) * 8.4, y2 = 49 + Math.sin(t) * 8.4;
+      return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>`;
+    }).join('');
+    return `<g fill="${c}">${petals.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9.8"/>`).join('')}</g>` +
+      `<circle cx="50" cy="49" r="3.4" fill="${c}"/>${stamens}`;
+  },
+  /* 학 — 긴 목과 다리 */
+  crane(c) {
+    return `<g fill="${c}">` +
+        `<ellipse cx="60" cy="62" rx="16.5" ry="10.5" transform="rotate(-8 60 62)"/>` +
+        `<circle cx="30.5" cy="26" r="4.9"/>` +
+        `<path d="M25.6 24.6 13 21.4l12.6 8z"/>` +
+      `</g>` +
+      `<path d="M47 58C40 50 34.6 40 31 29" fill="none" stroke="${c}" stroke-width="5.6" stroke-linecap="round"/>` +
+      `<g fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round">` +
+        `<path d="M56 71 54 84"/><path d="M64 71 65 84"/>` +
+        `<path d="M75 58c6-2 11-7 13-13"/>` +
+      `</g>`;
+  },
+  /* 구름문 — 물결 세 마루와 말린 끝 */
+  cloud(c) {
+    return `<g fill="none" stroke="${c}" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round">` +
+        `<path d="M22 64c0-10 10-16 19-11 2-10 17-13 22-3 10-4 18 4 16 14"/>` +
+        `<path d="M22 64h56"/>` +
+        `<path d="M33 64c0-6 8-6 8 0"/><path d="M57 64c0-6 8-6 8 0"/>` +
+      `</g>`;
+  },
+  /* 용 — 정면 용두 문장 (뚜렷한 눈, 뿔, 수염) */
+  dragon(c) {
+    return `<g fill="none" stroke="${c}" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round">` +
+        `<path d="M34 41c0-8 7-14 16-14s16 6 16 14c0 6-3 10-8 13l-8 9.5-8-9.5c-5-3-8-7-8-13z"/>` +
+        `<path d="M38 31c-4-3-6.5-8-6.5-14M62 31c4-3 6.5-8 6.5-14"/>` +
+        `<path d="M46 52h8"/>` +
+        `<path d="M32 48c-6 3-9 9-9 16M68 48c6 3 9 9 9 16"/>` +
+      `</g>` +
+      `<ellipse cx="43" cy="41" rx="3.6" ry="2.6" fill="${c}"/>` +
+      `<ellipse cx="57" cy="41" rx="3.6" ry="2.6" fill="${c}"/>`;
   }
+};
 
-  const bleed = style === 'ancient' ? '' :
-    `<g opacity=".32" filter="url(#bl${uid})">${parts.join('')}</g>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">` +
-    `<defs>` +
-    `<linearGradient id="pg${uid}" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#FDF5E8"/><stop offset="1" stop-color="#F3E3CA"/></linearGradient>` +
-    `<radialGradient id="rg${uid}" cx=".4" cy=".34" r=".8"><stop offset="0" stop-color="#C03328"/><stop offset="1" stop-color="#A3251C"/></radialGradient>` +
-    `<filter id="rf${uid}" x="-15%" y="-15%" width="130%" height="130%">` +
-    `<feTurbulence type="fractalNoise" baseFrequency="0.06 0.08" numOctaves="3" seed="${seed}" result="n"/>` +
-    `<feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>` +
-    `<filter id="bl${uid}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.9"/></filter>` +
-    `</defs>${bleed}<g filter="url(#rf${uid})">${parts.join('')}${glyphs}${frame}${corners}</g></svg>`;
+function sealSVG(id) {
+  const art = MOTIF[id] || MOTIF.lotus;
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">` +
+    `<rect width="100" height="100" fill="${SEAL_INK}"/>` +
+    art(SEAL_PAPER, SEAL_INK) +
+    `</svg>`;
 }
 
-function sealMarkup(chars, style, cls = '') {
-  return `<span class="seal seal--art ${cls}" data-style="${style}">${sealSVG(chars, style)}</span>`;
+function sealMarkup(id, cls = '') {
+  return `<span class="seal ${cls}" data-pattern="${id}">${sealSVG(id)}</span>`;
 }
 
 function hydrateSeals(root = document) {
-  $$('[data-seal-art]', root).forEach(node => {
-    const chars = node.dataset.sealArt || BRAND.seal;
-    node.innerHTML = sealSVG(chars, node.dataset.sealStyle || 'ancient');
+  $$('[data-seal-pattern]', root).forEach(node => {
+    node.innerHTML = sealSVG(node.dataset.sealPattern || 'lotus');
   });
 }
 
@@ -487,13 +471,15 @@ const state = {
   char: 'queen',
   charCat: 'all',
   photo: null,
+  photoName: '',
+  photoMeta: '',
   name: 'Sophia',
   ko: '소피아',
   gift: '',
   from: '',
   pkg: { portrait: 'framed11', calligraphy: 'digital' },
   script: 'brush',
-  seal: 'ancient',
+  seal: 'lotus',
   bg: 'plum',
   nameSize: 'md',
   pbg: 'hanji',
@@ -665,11 +651,10 @@ function renderScripts() {
 }
 
 function renderSeals() {
-  const chars = sealChars().join('');
-  el.sealGrid.innerHTML = SEALS.map(s => `
-    <button type="button" class="opt${state.seal === s.id ? ' is-active' : ''}" data-seal="${s.id}" role="radio" aria-checked="${state.seal === s.id}" title="${esc(s.name)}${s.ko ? ' · ' + esc(s.ko) : ''}">
-      <span class="seal-demo seal-demo--art">${sealSVG(chars, s.id)}</span>
-      <span class="opt-name">${s.name}</span>
+  el.sealGrid.innerHTML = SEAL_PATTERNS.map(s => `
+    <button type="button" class="opt${state.seal === s.id ? ' is-active' : ''}" data-seal="${s.id}" role="radio" aria-checked="${state.seal === s.id}" title="${esc(s.name)} · ${esc(s.ko)}">
+      <span class="seal-demo">${sealSVG(s.id)}</span>
+      <span class="opt-name">${s.name}<em>${esc(s.ko)}</em></span>
     </button>`).join('');
 }
 
@@ -690,26 +675,18 @@ function frameStyle() {
 function portraitStage() {
   const c = currentChar();
   const [en, ko] = currentLabel();
-  const chars = sealChars();
   const tone = (state.pbg === 'indigo' || currentTone().dark) ? 'light' : c.tone;
   return `<div class="art-frame" data-frame="${frameStyle()}">
     <div class="art-mat"><div class="art-inner" data-pbg="${state.pbg}" data-ctone="${state.ctone}">
       <img src="assets/art/${currentArt()}.webp" alt="${esc(en)} portrait of ${esc(state.name || 'you')}"${toneImgStyle()}>
       <div class="art-tint" aria-hidden="true"></div>
       ${toneLayer()}
-      <div class="art-ornament" aria-hidden="true">
-        <span class="orn-line"></span>
-        <svg class="orn-c orn-tl"><use href="#corner-orn"/></svg>
-        <svg class="orn-c orn-tr"><use href="#corner-orn"/></svg>
-        <svg class="orn-c orn-bl"><use href="#corner-orn"/></svg>
-        <svg class="orn-c orn-br"><use href="#corner-orn"/></svg>
-      </div>
       <div class="name-mark" data-tone="${tone}" data-place="${state.place.portrait}">
         <span class="name-kr">${esc(state.ko || '이름')}</span>
-        ${sealMarkup(chars.join(''), state.seal)}
+        ${sealMarkup(state.seal)}
       </div>
       <span class="stage-tag">${esc(en)} · ${esc(ko)}</span>
-      ${state.photo ? `<div class="ref-photo"><img src="${state.photo}" alt=""><span>Your photo</span></div>` : ''}
+      ${state.photo ? `<div class="ref-photo"><img src="${state.photo}" alt=""><span>${esc(state.photoName || 'Photo')}</span></div>` : ''}
     </div></div>
   </div>
   ${(state.gift || state.from) ? `<div class="stage-gift"><span>Gift card</span><em>${state.gift ? `\u201C${esc(state.gift)}\u201D` : ''}</em>${state.from ? `<b>\u2014 ${esc(state.from)}</b>` : ''}</div>` : ''}`;
@@ -717,9 +694,8 @@ function portraitStage() {
 
 function calligraphyStage() {
   const bg = BACKGROUNDS.find(b => b.id === state.bg) || BACKGROUNDS[1];
-  const chars = sealChars();
   const script = SCRIPTS.find(s => s.id === state.script) || SCRIPTS[0];
-  const sealHTML = sealMarkup(chars.join(''), state.seal, 'po-seal');
+  const sealHTML = sealMarkup(state.seal, 'po-seal');
   const krHTML = `<span class="po-kr" style="font-family:${script.font}">${esc(state.ko || '이름')}</span>`;
   const corner = state.place.calligraphy === 'tr';
   const poster = `<div class="poster" data-tone="${bg.tone}" data-ctone="${state.ctone}" style="background-image:url('assets/bg/${bg.img}.webp')">
@@ -763,11 +739,9 @@ function fitType(host) {
     v.style.fontSize = size + 'px';
     const seal = host.querySelector('.name-mark .seal');
     if (seal) {
-      const n = Math.max(1, Math.min(4, Array.from(v.textContent.replace(/\s/g, '')).length));
-      const ratio = seal.dataset.style === 'circle' ? 1 : (SEAL_RATIO[n] || 1.46);
-      const ss = Math.max(20, Math.min(w * 0.088 * k, size * 0.80));
+      const ss = Math.max(20, Math.min(w * 0.100, size * 0.86));
       seal.style.width = ss + 'px';
-      seal.style.height = (ss * ratio) + 'px';
+      seal.style.height = ss + 'px';
     }
   }
   const p = host.querySelector('.po-kr');
@@ -783,11 +757,9 @@ function fitType(host) {
     p.style.fontSize = size + 'px';
     const seal = host.querySelector('.po-seal');
     if (seal) {
-      const n = Math.max(1, Math.min(4, len));
-      const ratio = seal.dataset.style === 'circle' ? 1 : (SEAL_RATIO[n] || 1.46);
-      const ss = Math.max(18, Math.min(w * 0.072 * k, size * 0.6));
+      const ss = Math.max(18, Math.min(w * 0.068, size * 0.55));
       seal.style.width = ss + 'px';
-      seal.style.height = (ss * ratio) + 'px';
+      seal.style.height = ss + 'px';
     }
   }
 }
@@ -808,13 +780,13 @@ function renderPreview() {
   const [en, ko] = currentLabel();
   if (state.tab === 'portrait') {
     const ageNote = state.age === 'child'
-      ? 'Painted as a child (0–11) — rounder cheeks, smaller features, and a child-sized hanbok. Switch character to see another child costume.'
+      ? 'Kid-face transformation applied from your uploaded photo — rounder cheeks, smaller features and a child-sized hanbok. Switch character to see another child costume.'
       : state.age === 'youth'
         ? 'Painted as a teenager — the costume, hair and bearing are adjusted to the age in your photo.'
         : 'The final painting follows the face, hair and build in your photograph.';
     const photoNote = state.photo
-      ? '<b>Photo received.</b> We will paint from this reference — same pose, same features, new dynasty.'
-      : '<b>No photo yet.</b> Upload one to complete the commission; you can also send it later by email.';
+      ? `<b>Photo uploaded.</b> <span class="fname">${esc(state.photoName || 'your photo')}</span> — we paint from this reference: same pose, same features, new dynasty.`
+      : '<b>No photo yet.</b> Drop one in step 01 — the preview and your order follow it straight away. You can also add it when you review.';
     el.previewNote.innerHTML = `${photoNote}<br>${ageNote}`;
   } else {
     el.previewNote.innerHTML = '<b>Brushed by hand.</b> The proof shows the composition; the final piece is painted on ' +
@@ -842,14 +814,16 @@ function renderSummary() {
     rows.push(['Subject age', AGE_NAME[state.age]]);
     rows.push(['Background', portraitBgName()]);
     rows.push(['Color tone', `${esc(currentTone().name)} <em>${esc(currentTone().ko)}</em>`]);
-    rows.push(['Photo', state.photo ? 'Uploaded — reference received' : 'To follow by email']);
+    rows.push(['Photo', state.photo
+      ? `<span class="sum-photo"><img src="${state.photo}" alt=""><span><span class="fn">${esc(state.photoName || 'photo')}</span><span class="fs">${esc(state.photoMeta || '')}</span></span></span>`
+      : 'Not uploaded yet <em>Add it in step 01</em>']);
   } else {
     const s = SCRIPTS.find(x => x.id === state.script);
     const b = BACKGROUNDS.find(x => x.id === state.bg);
     rows.push(['Brush style', s ? s.name : 'Brush']);
     rows.push(['Ground', b ? b.name : 'Hanji']);
     rows.push(['Color tone', `${esc(currentTone().name)} <em>${esc(currentTone().ko)}</em>`]);
-    rows.push(['Seal', (SEALS.find(x => x.id === state.seal) || SEALS[0]).name]);
+    rows.push(['Seal motif', `${esc((SEAL_PATTERNS.find(x => x.id === state.seal) || SEAL_PATTERNS[0]).name)} <em>${esc((SEAL_PATTERNS.find(x => x.id === state.seal) || SEAL_PATTERNS[0]).ko)}</em>`]);
   }
   rows.push(['Name', `${esc(state.name || '—')} <em>${esc(state.ko || '—')}</em>`]);
   rows.push(['Name size', (NAME_SIZES.find(s => s.id === state.nameSize) || NAME_SIZES[1]).name]);
@@ -869,7 +843,7 @@ function renderSummary() {
   el.summary.innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   el.modalTotal.textContent = money(pkg.price);
   el.modalDelivery.textContent = state.tab === 'portrait' && !state.photo
-    ? 'Estimated delivery starts when your photo arrives. Digital proofs take 48 hours; framed pieces print in 3–5 days.'
+    ? 'Add your photo in step 01 to start the commission. Digital proofs take 48 hours; framed pieces print in 3–5 days.'
     : pkg.delivery;
   if (state.giftTo.on) {
     const g = state.giftTo;
@@ -990,6 +964,12 @@ function setTab(tab) {
 }
 
 /* ───────────── 8. PHOTO ───────────── */
+function fileSizeText(bytes) {
+  if (!bytes) return '';
+  if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+  return (bytes / 1024 / 1024).toFixed(1) + ' MB';
+}
+
 function handlePhoto(file) {
   if (!file) return;
   if (!/^image\//.test(file.type)) { toast('Please choose an image file (JPG or PNG).'); return; }
@@ -997,9 +977,11 @@ function handlePhoto(file) {
   const reader = new FileReader();
   reader.onload = e => {
     state.photo = e.target.result;
+    state.photoName = file.name;
+    state.photoMeta = fileSizeText(file.size);
     el.photoThumb.src = state.photo;
     el.photoName.textContent = file.name;
-    el.photoSize.textContent = (file.size / 1024 / 1024).toFixed(1) + ' MB';
+    el.photoSize.textContent = state.photoMeta;
     el.uploadEmpty.hidden = true;
     el.uploadFilled.hidden = false;
     renderPreview();
@@ -1010,6 +992,8 @@ function handlePhoto(file) {
 
 function removePhoto() {
   state.photo = null;
+  state.photoName = '';
+  state.photoMeta = '';
   el.photoInput.value = '';
   el.uploadFilled.hidden = true;
   el.uploadEmpty.hidden = false;

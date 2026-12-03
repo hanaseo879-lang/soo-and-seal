@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOO &amp; SEAL — Korean Heritage Portrait &amp; Hangul Calligraphy Atelier</title>
-<meta name="description" content="Custom Joseon portraits and hand-brushed Hangul name art. Choose a character, send a photo, see your name in ink, and seal it in cinnabar red. Painted in Seoul, shipped worldwide.">
-<meta name="theme-color" content="#0d1b2a">
+<meta name="description" content="Custom Joseon portraits and hand-brushed Hangul name art. Choose a character, upload a photo, see your name in ink, and seal it with a traditional Korean motif. Painted in Seoul, shipped worldwide.">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="SOO &amp; SEAL — Your name in ink. Your portrait in history.">
 <meta property="og:description" content="Custom Joseon portraits and Hangul calligraphy, painted to order in Seoul.">
 <meta property="og:type" content="website">
@@ -13,51 +13,32 @@
 <link rel="preload" href="assets/fonts/cormorant-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/k-brush.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23a32b21'/%3E%3Crect x='6' y='6' width='52' height='52' rx='2' fill='none' stroke='%23f3e2c8' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffffff'/%3E%3Crect x='14' y='14' width='36' height='36' fill='%239e2b22'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffffff'/%3E%3C/svg%3E">
 <!--
   ══════════════════════════════════════════════════════════════════
   BRAND NAME / DOMAIN LIVE IN ONE PLACE: see the BRAND block at the
   very top of app.js. Change it there and every mention on the page
-  updates (header, footer, seal, email, domain).
+  updates (wordmark, footer, email, meta).
   ══════════════════════════════════════════════════════════════════
 -->
 </head>
 <body>
 <a class="skip" href="#studio">Skip to the studio</a>
 
-<!-- 전통 장식 테두리 모서리 문양(금박 당초문) — 페이지 곳곳에서 재사용 -->
-<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
-  <symbol id="corner-orn" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-linecap="round">
-    <path d="M5 120 V5 H120" stroke-width="2.4"/>
-    <path d="M14 105 V14 H105" stroke-width="0.9" opacity=".7"/>
-    <path d="M14 72 C14 40 40 14 72 14" stroke-width="1.6"/>
-    <path d="M14 86 C14 46 46 14 86 14" stroke-width="0.7" opacity=".5"/>
-    <path d="M41 41 C41 30 48 22 58 20 C58 31 51 39 41 43 Z" fill="currentColor" stroke="none" opacity=".85"/>
-    <path d="M41 41 C30 41 22 34 20 24 C31 24 39 31 43 41 Z" fill="currentColor" stroke="none" opacity=".85"/>
-    <circle cx="33.5" cy="33.5" r="1.9" fill="currentColor" stroke="none"/>
-    <path d="M14 72 C25 72 33 65 33 54" stroke-width="1.1" opacity=".8"/>
-  </symbol>
-</defs></svg>
-
-<div class="topbar">
-  <p><span class="dot"></span><span class="tb-long">Complimentary digital proof · </span>Holiday commissions close <b>12 December</b></p>
-</div>
-
+<!-- ───────────── TOP NAVBAR ───────────── -->
 <header class="site-header" id="siteHeader">
-  <div class="wrap header-inner">
-    <a href="#top" class="brand" aria-label="Home">
-      <span class="brand-seal" aria-hidden="true" data-brand="seal">수</span>
-      <span class="brand-text">
-        <b data-brand="name">SOO &amp; SEAL</b>
-        <i data-brand="tagline">Korean Heritage Atelier</i>
-      </span>
+  <div class="wrap nav-inner">
+    <a class="wordmark" href="#top" aria-label="SOO &amp; SEAL — home">
+      <span class="wordmark-dot" aria-hidden="true"></span>
+      <span class="wordmark-text" data-brand="name">SOO &amp; SEAL</span>
     </a>
     <nav class="site-nav" id="siteNav" aria-label="Primary">
       <a href="#studio">Studio</a>
-      <a href="#craft">Craft</a>
-      <a href="#gallery">Commissions</a>
+      <a href="#studio" data-jump-tab="portrait">Portraits</a>
+      <a href="#studio" data-jump-tab="calligraphy">Calligraphy</a>
+      <a href="#craft">How It Works</a>
       <a href="#faq">FAQ</a>
-      <a class="nav-cta" href="#studio">Start a commission</a>
+      <a class="nav-cta" href="#studio">Start Customizing</a>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
       <span></span><span></span>
@@ -71,69 +52,46 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span>Seoul Atelier · Est. <span data-brand="since">2026</span></p>
+        <p class="eyebrow">Seoul Atelier · Est. <span data-brand="since">2026</span></p>
         <h1>Your name in ink.<br>Your portrait in <em>history.</em></h1>
-        <p class="lede">We paint Western faces into the Joseon dynasty — king, scholar, muse — then brush your name in Hangul and press it with a cinnabar seal.</p>
+        <p class="lede">We paint Western faces into the Joseon dynasty — king, scholar, muse — then brush your name in Hangul and finish it with a traditional seal.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#studio">Design your portrait</a>
+          <a class="btn btn-primary" href="#studio">Start customizing</a>
           <a class="btn btn-ghost" href="#studio" data-jump-tab="calligraphy">Hangul name art</a>
         </div>
         <ul class="hero-trust">
           <li>Painted in Seoul</li>
-          <li>Walnut &amp; gold framing</li>
+          <li>Walnut &amp; black oak framing</li>
           <li>Ships worldwide</li>
         </ul>
       </div>
 
       <div class="hero-visual">
         <figure class="hero-frame">
-          <div class="hero-frame-mat">
-            <div class="hero-frame-inner">
-              <img src="assets/art/art-02-queen.webp" alt="A custom Joseon queen portrait painted from a customer photograph" width="900" height="1350">
-              <div class="art-ornament" aria-hidden="true">
-                <span class="orn-line"></span>
-                <svg class="orn-c orn-tl"><use href="#corner-orn"/></svg>
-                <svg class="orn-c orn-tr"><use href="#corner-orn"/></svg>
-                <svg class="orn-c orn-bl"><use href="#corner-orn"/></svg>
-                <svg class="orn-c orn-br"><use href="#corner-orn"/></svg>
-              </div>
-              <div class="name-mark">
-                <span class="name-kr">소피아</span>
-                <span class="seal seal--art" data-seal-art="소피아" data-seal-style="ancient" aria-hidden="true"></span>
-              </div>
-            </div>
+          <img src="assets/art/art-02-queen.webp" alt="A custom Joseon queen portrait painted from a customer photograph" width="900" height="1350">
+          <div class="frame-mark">
+            <span class="fm-kr">소피아</span>
+            <span class="seal" data-seal-pattern="lotus" aria-hidden="true"></span>
           </div>
-          <figcaption>No. 0142 · <b>Queen</b> · 11×14 walnut</figcaption>
         </figure>
-
         <figure class="hero-card">
-          <img src="assets/bg/bg-plum.webp" alt="" aria-hidden="true">
-          <div class="hero-card-inner">
-            <span class="hc-en">SOPHIA</span>
-            <span class="hc-kr">소피아</span>
-            <span class="hc-rule"></span>
-            <span class="hc-gift">May you always shine</span>
-            <span class="seal seal--art" data-seal-art="소피아" data-seal-style="ancient" aria-hidden="true"></span>
-          </div>
-          <figcaption>Hangul calligraphy · from $9.9</figcaption>
+          <span class="hc-en">SOPHIA</span>
+          <span class="hc-kr">소피아</span>
+          <span class="hc-rule"></span>
+          <span class="hc-gift">May you always shine</span>
+          <span class="seal" data-seal-pattern="plum" aria-hidden="true"></span>
         </figure>
+        <p class="hero-caption">No. 0142 · Queen · 11 × 14 walnut frame · Hangul calligraphy from $9.9</p>
       </div>
     </div>
 
     <div class="wrap hero-stats">
-      <div><b>20</b><span>characters to choose from</span></div>
+      <div><b>15</b><span>characters to choose from</span></div>
       <div><b>48h</b><span>to your painted proof</span></div>
       <div><b>3–5</b><span>days to print &amp; frame</span></div>
       <div><b>Worldwide</b><span>tracked delivery</span></div>
     </div>
   </section>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Hand-brushed Hangul</span><i>·</i><span>Cinnabar seal</span><i>·</i><span>Hanji paper</span><i>·</i><span>Walnut &amp; gold</span><i>·</i><span>Painted in Seoul</span><i>·</i><span>Shipped worldwide</span><i>·</i>
-      <span>Hand-brushed Hangul</span><i>·</i><span>Cinnabar seal</span><i>·</i><span>Hanji paper</span><i>·</i><span>Walnut &amp; gold</span><i>·</i><span>Painted in Seoul</span><i>·</i><span>Shipped worldwide</span><i>·</i>
-    </div>
-  </div>
 
   <!-- ───────────── STUDIO ───────────── -->
   <section class="studio" id="studio">
@@ -141,16 +99,14 @@
       <div class="section-head">
         <p class="eyebrow">The Studio</p>
         <h2>See it before you order it.</h2>
-        <p class="section-sub">Choose a character, upload a photo, type your name. The preview is live — nothing is charged until you approve the painting.</p>
+        <p class="section-sub">Upload a photo, choose a character, type your name. Everything updates live — nothing is charged until you approve the painting.</p>
       </div>
 
       <div class="tabs" role="tablist" aria-label="Commission type">
         <button class="tab is-active" id="tab-portrait" role="tab" aria-selected="true" aria-controls="panel-portrait" data-tab="portrait">
-          <span class="tab-no">01</span>
           <span class="tab-name">Joseon Portrait<em>from $49</em></span>
         </button>
         <button class="tab" id="tab-calligraphy" role="tab" aria-selected="false" aria-controls="panel-calligraphy" data-tab="calligraphy">
-          <span class="tab-no">02</span>
           <span class="tab-name">Hangul Calligraphy<em>from $9.9</em></span>
         </button>
       </div>
@@ -158,49 +114,28 @@
       <div class="studio-grid">
         <!-- PANEL 1 : PORTRAIT -->
         <div class="studio-panel" id="panel-portrait" role="tabpanel" aria-labelledby="tab-portrait">
+
           <section class="field-group">
             <header class="field-head">
               <span class="step">01</span>
-              <div><h3>Who is it for?</h3><p>The age changes the costume, the badge and the way the portrait is composed.</p></div>
-            </header>
-            <div class="chips" id="ageChips" role="radiogroup" aria-label="Subject age">
-              <button class="chip is-active" data-age="adult" role="radio" aria-checked="true">Adult<small>Grown-up</small></button>
-              <button class="chip" data-age="youth" role="radio" aria-checked="false">Youth · Teen<small>12–19</small></button>
-              <button class="chip" data-age="child" role="radio" aria-checked="false">Child · Baby<small>0–11</small></button>
-            </div>
-          </section>
-
-          <section class="field-group">
-            <header class="field-head">
-              <span class="step">02</span>
-              <div><h3>Choose a character</h3><p>Twenty figures — ten from the Joseon archive, ten modern mix-and-match. Each is painted around your own face.</p></div>
-            </header>
-            <div class="char-filter" id="charFilter" role="radiogroup" aria-label="Character collection">
-              <button type="button" class="fchip is-active" data-char-cat="all" role="radio" aria-checked="true">All <small>20</small></button>
-              <button type="button" class="fchip" data-char-cat="classic" role="radio" aria-checked="false">Classic Heritage <small>10</small></button>
-              <button type="button" class="fchip" data-char-cat="modern" role="radio" aria-checked="false">Modern Mix <small>10</small></button>
-            </div>
-            <div class="char-grid" id="charGrid" role="radiogroup" aria-label="Portrait character"></div>
-          </section>
-
-          <section class="field-group">
-            <header class="field-head">
-              <span class="step">03</span>
-              <div><h3>Upload a photo</h3><p>We paint from one clear photograph. Nothing leaves your browser until you order.</p></div>
+              <div><h3>Upload a photo</h3><p>One clear photograph is all we need. It stays in your browser until you order.</p></div>
             </header>
             <div class="upload" id="upload">
               <input type="file" id="photoInput" accept="image/*" hidden>
               <div class="upload-empty" id="uploadEmpty">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-                <p><b>Drop a photo</b> or <button type="button" class="link" id="browseBtn">browse files</button></p>
-                <small>JPG or PNG · up to 10 MB · front-facing, daylight, no hat</small>
+                <span class="up-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+                </span>
+                <p class="up-title">Drop a photo here</p>
+                <p class="up-sub">or <button type="button" class="link" id="browseBtn">browse files</button> — JPG or PNG, up to 10&nbsp;MB</p>
+                <p class="up-fine">Front-facing, daylight, no hat. A phone portrait is enough.</p>
               </div>
               <div class="upload-filled" id="uploadFilled" hidden>
                 <img id="photoThumb" alt="Your uploaded photograph">
                 <div class="upload-meta">
                   <b id="photoName">photo.jpg</b>
                   <span id="photoSize">1.2 MB</span>
-                  <span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Photo received</span>
+                  <span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Photo ready — the preview follows it</span>
                 </div>
                 <div class="upload-tools">
                   <button type="button" class="icon-btn" id="photoReplace" aria-label="Replace photo">
@@ -212,6 +147,31 @@
                 </div>
               </div>
             </div>
+          </section>
+
+          <section class="field-group">
+            <header class="field-head">
+              <span class="step">02</span>
+              <div><h3>Who is it for?</h3><p>The age changes the costume, the badge and the way the portrait is composed.</p></div>
+            </header>
+            <div class="chips" id="ageChips" role="radiogroup" aria-label="Subject age">
+              <button class="chip is-active" data-age="adult" role="radio" aria-checked="true">Adult<small>Grown-up</small></button>
+              <button class="chip" data-age="youth" role="radio" aria-checked="false">Youth · Teen<small>12–19</small></button>
+              <button class="chip" data-age="child" role="radio" aria-checked="false">Child · Baby<small>0–11</small></button>
+            </div>
+          </section>
+
+          <section class="field-group">
+            <header class="field-head">
+              <span class="step">03</span>
+              <div><h3>Choose a character</h3><p>Fifteen figures — ten from the Joseon archive, five modern mix-and-match. Each is painted around your own face.</p></div>
+            </header>
+            <div class="char-filter" id="charFilter" role="radiogroup" aria-label="Character collection">
+              <button type="button" class="fchip is-active" data-char-cat="all" role="radio" aria-checked="true">All <small>15</small></button>
+              <button type="button" class="fchip" data-char-cat="classic" role="radio" aria-checked="false">Classic Heritage <small>10</small></button>
+              <button type="button" class="fchip" data-char-cat="modern" role="radio" aria-checked="false">Modern Mix <small>5</small></button>
+            </div>
+            <div class="char-grid" id="charGrid" role="radiogroup" aria-label="Portrait character"></div>
           </section>
 
           <section class="field-group">
@@ -280,7 +240,7 @@
           <section class="field-group">
             <header class="field-head">
               <span class="step">01</span>
-              <div><h3>Your name</h3><p>One name, brushed by hand, sealed in cinnabar.</p></div>
+              <div><h3>Your name</h3><p>One name, brushed by hand, sealed with a traditional motif.</p></div>
             </header>
             <div class="name-row">
               <div class="name-field">
@@ -318,9 +278,9 @@
           <section class="field-group">
             <header class="field-head">
               <span class="step">03</span>
-              <div><h3>Seal</h3><p>The mark that finishes the piece.</p></div>
+              <div><h3>Seal motif</h3><p>A Korean motif, carved in cinnabar — the mark that finishes the piece.</p></div>
             </header>
-            <div class="opt-grid opt-grid--4" id="sealGrid" role="radiogroup" aria-label="Seal style"></div>
+            <div class="opt-grid opt-grid--3" id="sealGrid" role="radiogroup" aria-label="Seal motif"></div>
           </section>
 
           <section class="field-group">
@@ -378,13 +338,13 @@
     </div>
   </section>
 
-  <!-- ───────────── CRAFT ───────────── -->
+  <!-- ───────────── HOW IT WORKS ───────────── -->
   <section class="craft" id="craft">
     <div class="wrap craft-grid">
       <div class="craft-intro">
-        <p class="eyebrow light">The Craft</p>
+        <p class="eyebrow">How It Works</p>
         <h2>Three weeks of handwork.<br>You see it in two days.</h2>
-        <p class="section-sub light">A commission passes through four pairs of hands in Seoul: the painter, the calligrapher, the seal carver and the framer.</p>
+        <p class="section-sub">A commission passes through four pairs of hands in Seoul: the painter, the calligrapher, the seal carver and the framer.</p>
         <div class="craft-images">
           <img src="assets/img/shot-digital.webp" alt="A painted Joseon portrait displayed on a studio screen" loading="lazy">
           <img src="assets/img/shot-frame.webp" alt="A framed Hangul calligraphy print in a walnut frame" loading="lazy">
@@ -393,8 +353,8 @@
       <ol class="craft-steps">
         <li>
           <span class="craft-no">01</span>
-          <h3>Send a photograph</h3>
-          <p>Any clear phone photo will do. We read the face, the hair and the way you hold yourself, and build the costume around it.</p>
+          <h3>Upload your photograph</h3>
+          <p>Drop a phone photo straight into the studio. We read the face, the hair and the way you hold yourself, and build the costume around it.</p>
         </li>
         <li>
           <span class="craft-no">02</span>
@@ -404,7 +364,7 @@
         <li>
           <span class="craft-no">03</span>
           <h3>Brushed and sealed</h3>
-          <p>Your name is brushed in Hangul and the seal is pressed in cinnabar, by hand, on hanji stock.</p>
+          <p>Your name is brushed in Hangul and a hand-carved motif seal is pressed in cinnabar, on hanji stock.</p>
         </li>
         <li>
           <span class="craft-no">04</span>
@@ -426,7 +386,7 @@
       <div class="gallery-grid">
         <figure>
           <img src="assets/img/mock-portrait.webp" alt="A framed custom Joseon queen portrait hanging on a plaster wall" loading="lazy">
-          <figcaption><b>Sophia</b><span>Queen · 11×14 walnut</span></figcaption>
+          <figcaption><b>Sophia</b><span>Queen · 11 × 14 walnut</span></figcaption>
         </figure>
         <figure>
           <img src="assets/img/mock-sophia.webp" alt="Framed Hangul calligraphy of Sophia above a walnut sideboard" loading="lazy">
@@ -455,7 +415,7 @@
       </div>
       <figure class="gift-img">
         <img src="assets/img/mock-alex.webp" alt="Framed Hangul calligraphy on a moon jar ground, hanging in a hanok room" loading="lazy">
-        <figcaption><span class="seal seal--art" data-seal-art="수" data-seal-style="ancient" aria-hidden="true"></span>Sealed in Seoul, opened anywhere.</figcaption>
+        <figcaption><span class="seal" data-seal-pattern="crane" aria-hidden="true"></span>Sealed in Seoul, opened anywhere.</figcaption>
       </figure>
     </div>
   </section>
@@ -478,12 +438,16 @@
           <p>Digital proofs arrive within 48 hours of your photo and order. Prints and frames leave the atelier in 3–5 business days, then travel with tracked shipping.</p>
         </details>
         <details>
-          <summary>What photo should I send?<span></span></summary>
+          <summary>What photo should I upload?<span></span></summary>
           <p>A sharp, front-facing photo in daylight, without sunglasses or a hat. A phone portrait is fine. For couples or children, one clear photo per person.</p>
         </details>
         <details>
-          <summary>Can I choose a different Korean spelling?<span></span></summary>
-          <p>Yes. The preview uses the standard Korean transliteration of your name, and you can request another spelling when we email your proof.</p>
+          <summary>Is my photo uploaded straight away?<span></span></summary>
+          <p>Yes. You drop it into the studio while you design, and it is attached to the commission you review. It stays in your browser until you order, then travels only with your order.</p>
+        </details>
+        <details>
+          <summary>Which seal do I get?</summary>
+          <p>You choose one of six traditional Korean motifs — royal crest, lotus, plum blossom, taeguk, crane or cloud — and we carve it into your seal. Your name is brushed beside it.</p>
         </details>
         <details>
           <summary>Is the frame real wood?<span></span></summary>
@@ -501,12 +465,12 @@
     </div>
   </section>
 
-  <!-- ───────────── CTA ───────────── -->
+  <!-- ───────────── CLOSING ───────────── -->
   <section class="closing">
     <div class="wrap closing-inner">
-      <p class="eyebrow light">Begin</p>
+      <p class="eyebrow">Begin</p>
       <h2>Your name is waiting<br>for its brush.</h2>
-      <a class="btn btn-light" href="#studio">Open the studio</a>
+      <a class="btn btn-primary" href="#studio">Open the studio</a>
       <p class="closing-note">From $9.9 · digital proof included · worldwide delivery</p>
     </div>
   </section>
@@ -516,9 +480,9 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <a href="#top" class="brand brand--light">
-        <span class="brand-seal" aria-hidden="true" data-brand="seal">수</span>
-        <span class="brand-text"><b data-brand="name">SOO &amp; SEAL</b><i data-brand="tagline">Korean Heritage Atelier</i></span>
+      <a href="#top" class="wordmark">
+        <span class="wordmark-dot" aria-hidden="true"></span>
+        <span class="wordmark-text" data-brand="name">SOO &amp; SEAL</span>
       </a>
       <p>Portraits and calligraphy painted to order in <span data-brand="city">Seoul, Korea</span>. Founded <span data-brand="since">2026</span>.</p>
       <a class="footer-mail" href="mailto:hello@sooandseal.com" data-brand="email-link">hello@sooandseal.com</a>
@@ -528,7 +492,7 @@
       <a href="#studio" data-jump-tab="portrait">Joseon portrait</a>
       <a href="#studio" data-jump-tab="calligraphy">Hangul calligraphy</a>
       <a href="#gallery">Recent commissions</a>
-      <a href="#craft">The craft</a>
+      <a href="#craft">How it works</a>
     </div>
     <div class="footer-col">
       <h4>Atelier</h4>
@@ -554,7 +518,7 @@
 <!-- ───────────── MOBILE STICKY BAR ───────────── -->
 <div class="mbar" id="mbar" aria-hidden="true">
   <img id="mbarThumb" src="assets/thumbs/art-02-queen.webp" alt="">
-  <div class="mbar-meta"><b id="mbarTitle">Queen</b><span id="mbarSub">소피아 · 11×14 framed</span></div>
+  <div class="mbar-meta"><b id="mbarTitle">Queen</b><span id="mbarSub">소피아 · 11 × 14 framed</span></div>
   <div class="mbar-right"><b id="mbarPrice">$89</b><button class="btn btn-primary btn-sm" id="mbarBtn" type="button">Review</button></div>
 </div>
 
