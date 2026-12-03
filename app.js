@@ -17,29 +17,31 @@ const BRAND = {
 };
 
 /* ───────────── 2. DATA ───────────── */
-/* 실제로 완성된 초상화 15점만 라이브에 노출한다.
-   Child · Baby(0–11)에는 전용 아이 초상화 4점(세자·옹주·꼬마 선비·현대 믹스 아이)을
-   따로 가지고 있다. childArt 가 붙은 캐릭터만 Child 목록에 남기고, 나이대를 바꾸면
-   그림도 그 캐릭터의 아이 그림으로 바뀐다 — 어른 그림이 아이 자리에 뜨는 일은 없다.
-   단, 성인 전용 컨셉(ageOnly:'adult')은 Child · Baby / Youth · Teen 목록에서
-   아예 숨긴다 — 기생(Royal Muse)처럼 아동에게 오해를 살 수 있는 컨셉과
-   스포츠카 운전(Sunset King)처럼 어린이에게 부자연스러운 장면. */
+/* 라이브에 노출하는 초상화는 오늘 받은 고화질 12점뿐이다 — 금빛 한지 위에
+   같은 화풍으로 그린 8점(성인) + 아이 4점. 예전 생성 카탈로그(이순신·퓨전 한복·
+   기생·대장장이·의녀·암행어사·카페 왕·해변·지하철·드라이브…)는 화풍이 달라
+   노출 목록에서 빼 두었다(파일은 art/ 폴더에 그대로 남아 있다).
+   Child · Baby(0–11)에는 전용 아이 초상화 4점(세자·옹주·꼬마 도령·현대 아이)만
+   보이고, 나이대를 바꾸면 그림도 그 캐릭터의 아이 그림으로 바뀐다. */
 const CHARACTERS = [
-  { id:'king',       art:'art-01-king',       childArt:'art-child-prince',   cat:'classic', tone:'dark',  labels:{ adult:['King','왕'],                youth:['Young King','젊은 왕'],        child:['Crown Prince','세자'] } },
-  { id:'queen',      art:'art-02-queen',      childArt:'art-child-princess', cat:'classic', tone:'dark',  labels:{ adult:['Queen','중전'],              youth:['Young Queen','젊은 중전'],     child:['Royal Princess','옹주'] } },
-  { id:'general',    art:'art-03-general',    cat:'classic', tone:'light', labels:{ adult:['Admiral','이순신'],           youth:['Young Admiral','젊은 장군'],   child:['Little General','꼬마 장군'] } },
-  { id:'kpop',       art:'art-04-kpop',       cat:'classic', tone:'light', labels:{ adult:['K-Pop Fusion','퓨전 한복'],    youth:['K-Pop Idol','아이돌'],         child:['K-Pop Star','꼬마 스타'] } },
-  { id:'gisaeng',    art:'art-05-gisaeng',    cat:'classic', tone:'dark',  ageOnly:['adult'], labels:{ adult:['Royal Muse','기생'],           youth:['Young Muse','젊은 예인'],      child:['Little Dancer','꼬마 예인'] } },
-  { id:'noble-lady', art:'art-06-noble-lady', cat:'classic', tone:'dark',  labels:{ adult:['Noble Lady','아씨'],           youth:['Young Lady','아가씨'],         child:['Little Lady','꼬마 아씨'] } },
-  { id:'blacksmith', art:'art-07-blacksmith', cat:'classic', tone:'light', labels:{ adult:['Master Blacksmith','대장장이'], youth:['Apprentice Smith','도제'],     child:['Little Smith','꼬마 장인'] } },
-  { id:'scholar',    art:'art-08-scholar',    childArt:'art-child-scholar',  cat:'classic', tone:'dark',  labels:{ adult:['Noble Scholar','선비'],        youth:['Young Scholar','젊은 선비'],   child:['Little Scholar','꼬마 선비'] } },
-  { id:'physician',  art:'art-09-physician',  cat:'classic', tone:'dark',  labels:{ adult:['Royal Physician','의녀'],      youth:['Young Healer','젊은 의녀'],    child:['Little Healer','꼬마 의녀'] } },
-  { id:'warrior',    art:'art-10-warrior',    cat:'classic', tone:'light', labels:{ adult:['Royal Sword Master','암행어사'], youth:['Young Guardian','젊은 무사'], child:['Little Guardian','꼬마 무사'] } },
-  { id:'smartphone', art:'art-11-smartphone', cat:'modern', tone:'dark', badge:'Modern Mix', labels:{ adult:['Cafe King','카페 왕'],       youth:['Cafe Prince','카페 세자'],    child:['Phone Prince','꼬마 왕'] } },
-  { id:'beach',      art:'art-12-beach-sunglasses', cat:'modern', tone:'dark', badge:'Modern Mix', labels:{ adult:['Beach Muse','해변 아씨'], youth:['Sunny Muse','햇살 아가씨'], child:['Beach Girl','꼬마 해변'] } },
-  { id:'subway',     art:'art-13-subway',     cat:'modern', tone:'dark', badge:'Modern Mix', labels:{ adult:['Commute Scholar','출근 선비'], youth:['Subway Scholar','지하철 선비'], child:['Platform Kid','꼬마 지하철'] } },
-  { id:'headset',    art:'art-14-headset',    childArt:'art-child-modern',   cat:'modern', tone:'dark', badge:'Modern Mix', labels:{ adult:['Music Muse','음악 아씨'], youth:['Playlist Muse','플레이리스트'], child:['Modern Kid','꼬마 믹스'] } },
-  { id:'sportscar',  art:'art-15-sportscar',  cat:'modern', tone:'light', ageOnly:['adult'], badge:'Modern Mix', labels:{ adult:['Sunset King','드라이브 왕'], youth:['Coastal King','해안 왕'], child:['Little Driver','꼬마 드라이버'] } }
+  { id:'king',         art:'art-01-king',         childArt:'art-child-prince',   cat:'classic', tone:'light',
+    labels:{ adult:['King','왕'],              youth:['Young King','젊은 왕'],       child:['Crown Prince','세자'] } },
+  { id:'queen',        art:'art-02-queen',        childArt:'art-child-princess', cat:'classic', tone:'light',
+    labels:{ adult:['Queen','중전'],            youth:['Young Queen','젊은 중전'],    child:['Royal Princess','옹주'] } },
+  { id:'noble-lady',   art:'art-06-noble-lady',   cat:'classic', tone:'light',
+    labels:{ adult:['Noble Lady','아씨'],       youth:['Young Lady','아가씨'],       child:['Little Lady','꼬마 아씨'] } },
+  { id:'scholar',      art:'art-08-scholar',      childArt:'art-child-scholar',  cat:'classic', tone:'light', ageOnly:['child'],
+    labels:{ adult:['Noble Scholar','선비'],    youth:['Young Scholar','젊은 선비'],  child:['Young Scholar','꼬마 도령'] } },
+  { id:'headset',      art:'art-14-headset',      childArt:'art-child-modern',   cat:'modern',  tone:'light',
+    labels:{ adult:['Modern Hanbok','헤드셋 한복'], youth:['Playlist Muse','플레이리스트'], child:['Modern Kid','현대 아이'] } },
+  { id:'royal-couple', art:'art-21-royal-couple', cat:'couple',  tone:'light',
+    labels:{ adult:['Royal Couple','왕실 커플'],  youth:['Royal Couple','왕실 커플'],   child:['Royal Couple','왕실 커플'] } },
+  { id:'royal-family', art:'art-22-royal-family', cat:'couple',  tone:'light',
+    labels:{ adult:['Royal Family','왕실 가족'],  youth:['Royal Family','왕실 가족'],   child:['Royal Family','왕실 가족'] } },
+  { id:'pet-dog',      art:'art-23-pet-dog',      cat:'pets',    tone:'light',
+    labels:{ adult:['Royal Pup','곤룡포 반려견'], youth:['Royal Pup','곤룡포 반려견'],  child:['Royal Pup','곤룡포 반려견'] } },
+  { id:'pet-cat',      art:'art-24-pet-cat',      cat:'pets',    tone:'light',
+    labels:{ adult:['Noble Cat','한복 반려묘'],   youth:['Noble Cat','한복 반려묘'],   child:['Noble Cat','한복 반려묘'] } }
 ];
 
 /* 나이대에 맞는 그림 파일 — Child 에서는 그 캐릭터의 아이 그림(childArt)이 있으면 그것을 쓴다. */
@@ -67,8 +69,10 @@ const gridCharsFor = (age = state.age, cat = state.charCat) => {
 
 const CHAR_CATS = [
   { id:'all',     name:'All',               n:CHARACTERS.length },
-  { id:'classic', name:'Classic Heritage',  n:CHARACTERS.filter(c => c.cat === 'classic').length },
-  { id:'modern',  name:'Modern Mix',        n:CHARACTERS.filter(c => c.cat === 'modern').length }
+  { id:'classic', name:'Classic Heritage',  short:'classic',            n:CHARACTERS.filter(c => c.cat === 'classic').length },
+  { id:'modern',  name:'Modern Mix',        short:'modern',             n:CHARACTERS.filter(c => c.cat === 'modern').length },
+  { id:'couple',  name:'Couple & Family',   short:'couples & families', n:CHARACTERS.filter(c => c.cat === 'couple').length },
+  { id:'pets',    name:'Pets',              short:'pets',               n:CHARACTERS.filter(c => c.cat === 'pets').length }
 ];
 
 /* ── 색상 톤 6종 — 미리보기·주문요약·300dpi 출력에 함께 적용 ──
@@ -220,6 +224,7 @@ function hydrateSeals(root = document) {
 }
 
 const BACKGROUNDS = [
+  { id:'moonsumuk', name:'Moon & Sumuk Mountains', ko:'보름달 수묵산수', img:'bg-moon-sumuk', tone:'light' },
   { id:'hanji',   name:'Hanji paper', img:'bg-hanji',   tone:'light' },
   { id:'plum',    name:'Ink plum',    img:'bg-plum',    tone:'light' },
   { id:'moonjar', name:'Moon jar',    img:'bg-moonjar', tone:'light' },
@@ -504,8 +509,8 @@ const state = {
   from: '',
   pkg: { portrait: 'framed11', calligraphy: 'digital' },
   script: 'brush',
-  seal: 'lotus',
-  bg: 'plum',
+  seal: 'plum',
+  bg: 'moonsumuk',
   nameSize: 'md',
   pbg: 'hanji',
   ctone: 'gold',
@@ -636,6 +641,8 @@ function applyBrand() {
 
 /* ───────────── 6. RENDERERS ───────────── */
 function renderCharacters() {
+  /* 고른 갤러리에 이 나이대 그림이 없으면 All 로 돌아간다(빈 화면 방지). */
+  if (state.charCat !== 'all' && gridCharsFor(state.age, state.charCat).length === 0) state.charCat = 'all';
   const list = gridCharsFor();
   el.charGrid.innerHTML = list.map(c => {
     const [en, ko] = c.labels[state.age];
@@ -653,23 +660,30 @@ function renderCharacters() {
       const n = gridCharsFor(state.age, b.dataset.charCat).length;   /* 나이대에 맞는 실제 개수 */
       const small = $('small', b);
       if (small) small.textContent = String(n);
+      if (b.dataset.charCat !== 'all') b.hidden = n === 0;          /* 그림이 없는 갤러리는 감춘다 */
     });
   }
   if (el.charIntro) {
     const n = charsForAge(state.age).length;
-    const classic = gridCharsFor(state.age, 'classic').length;
-    const modern = gridCharsFor(state.age, 'modern').length;
+    const part = [];
+    CHAR_CATS.forEach(cat => {
+      if (cat.id === 'all') return;
+      const k = gridCharsFor(state.age, cat.id).length;
+      if (k) part.push(`${k} ${cat.short || cat.name.toLowerCase()}`);
+    });
     el.charIntro.textContent = state.age === 'child'
-      ? `${n} figures painted for children — Crown Prince · Royal Princess · Little Scholar · Modern Kid. Each is painted around your own child's face.`
-      : `${n} figures — ${classic} from the Joseon archive, ${modern} modern mix-and-match. Each is painted around your own face.`;
+      ? `${n} figures painted for children — Crown Prince · Royal Princess · Young Scholar · Modern Kid. Each is painted around your own child's face.`
+      : `${n} figures — ${part.join(' · ')}. Each is painted around your own face.`;
   }
   if (el.charAgeNote) {
     const hidden = CHARACTERS.filter(c => !charAllowed(c, state.age));
     let note = '';
     if (state.age === 'child') {
-      note = 'Only the four figures painted with a child costume are shown for Child · Baby. Switch to Adult or Youth · Teen for the other eleven.';
-    } else if (hidden.length) {
-      note = `${hidden.map(c => c.labels.adult[0]).join(' · ')} ${hidden.length > 1 ? 'are' : 'is'} adult-only and hidden for ${AGE_NAME[state.age]}.`;
+      const grown = charsForAge('adult').length;
+      note = `Child · Baby shows only the four figures painted with a child costume. Switch to Adult or Youth · Teen for the other ${grown} — including couples, families and pets.`;
+    } else if (hidden.some(c => !(c.ageOnly && c.ageOnly.join(',') === 'child'))) {
+      const other = hidden.filter(c => !(c.ageOnly && c.ageOnly.join(',') === 'child'));
+      note = `${other.map(c => c.labels.adult[0]).join(' · ')} ${other.length > 1 ? 'are' : 'is'} adult-only and hidden for ${AGE_NAME[state.age]}.`;
     }
     el.charAgeNote.hidden = !note;
     el.charAgeNote.textContent = note;
@@ -742,20 +756,21 @@ function portraitStage() {
 }
 
 function calligraphyStage() {
-  const bg = BACKGROUNDS.find(b => b.id === state.bg) || BACKGROUNDS[1];
+  const bg = BACKGROUNDS.find(b => b.id === state.bg) || BACKGROUNDS[0];
   const script = SCRIPTS.find(s => s.id === state.script) || SCRIPTS[0];
   const sealHTML = sealMarkup(state.seal, 'po-seal');
   const krHTML = `<span class="po-kr" style="font-family:${script.font}">${esc(state.ko || '이름')}</span>`;
   const corner = state.place.calligraphy === 'tr';
-  const poster = `<div class="poster" data-tone="${bg.tone}" data-ctone="${state.ctone}" style="background-image:url('assets/bg/${bg.img}.webp')">
+  /* 가운데 배치 — 시안과 같은 구도:
+     위쪽에 자간 넓은 영문 대문자, 가운데 가로 붓글씨, 그 오른쪽 아래에 작은 낙관. */
+  const poster = `<div class="poster" data-tone="${bg.tone}" data-ctone="${state.ctone}" data-bg="${bg.id}" style="background-image:url('assets/bg/${bg.img}.webp')">
     ${toneLayer('poster-tone')}
     <div class="poster-inner">
       ${corner ? '' : `<span class="po-en">${esc(state.name || 'Your name')}</span>`}
-      ${corner ? '' : krHTML}
-      ${corner ? '' : '<span class="po-rule"></span>'}
+      ${corner ? '' : `<div class="po-name">${krHTML}${sealHTML}</div>`}
       ${state.gift ? `<span class="po-gift">${esc(state.gift)}</span>` : ''}
       ${state.from ? `<span class="po-from">From ${esc(state.from)}</span>` : ''}
-      ${corner ? `<div class="po-mark"><span class="po-en po-en--mark">${esc(state.name || 'Your name')}</span>${krHTML}${sealHTML}</div>` : sealHTML}
+      ${corner ? `<div class="po-mark"><span class="po-en po-en--mark">${esc(state.name || 'Your name')}</span>${krHTML}${sealHTML}</div>` : ''}
     </div>
   </div>`;
   if (state.pkg.calligraphy === 'framed') {
@@ -795,22 +810,35 @@ function fitType(host) {
   }
   const p = host.querySelector('.po-kr');
   if (p) {
-    const len = Math.max(1, p.textContent.replace(/\s/g, '').length);
     const k = nameSizeK();
     const corner = !!host.querySelector('.po-mark');
-    const base = Math.min(w * 0.58 / len, h * 0.24);
-    const cap = corner
-      ? Math.min(w * 0.22, (h * 0.62 - 16) / (len * 1.04 + 1.45))
-      : Math.min(w * 0.74 / (len * 0.95), h * 0.30);
-    const size = Math.max(18, Math.min((corner ? base * 0.82 : base) * k, cap));
-    p.style.fontSize = size + 'px';
+    let size;
+    if (corner) {
+      const len = Math.max(1, p.textContent.replace(/\s/g, '').length);
+      const base = Math.min(w * 0.58 / len, h * 0.24);
+      const cap = Math.min(w * 0.22, (h * 0.62 - 16) / (len * 1.04 + 1.45));
+      size = Math.max(18, Math.min(base * 0.82 * k, cap));
+      p.style.fontSize = size + 'px';
+    } else {
+      /* 가운데 배치 — 글자 폭을 실제로 재어 포스터 폭의 72%에 맞춘다(폰트마다 글자 폭이 달라서). */
+      p.style.fontSize = '100px';
+      const at100 = p.getBoundingClientRect().width || 100 * Math.max(1, p.textContent.replace(/\s/g, '').length);
+      size = Math.min(100 * (w * 0.72) / Math.max(1, at100) * k, h * 0.30);
+      size = Math.max(16, size);
+      p.style.fontSize = size + 'px';
+    }
     const seal = host.querySelector('.po-seal');
     if (seal) {
-      const ss = Math.max(18, Math.min(w * 0.068, size * 0.55));
+      const ss = corner
+        ? Math.max(18, Math.min(w * 0.068, size * 0.55))
+        : Math.max(15, Math.min(w * 0.046, size * 0.30));     /* 이름 오른쪽 아래 작은 낙관 */
       seal.style.width = ss + 'px';
       seal.style.height = ss + 'px';
     }
   }
+  /* 영문 이름 — 넓게 자간을 띄운 세리프 대문자 */
+  const en = host.querySelector('.po-en');
+  if (en) en.style.fontSize = Math.max(9, Math.round(w * 0.028)) + 'px';
 }
 
 function renderPreview() {
