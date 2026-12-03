@@ -113,11 +113,11 @@ h2 em{font-style:italic}
 
 /* ───────────── 4. TOP NAVBAR ───────────── */
 .site-header{
-  position:sticky;top:0;z-index:80;background:rgba(255,255,255,.88);
+  position:sticky;top:0;z-index:80;background:#fff;
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--line);transition:background .3s,border-color .3s;
+  border-bottom:1px solid var(--line);transition:box-shadow .3s;
 }
-.site-header.is-stuck{background:rgba(255,255,255,.96)}
+.site-header.is-stuck{box-shadow:0 1px 12px -6px rgba(0,0,0,.18)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:28px;height:var(--nav-h)}
 .wordmark{display:inline-flex;align-items:center;gap:10px;flex:none}
 .wordmark-dot{width:8px;height:8px;background:var(--accent);display:block;flex:none}
