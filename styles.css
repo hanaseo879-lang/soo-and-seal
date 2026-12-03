@@ -225,6 +225,7 @@ h2 em{font-style:italic}
   transition:border-color .25s,color .25s,box-shadow .25s;color:var(--ink-2);
 }
 .chip small{font-size:9px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
+.chip[hidden]{display:none}   /* Child · Baby 스위치 OFF 상태에서만 */
 .chip:hover{border-color:var(--line-2)}
 .chip.is-active{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
 .chip.is-active small{color:var(--muted)}
@@ -247,6 +248,8 @@ h2 em{font-style:italic}
 .fchip.is-active small{color:rgba(255,255,255,.55)}
 
 .char-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:18px;padding-left:50px}
+.char-age-note{margin:10px 0 0;padding-left:50px;font-size:11px;line-height:1.6;color:var(--muted-2);letter-spacing:.01em}
+.char-age-note[hidden]{display:none}
 .char-card{
   min-width:0;border:1px solid var(--line);background:var(--paper);padding:0;text-align:left;position:relative;
   transition:border-color .25s,box-shadow .25s;overflow:hidden;
@@ -731,6 +734,7 @@ h2 em{font-style:italic}
   .field-head h3{font-size:20px}
   .chips,.char-filter,.char-grid,.upload,.name-row,.hint,.gift-fields,.pkg-list,.opt-grid,.bg-grid,.name-style,.tone-block{padding-left:0}
   .char-grid{grid-template-columns:repeat(3,1fr);gap:7px}
+  .char-age-note{padding-left:0}
   .char-meta{padding:8px 7px 9px}
   .char-meta b{font-size:12px}
   .char-meta em{font-size:9px}

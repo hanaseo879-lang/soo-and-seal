@@ -19,13 +19,16 @@ const BRAND = {
 /* ───────────── 2. DATA ───────────── */
 /* 실제로 완성된 초상화 15점만 라이브에 노출한다.
    Child · Baby 를 골라도 같은 초상화가 그대로 보이고, 호칭만 세자·옹주처럼
-   아이용으로 바뀐다(그림은 업로드한 아이 사진의 얼굴로 다시 그려진다). */
+   아이용으로 바뀐다(그림은 업로드한 아이 사진의 얼굴로 다시 그려진다).
+   단, 성인 전용 컨셉(ageOnly:'adult')은 Child · Baby / Youth · Teen 목록에서
+   아예 숨긴다 — 기생(Royal Muse)처럼 아동에게 오해를 살 수 있는 컨셉과
+   스포츠카 운전(Sunset King)처럼 어린이에게 부자연스러운 장면. */
 const CHARACTERS = [
   { id:'king',       art:'art-01-king',       cat:'classic', tone:'dark',  labels:{ adult:['King','왕'],                youth:['Young King','젊은 왕'],        child:['Crown Prince','세자'] } },
   { id:'queen',      art:'art-02-queen',      cat:'classic', tone:'dark',  labels:{ adult:['Queen','중전'],              youth:['Young Queen','젊은 중전'],     child:['Royal Princess','옹주'] } },
   { id:'general',    art:'art-03-general',    cat:'classic', tone:'light', labels:{ adult:['Admiral','이순신'],           youth:['Young Admiral','젊은 장군'],   child:['Little General','꼬마 장군'] } },
   { id:'kpop',       art:'art-04-kpop',       cat:'classic', tone:'light', labels:{ adult:['K-Pop Fusion','퓨전 한복'],    youth:['K-Pop Idol','아이돌'],         child:['K-Pop Star','꼬마 스타'] } },
-  { id:'gisaeng',    art:'art-05-gisaeng',    cat:'classic', tone:'dark',  labels:{ adult:['Royal Muse','기생'],           youth:['Young Muse','젊은 예인'],      child:['Little Dancer','꼬마 예인'] } },
+  { id:'gisaeng',    art:'art-05-gisaeng',    cat:'classic', tone:'dark',  ageOnly:['adult'], labels:{ adult:['Royal Muse','기생'],           youth:['Young Muse','젊은 예인'],      child:['Little Dancer','꼬마 예인'] } },
   { id:'noble-lady', art:'art-06-noble-lady', cat:'classic', tone:'dark',  labels:{ adult:['Noble Lady','아씨'],           youth:['Young Lady','아가씨'],         child:['Little Lady','꼬마 아씨'] } },
   { id:'blacksmith', art:'art-07-blacksmith', cat:'classic', tone:'light', labels:{ adult:['Master Blacksmith','대장장이'], youth:['Apprentice Smith','도제'],     child:['Little Smith','꼬마 장인'] } },
   { id:'scholar',    art:'art-08-scholar',    cat:'classic', tone:'dark',  labels:{ adult:['Noble Scholar','선비'],        youth:['Young Scholar','젊은 선비'],   child:['Little Scholar','꼬마 선비'] } },
@@ -35,10 +38,24 @@ const CHARACTERS = [
   { id:'beach',      art:'art-12-beach-sunglasses', cat:'modern', tone:'dark', badge:'Modern Mix', labels:{ adult:['Beach Muse','해변 아씨'], youth:['Sunny Muse','햇살 아가씨'], child:['Beach Girl','꼬마 해변'] } },
   { id:'subway',     art:'art-13-subway',     cat:'modern', tone:'dark', badge:'Modern Mix', labels:{ adult:['Commute Scholar','출근 선비'], youth:['Subway Scholar','지하철 선비'], child:['Platform Kid','꼬마 지하철'] } },
   { id:'headset',    art:'art-14-headset',    cat:'modern', tone:'dark', badge:'Modern Mix', labels:{ adult:['Music Muse','음악 아씨'], youth:['Playlist Muse','플레이리스트'], child:['Little Listener','꼬마 음악'] } },
-  { id:'sportscar',  art:'art-15-sportscar',  cat:'modern', tone:'light', badge:'Modern Mix', labels:{ adult:['Sunset King','드라이브 왕'], youth:['Coastal King','해안 왕'], child:['Little Driver','꼬마 드라이버'] } }
+  { id:'sportscar',  art:'art-15-sportscar',  cat:'modern', tone:'light', ageOnly:['adult'], badge:'Modern Mix', labels:{ adult:['Sunset King','드라이브 왕'], youth:['Coastal King','해안 왕'], child:['Little Driver','꼬마 드라이버'] } }
 ];
 
 const ART_FOR = (c) => c.art;
+
+/* ── 나이대 오픈 스위치 ──────────────────────────────────────────────
+   Child · Baby(0–11)는 아이 초상화(세자·옹주 그림)가 아직 준비 중이라
+   지금은 버튼을 숨기고 Adult · Youth 만 보여준다.
+   아이 그림이 들어오면 이 값을 true 로 바꾸면 버튼이 다시 나타난다. */
+const CHILD_AGE_ENABLED = false;
+
+/* 나이대별 노출 규칙 — 성인 전용 컨셉은 다른 나이대 목록에 올리지 않는다. */
+const charAllowed = (c, age) => !c.ageOnly || c.ageOnly.includes(age);
+const charsForAge = (age = state.age) => CHARACTERS.filter(c => charAllowed(c, age));
+const gridCharsFor = (age = state.age, cat = state.charCat) => {
+  const list = charsForAge(age);
+  return cat === 'all' ? list : list.filter(c => c.cat === cat);
+};
 
 const CHAR_CATS = [
   { id:'all',     name:'All',               n:CHARACTERS.length },
@@ -498,6 +515,7 @@ const el = {
   navToggle: $('#navToggle'),
   charGrid: $('#charGrid'),
   charFilter: $('#charFilter'),
+  charAgeNote: $('#charAgeNote'),
   ageChips: $('#ageChips'),
   portraitPkgs: $('#portraitPkgs'),
   calliPkgs: $('#calliPkgs'),
@@ -609,7 +627,7 @@ function applyBrand() {
 
 /* ───────────── 6. RENDERERS ───────────── */
 function renderCharacters() {
-  const list = CHAR_CATS.find(t => t.id === state.charCat) ? CHARACTERS.filter(c => state.charCat === 'all' || c.cat === state.charCat) : CHARACTERS;
+  const list = gridCharsFor();
   el.charGrid.innerHTML = list.map(c => {
     const [en, ko] = c.labels[state.age];
     return `<button type="button" class="char-card${c.id === state.char ? ' is-active' : ''}${c.cat === 'modern' ? ' char-card--modern' : ''}" data-char="${c.id}" role="radio" aria-checked="${c.id === state.char}">
@@ -623,7 +641,17 @@ function renderCharacters() {
       const on = b.dataset.charCat === state.charCat;
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-checked', String(on));
+      const n = gridCharsFor(state.age, b.dataset.charCat).length;   /* 나이대에 맞는 실제 개수 */
+      const small = $('small', b);
+      if (small) small.textContent = String(n);
     });
+  }
+  if (el.charAgeNote) {
+    const hidden = CHARACTERS.filter(c => !charAllowed(c, state.age));
+    el.charAgeNote.hidden = hidden.length === 0;
+    el.charAgeNote.textContent = hidden.length
+      ? `${hidden.map(c => c.labels.adult[0]).join(' · ')} ${hidden.length > 1 ? 'are' : 'is'} adult-only and hidden for ${AGE_NAME[state.age]}.`
+      : '';
   }
 }
 
@@ -895,6 +923,12 @@ function setAge(age) {
     chip.classList.toggle('is-active', on);
     chip.setAttribute('aria-checked', String(on));
   });
+  /* 지금 보고 있던 캐릭터가 이 나이대에 없으면 첫 허용 캐릭터로 바꾼다. */
+  const cur = CHARACTERS.find(c => c.id === state.char);
+  if (!cur || !charAllowed(cur, age)) {
+    const first = gridCharsFor(age, state.charCat)[0] || charsForAge(age)[0];
+    if (first) state.char = first.id;
+  }
   renderCharacters();
   renderPreview();
 }
@@ -1069,8 +1103,8 @@ function bind() {
       if (!b) return;
       state.charCat = b.dataset.charCat;
       renderCharacters();
-      if (!CHARACTERS.some(c => c.id === state.char && (state.charCat === 'all' || c.cat === state.charCat))) {
-        const first = CHARACTERS.find(c => state.charCat === 'all' || c.cat === state.charCat);
+      if (!gridCharsFor().some(c => c.id === state.char)) {
+        const first = gridCharsFor()[0];
         if (first) { state.char = first.id; renderCharacters(); renderPreview(); }
       }
     });
@@ -1269,9 +1303,19 @@ function bind() {
 }
 
 /* ───────────── 11. INIT ───────────── */
+function applyAgeSwitches() {
+  $$('.chip[data-age="child"]', el.ageChips).forEach(chip => {
+    chip.hidden = !CHILD_AGE_ENABLED;                       /* false → Child · Baby 버튼 숨김 */
+    chip.setAttribute('aria-hidden', String(!CHILD_AGE_ENABLED));
+    chip.tabIndex = CHILD_AGE_ENABLED ? 0 : -1;
+  });
+  if (!CHILD_AGE_ENABLED && state.age === 'child') { state.age = 'adult'; state.char = 'king'; }
+}
+
 function init() {
   applyBrand();
   hydrateSeals();
+  applyAgeSwitches();
   renderCharacters();
   renderPackages();
   renderScripts();

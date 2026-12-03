@@ -157,6 +157,7 @@
             <div class="chips" id="ageChips" role="radiogroup" aria-label="Subject age">
               <button class="chip is-active" data-age="adult" role="radio" aria-checked="true">Adult<small>Grown-up</small></button>
               <button class="chip" data-age="youth" role="radio" aria-checked="false">Youth · Teen<small>12–19</small></button>
+              <!-- Child · Baby (0–11): 아이 초상화가 준비될 때까지 숨김. app.js 의 CHILD_AGE_ENABLED = true 로 다시 켠다. -->
               <button class="chip" data-age="child" role="radio" aria-checked="false">Child · Baby<small>0–11</small></button>
             </div>
           </section>
@@ -172,6 +173,7 @@
               <button type="button" class="fchip" data-char-cat="modern" role="radio" aria-checked="false">Modern Mix <small>5</small></button>
             </div>
             <div class="char-grid" id="charGrid" role="radiogroup" aria-label="Portrait character"></div>
+            <p class="char-age-note" id="charAgeNote" hidden></p>
           </section>
 
           <section class="field-group">
