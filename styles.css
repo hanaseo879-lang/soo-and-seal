@@ -709,3 +709,43 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
 }
+
+/* ── 이름 글씨색 (Name colour) ──────────────────────────────
+   auto 는 지금까지처럼 그림 밝기에 따라 먹/크림을 자동 판정(data-tone).
+   다른 색을 고르면 그 색으로 덮어쓴다. */
+.name-mark[data-ncolor="ink"] .name-kr,
+.case-vname[data-ncolor="ink"] .case-kr,
+.poster[data-ncolor="ink"] strong{color:#171310;text-shadow:0 0 14px rgba(250,246,238,.95),0 0 6px rgba(250,246,238,.85)}
+.name-mark[data-ncolor="cream"] .name-kr,
+.case-vname[data-ncolor="cream"] .case-kr,
+.poster[data-ncolor="cream"] strong{color:#f8f4ec;text-shadow:0 0 12px rgba(14,10,6,.78),0 0 5px rgba(14,10,6,.85)}
+.name-mark[data-ncolor="gold"] .name-kr,
+.case-vname[data-ncolor="gold"] .case-kr,
+.poster[data-ncolor="gold"] strong{color:#c9a24d;text-shadow:0 0 12px rgba(14,10,6,.72),0 0 5px rgba(14,10,6,.8)}
+.name-mark[data-ncolor="seal"] .name-kr,
+.case-vname[data-ncolor="seal"] .case-kr,
+.poster[data-ncolor="seal"] strong{color:#9e2a2b;text-shadow:0 0 12px rgba(250,246,238,.9),0 0 5px rgba(250,246,238,.8)}
+.name-mark[data-ncolor="gold"] .seal img,.case-vname[data-ncolor="gold"] .seal img{filter:saturate(1.05)}
+
+/* 색 칩 */
+.chip--color{padding-left:10px}
+.chip--color .sw{width:15px;height:15px;border-radius:50%;border:1px solid rgba(0,0,0,.22);margin-right:7px;flex:0 0 auto}
+.chip--color[aria-pressed="true"] .sw{border-color:rgba(255,255,255,.65)}
+
+/* 본 페이지 'Make it yours' 묶음 */
+.pv-personal{display:grid;gap:24px;margin:20px 0 10px;max-width:780px}
+.pv-personal .name-block{margin:0}
+.pv-personal .nfield.name-nfield{max-width:420px}
+
+/* Review order 창 — 고른 형식 한 줄, 사진, 결제 안내 */
+.review-pick{font-size:14px;line-height:1.5;color:var(--muted);margin:-8px 0 16px}
+.review-pick b{color:var(--ink);font-weight:600}
+.rv-photo{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--soft);margin:0 0 16px}
+.rv-photo-txt{display:flex;flex-direction:column;gap:3px;font-size:13.5px;line-height:1.45}
+.rv-photo-txt b{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rv-photo .btn{flex:0 0 auto}
+.rv-checkout{font-size:13px;line-height:1.6;color:var(--muted);background:var(--soft);border-left:3px solid var(--seal);padding:10px 12px;margin:6px 0 14px}
+.rv-checkout b{color:var(--ink)}
+.rv-checkout:empty{display:none}
+
+.rv-photo[hidden]{display:none}

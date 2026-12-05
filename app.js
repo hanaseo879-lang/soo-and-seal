@@ -28,22 +28,61 @@ const CONFIG = {
     since: '2026'
   },
   payment: {
-    /* Gumroad 상품 URL — 지금은 상품별 링크 하나로 네 형식을 모두 받는다.
-       형식별로 따로 링크를 받게 되면 아래 값만 갈아끼우면 된다. */
+    /* Gumroad 상품 + 버전(옵션) 직행 설정.
+       · product  : 상품 주소. 뒤에 `?option=<버전 ID>&wanted=true` 를 붙이면
+                    상품 소개 페이지를 건너뛰고 그 버전이 담긴 결제창(/checkout)이 바로 열린다.
+       · versions : 사이트 패키지 id → Gumroad 버전 ID.
+                    Gumroad 편집 화면의 버전별 'Share' 링크에 들어 있는 `?option=...` 값과 같다.
+       · labels   : 결제창에 실제로 보이는 버전 이름 — 고객에게 같은 말로 안내한다.
+       · case     : 폰케이스는 기종이 곧 버전이다(모두 $49).
+       버전을 새로 만들거나 이름을 바꾸면 이 블록만 고치면 된다. */
     gumroad: {
       portrait: {
-        digital:  'https://hanaseo4.gumroad.com/l/soo-seal-portrait',
-        print8:   'https://hanaseo4.gumroad.com/l/soo-seal-portrait',
-        framed8:  'https://hanaseo4.gumroad.com/l/soo-seal-portrait',
-        framed11: 'https://hanaseo4.gumroad.com/l/soo-seal-portrait',
-        case:     'https://hanaseo4.gumroad.com/l/soo-seal-phone-case'
+        product: 'https://hanaseo4.gumroad.com/l/soo-seal-portrait',
+        versions: {
+          digital:  'xT31qvBQOPbirzzKZqNxWg==',
+          print8:   'KUywAUEK1YUKc0Y9b2MjPg==',
+          framed8:  'fmdbryU0dW7EFiiWBAoYww==',
+          framed11: 'WLV35HM0Dr_EtSwTNPTXdQ=='
+        },
+        labels: {
+          digital:  'Digital Portrait (300 dpi)',
+          print8:   '8 x 10 Fine Art Print (Unframed)',
+          framed8:  '8 x 10 Framed Print',
+          framed11: '11 x 14 Framed Print'
+        }
       },
       calligraphy: {
-        digital:  'https://hanaseo4.gumroad.com/l/soo-seal-calligraphy',
-        print8:   'https://hanaseo4.gumroad.com/l/soo-seal-calligraphy',
-        framed8:  'https://hanaseo4.gumroad.com/l/soo-seal-calligraphy',
-        framed11: 'https://hanaseo4.gumroad.com/l/soo-seal-calligraphy',
-        case:     'https://hanaseo4.gumroad.com/l/soo-seal-phone-case'
+        product: 'https://hanaseo4.gumroad.com/l/soo-seal-calligraphy',
+        versions: {
+          digital:  'ncg3S0wUWmLrLz44LnaXZQ==',
+          print8:   'Bfjk1uFJ79O7HY6oG8dJ8g==',
+          framed8:  'SYsJh27lmmReSMK4S6ffWg==',
+          framed11: 'aojPZQGYuNnx-aXF82e8nA=='
+        },
+        labels: {
+          digital:  'Digital Calligraphy (300 dpi)',
+          print8:   '8 x 10 Fine Art Print (Unframed)',
+          framed8:  '8 x 10 Framed Print',
+          framed11: '11 x 14 Framed Print'
+        }
+      },
+      case: {
+        product: 'https://hanaseo4.gumroad.com/l/soo-seal-phone-case',
+        versions: {
+          'iPhone 18 Pro Max': 'rVbdFvn4EU8mN9dnj03fHg==',
+          'iPhone 18 Pro':     'y8Om1CPlmRhzvI8wCfl5kg==',
+          'iPhone 17 Pro Max': 'j5FNgAR25GBunQvThIo7rw==',
+          'iPhone 17 Pro':     'p1FANRHjpgERzlKXOLdOOw==',
+          'iPhone 17 Air':     'oJiLxjak0J8eWbzjvWormg==',
+          'iPhone 17':         'cQPr4MiAesbHofBj2SHnsg==',
+          'iPhone 16 Pro Max': '191oHSrNBuUekPJ4LG_1ug==',
+          'iPhone 16 Pro':     '9zUac2OTfExUJvgwFD6khw==',
+          'iPhone 16':         '2DjIc6i6tUrmN4EUehkJWQ==',
+          'iPhone 15 Pro Max': 'BrQgTivi8s8rURJFxyJ74g==',
+          'iPhone 15 Pro':     '4KsrKLGMLn8Y22C8QkKOlQ==',
+          'iPhone 15':         'pkkKWeJSEMX3dNYRsp5ZXw=='
+        }
       }
     }
   },
@@ -190,7 +229,15 @@ const FORMATS = [
 const PACKAGES = { portrait: FORMATS, calligraphy: FORMATS };
 const CASE_MODELS = ['iPhone 18 Pro Max','iPhone 18 Pro','iPhone 17 Pro Max','iPhone 17 Pro','iPhone 17 Air','iPhone 17','iPhone 16 Pro Max','iPhone 16 Pro','iPhone 16','iPhone 15 Pro Max','iPhone 15 Pro','iPhone 15'];
 
-const SIZES = [ { id:'sm', name:'Small', k:.8 }, { id:'md', name:'Medium', k:1 }, { id:'lg', name:'Large', k:1.3 } ];
+const SIZES = [ { id:'sm', name:'Small', k:.8 }, { id:'md', name:'Medium', k:1 }, { id:'lg', name:'Large', k:1.25 } ];
+/* 이름 글씨색 — auto 는 지금처럼 그림 밝기를 보고 먹/크림을 자동으로 고른다. */
+const NAME_COLORS = [
+  { id:'auto',  name:'Auto',      ko:'자동',   css:'' },
+  { id:'ink',   name:'Ink',       ko:'먹색',   css:'#171310' },
+  { id:'cream', name:'Cream',     ko:'크림',   css:'#f8f4ec' },
+  { id:'gold',  name:'Gold',      ko:'금색',   css:'#c9a24d' },
+  { id:'seal',  name:'Seal red',  ko:'인장 적', css:'#9e2a2b' }
+];
 const PLACEMENTS = {
   portrait:    [ { id:'tr', name:'Top right' }, { id:'tl', name:'Top left' } ],
   calligraphy: [ { id:'center', name:'Centred' }, { id:'corner', name:'Corner block' } ]
@@ -454,6 +501,7 @@ const state = {
   bg: 'hanji',
   ctone: 'gold',
   pbg: 'hanji',
+  nameColor: 'auto',
   name: 'Sophia',
   ko: '소피아',
   gift: '',
@@ -525,6 +573,9 @@ const isChild = () => isChildCat(currentChar());
 const CAT_LABEL = { men:'Men', women:'Women', boys:'Kids', girls:'Kids', couple:'Couple & family', dog:'Dogs', cat:'Cats' };
 const catLabel = id => CAT_LABEL[id] || ((CATS.find(c => c.id === id) || {}).name || 'Portrait');
 const sizeK = () => (SIZES.find(s => s.id === state.nameSize) || SIZES[1]).k;
+const currentNameColor = () => NAME_COLORS.find(c => c.id === state.nameColor) || NAME_COLORS[0];
+/* 미리보기 요소에 붙일 이름 글씨색 속성 — auto 는 기존 휘도 판정(data-tone)을 그대로 쓴다. */
+const ncolorAttr = () => ` data-ncolor="${state.nameColor || 'auto'}"`;
 const sealSrc = id => `assets/img/seal-${id}.png`;
 const charactersFor = cat => CHARACTERS.filter(c => cat === 'all' || c.cat === cat);
 const countCat = cat => charactersFor(cat).length;
@@ -532,10 +583,10 @@ const countCat = cat => charactersFor(cat).length;
 const el = {};
 function grab() {
   ['stageMain','stageModal','reviewBtn','previewPrice','previewTag','previewNote','hangulOut','hangulOut2',
-   'enName','enName2','nmName','nmHangul','giftMsg','giftMsg2','giftFrom','giftFrom2','giftCount','giftCount2',
+   'enName','enName2','nmName','nmHangul','pvName','pvHangul','giftMsg','giftMsg2','giftFrom','giftFrom2','giftCount','giftCount2',
    'photoInput','dropZone','uploadEmpty','uploadFilled','photoThumb','photoName','photoSize',
    'reviewModal','summaryList','modalTotal','modalDelivery','giftToggle','giftPanel','giftName','giftEmail',
-   'giftModeBar','giftModeOff',
+   'giftModeBar','giftModeOff','reviewTitle','reviewPick','rvPhotoRow','rvPhotoState','rvPhotoBtn','rvCheckout',
    'giftAddr','giftCity','giftZip','giftCountry','giftHide','payBtn','payNote',
    'trackModal','trackForm','trackOrder','trackEmail','trackBtn','trackOut',
    'toast','siteHeader','pvPoster','pvPicked','namePicked','charIntro','stChips','pvChips'
@@ -612,6 +663,8 @@ function renderPickers() {
   $('#stSeals').innerHTML = seals;
   const stPortraitSeals = document.getElementById('stPortraitSeals');
   if (stPortraitSeals) stPortraitSeals.innerHTML = seals;
+  const pvPortraitSeals = document.getElementById('pvPortraitSeals');
+  if (pvPortraitSeals) pvPortraitSeals.innerHTML = seals;
   $('#pvBgs').innerHTML = bgs;
   $('#stBgs').innerHTML = bgs;
 }
@@ -632,14 +685,21 @@ function renderTones() {
   ['toneGrid','toneGrid2'].forEach(id => { const n = document.getElementById(id); if (n) n.innerHTML = html; });
 }
 function renderPBgs() {
-  $('#pbgGrid').innerHTML = PORTRAIT_BGS.map(b =>
+  const html = PORTRAIT_BGS.map(b =>
     `<button type="button" class="tone" data-pbg="${b.id}" aria-pressed="${b.id === state.pbg}">
       <span class="sw" style="background:${b.sw}"></span><span class="tn">${esc(b.name)}</span>
     </button>`).join('');
+  ['pbgGrid','pvPBgs'].forEach(id => { const n = document.getElementById(id); if (n) n.innerHTML = html; });
+}
+function nameColorChipsHTML() {
+  return NAME_COLORS.map(c => `<button type="button" class="chip chip--color" data-ncolor="${c.id}" aria-pressed="${c.id === state.nameColor}">
+    <i class="sw" aria-hidden="true" style="${c.css ? `background:${c.css}` : 'background:linear-gradient(135deg,#171310 0 48%,#f8f4ec 52% 100%)'}"></i>${esc(c.name)}</button>`).join('');
 }
 function renderNameStyle() {
   const sizeHTML = SIZES.map(s => `<button type="button" class="chip" data-size="${s.id}" aria-pressed="${s.id === state.nameSize}">${s.name}</button>`).join('');
-  ['sizeChipsPortrait','sizeChipsCalli'].forEach(id => { const n = document.getElementById(id); if (n) n.innerHTML = sizeHTML; });
+  ['sizeChipsPortrait','sizeChipsCalli','pvNameSizes','pvPortraitSizes'].forEach(id => { const n = document.getElementById(id); if (n) n.innerHTML = sizeHTML; });
+  const colorHTML = nameColorChipsHTML();
+  ['pvNameColors','pvPortraitColors','stNameColorsP','stNameColorsC'].forEach(id => { const n = document.getElementById(id); if (n) n.innerHTML = colorHTML; });
   [['portrait','placeChipsPortrait'],['calligraphy','placeChipsCalli']].forEach(([tab, id]) => {
     const box = document.getElementById(id); if (!box) return;
     box.innerHTML = PLACEMENTS[tab].map(p => `<button type="button" class="chip" data-place="${p.id}" data-place-tab="${tab}" aria-pressed="${p.id === state.place[tab]}">${p.name}</button>`).join('');
@@ -661,7 +721,7 @@ function renderPackages() {
 }
 
 function setHangulText() {
-  [el.hangulOut, el.hangulOut2].forEach(node => { if (node) node.textContent = state.ko || '—'; });
+  [el.hangulOut, el.hangulOut2, el.pvHangul].forEach(node => { if (node) node.textContent = state.ko || '—'; });
   if (el.nmHangul) {
     el.nmHangul.textContent = state.ko || '—';
     el.nmHangul.style.fontFamily = currentBrush().font;
@@ -746,8 +806,8 @@ function syncSelections() {
     el.namePicked.innerHTML = `Selected: <b>${esc(b.name)}</b> brush · <b>${esc(s.name)}</b> seal · <b>${esc(g.name)}</b> ground.`;
   }
 
-  /* studio name fields + Name 섹션 입력창 하나로 동기화 */
-  [el.enName, el.enName2, el.nmName].forEach(input => {
+  /* studio name fields + Name·Portrait 섹션 입력창 하나로 동기화 */
+  [el.enName, el.enName2, el.nmName, el.pvName].forEach(input => {
     if (input && input.value !== state.name) input.value = state.name;
   });
   setHangulText();
@@ -783,7 +843,7 @@ function posterInner() {
 function posterHTML(frame) {
   const bg = currentBg();
   const corner = state.place.calligraphy === 'corner';
-  const poster = `<div class="poster${corner ? ' corner' : ''}" data-tone="${posterTone()}" style="background-image:url('assets/bg/${bg.img}.webp')">${posterInner()}</div>`;
+  const poster = `<div class="poster${corner ? ' corner' : ''}" data-tone="${posterTone()}"${ncolorAttr()} style="background-image:url('assets/bg/${bg.img}.webp')">${posterInner()}</div>`;
   if (frame === 'print') return `<div class="poster-print">${poster}</div>`;
   if (frame === 'digital') return poster;
   return `<div class="poster-framed" data-frame="${frame}">${poster}</div>`;
@@ -793,6 +853,7 @@ function paintPosters() {
   if (!node) return;
   const bg = currentBg();
   node.dataset.tone = posterTone();
+  node.dataset.ncolor = state.nameColor || 'auto';
   node.style.backgroundImage = `url('assets/bg/${bg.img}.webp')`;
   node.classList.toggle('corner', state.place.calligraphy === 'corner');
   node.innerHTML = posterInner();
@@ -809,7 +870,7 @@ function portraitHTML() {
       <div class="art-tint" aria-hidden="true"></div>
       ${toneLayer}
       <div class="art-wm" aria-hidden="true"></div>
-      <div class="name-mark" data-tone="${nameTone(state.place.portrait)}" data-place="${state.place.portrait}">
+      <div class="name-mark" data-tone="${nameTone(state.place.portrait)}"${ncolorAttr()} data-place="${state.place.portrait}">
         <span class="name-kr">${esc(state.ko || '이름')}</span>
         <i class="seal"><img src="${sealSrc(state.seal)}" alt="" width="48" height="48"></i>
       </div>
@@ -843,7 +904,7 @@ function caseStageHTML() {
     /* 이름·낙관은 초상화 안 오른쪽 위 여백에 배경·테두리 없이 세로로 작게. 얼굴·머리 장식과 겹치지 않는 자리. */
     const nameLen = Math.max(1, String(state.ko || '이름').replace(/\s/g, '').length);
     /* 인쇄 시안과 같은 비율 — 초상화 폭의 7%(이름이 길면 높이에 맞춰 줄임), 크기 선택값 k 적용 */
-    nameMark = `<div class="case-vname" data-tone="${nameTone(state.place.portrait)}" aria-hidden="true" style="--n:${nameLen};--k:${sizeK()}">
+    nameMark = `<div class="case-vname" data-tone="${nameTone(state.place.portrait)}"${ncolorAttr()} aria-hidden="true" style="--n:${nameLen};--k:${sizeK()}">
         <span class="case-kr">${esc(state.ko || '이름')}</span>
         <i class="seal"><img src="${sealSrc(state.seal)}" alt="" width="48" height="48"></i>
       </div>`;
@@ -859,7 +920,7 @@ function caseStageHTML() {
     brand = `<span class="case-brand" aria-hidden="true">SOO &amp; SEAL · SEOUL</span>`;
     /* 그림은 아래 절반에만 깔고, 이름·낙관은 위 여백(카메라 섬 아래~그림 위)에 올린다 */
     art = `<div class="case-print" aria-hidden="true" style="background-image:url('assets/bg/${bg.img}.webp')"><div class="art-wm"></div>${toneLayer}</div>
-      <div class="poster case-nameposter" data-tone="light" style="--n:${koLen}">
+      <div class="poster case-nameposter" data-tone="light"${ncolorAttr()} style="--n:${koLen}">
         <small>${esc(state.name || 'Your name')}</small>
         <strong style="font-family:${brush.font}">${esc(state.ko || '이름')}</strong>
         <i class="seal"><img src="${sealSrc(seal.id)}" alt="" width="48" height="48"></i>
@@ -948,7 +1009,7 @@ function renderSummary() {
     rows.push(['Background', esc((PORTRAIT_BGS.find(b => b.id === state.pbg) || PORTRAIT_BGS[0]).name)]);
     rows.push(['Photo', state.photo
       ? `<span class="sum-photo"><img src="${state.photo}" alt=""><span><span class="fn">${esc(state.photoName || 'photo')}</span><span class="fs">${esc(state.photoMeta || '')}</span></span></span>`
-      : 'Not uploaded yet <em>Add it in step 01</em>']);
+      : 'Not uploaded yet <em>Add it above</em>']);
     if (isChild()) rows.push(['Guardian consent', state.consent
       ? 'Confirmed'
       : '<b>Needed</b> <em>Tick the box under Choose a character</em>']);
@@ -960,8 +1021,8 @@ function renderSummary() {
   }
   rows.push(['Name', `${esc(state.name || '—')} <em>${esc(state.ko || '—')}</em>`]);
   rows.push(['Name size', (SIZES.find(s => s.id === state.nameSize) || SIZES[1]).name]);
+  rows.push(['Name colour', `${esc(currentNameColor().name)} <em>${esc(state.nameColor === 'auto' ? 'follows the artwork' : currentNameColor().ko)}</em>`]);
   rows.push(['Placement', (PLACEMENTS[state.tab].find(p => p.id === state.place[state.tab]) || PLACEMENTS[state.tab][0]).name]);
-  rows.push(['Colour tone', `${esc(currentTone().name)} <em>${esc(currentTone().ko)}</em>`]);
   rows.push(['Gift note', state.gift ? `${esc(state.gift)}${state.from ? ` <em>— ${esc(state.from)}</em>` : ''}` : 'None']);
   if (state.giftTo.on) {
     const g = state.giftTo;
@@ -971,10 +1032,29 @@ function renderSummary() {
   if (pkg.id === 'case') rows.push(['iPhone model', esc(state.caseModel)]);
   rows.push(['Format', `${esc(pkg.name)} <em>${money(pkg.price)}</em>`]);
   rows.push(['Shipping', pkg.ship]);
+  const entry = gumroadEntry();
+  if (entry && entry.optionName) rows.push(['At checkout', `${esc(entry.optionName)} <em>Already selected for you</em>`]);
   el.summaryList.innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   el.modalTotal.textContent = money(pkg.price);
+
+  /* 방금 고른 작품과 형식을 창 맨 위에 한 줄로 */
+  if (el.reviewPick) el.reviewPick.innerHTML = `<b>${esc(pkg.name)}</b> · ${money(pkg.price)} · ${esc(pkg.ship)}`;
+  if (el.reviewTitle) el.reviewTitle.textContent = state.tab === 'portrait' ? 'Your portrait' : 'Your name piece';
+
+  /* 초상화는 사진이 있어야 제작이 시작된다 — 이 창에서 바로 올릴 수 있게 */
+  if (el.rvPhotoRow) {
+    const show = state.tab === 'portrait';
+    el.rvPhotoRow.hidden = !show;
+    if (show && el.rvPhotoState) {
+      el.rvPhotoState.innerHTML = state.photo
+        ? `Photo ready — <b>${esc(state.photoName || 'your photo')}</b> ${esc(state.photoMeta || '')}`
+        : 'No photo yet — add one so we can start the commission.';
+      if (el.rvPhotoBtn) el.rvPhotoBtn.textContent = state.photo ? 'Replace' : 'Add photo';
+    }
+  }
+
   let delivery = state.tab === 'portrait' && !state.photo
-    ? 'Add your photo in step 01 to start the commission. Each piece is hand-finished and printed in 3–5 business days.'
+    ? 'Add your photo above to start the commission. Each piece is hand-finished and printed in 3–5 business days.'
     : pkg.delivery;
   if (state.giftTo.on) {
     const g = state.giftTo, who = g.name || 'your recipient', digital = pkg.id === 'digital';
@@ -987,11 +1067,16 @@ function renderSummary() {
   /* payment */
   const url = gumroadURL();
   el.payBtn.textContent = url ? 'Continue to payment' : 'Email this selection';
+  if (el.rvCheckout) {
+    el.rvCheckout.innerHTML = url && entry && entry.optionName
+      ? `Gumroad checkout opens with <b>${esc(entry.optionName)}</b> already chosen — ${money(pkg.price)}, ${esc(pkg.ship.toLowerCase())}. There is nothing to pick again.`
+      : '';
+  }
   const giftLine = state.giftTo.on
     ? ` It ships as a gift to ${esc(state.giftTo.name || 'your recipient')} — use their address as the delivery address at checkout; no price goes on the packing slip.`
     : '';
   el.payNote.innerHTML = url
-    ? `Payment is handled by Gumroad. Your order number arrives by email, and you can follow it under <button type="button" class="link" data-track>Track order</button>. Your photo is not sent with this preview — we email a secure upload link after checkout.${giftLine}`
+    ? `Payment is handled by Gumroad. Your order number arrives by email, and you can follow it under <button type="button" class="link" data-track>Track order</button>. A secure photo upload link comes with your receipt if you have not added a photo here.${giftLine}`
     : `Ordering opens soon. Send us this selection and we will take it from here — <a href="${mailtoHref()}">${esc(CONFIG.brand.email)}</a>. Nothing is charged.`;
 }
 
@@ -1006,7 +1091,7 @@ function summaryText() {
   } else {
     lines.push(`Brush: ${currentBrush().name} · Ground: ${currentBg().name} · Seal: ${currentSeal().name}`);
   }
-  lines.push(`Name: ${state.name || '—'} (${state.ko || '—'}) · ${state.nameSize} · ${(PLACEMENTS[state.tab].find(p => p.id === state.place[state.tab]) || {}).name || ''}`);
+  lines.push(`Name: ${state.name || '—'} (${state.ko || '—'}) · ${state.nameSize} · ${(PLACEMENTS[state.tab].find(p => p.id === state.place[state.tab]) || {}).name || ''} · ${currentNameColor().name} lettering`);
   if (state.pkg[state.tab] === 'case') lines.push(`iPhone model: ${state.caseModel}`);
   if (state.gift) lines.push(`Gift note: ${state.gift}${state.from ? ` — ${state.from}` : ''}`);
   if (state.giftTo.on) {
@@ -1024,13 +1109,33 @@ function mailtoHref() {
 function pkgCode(id) {
   return ({ digital:'digital-300dpi', print8:'8x10-print', framed8:'8x10-framed', framed11:'11x14-framed', case:'iphone-case' })[id] || id;
 }
+/* 지금 고른 작품·형식이 Gumroad 에서 어느 상품의 어느 버전인지. */
+function gumroadEntry() {
+  const gum = CONFIG.payment.gumroad;
+  const pkgId = state.pkg[state.tab];
+  if (pkgId === 'case') {
+    const c = gum.case;
+    return c ? { product: c.product, option: c.versions[state.caseModel] || '', optionName: state.caseModel } : null;
+  }
+  const t = gum[state.tab];
+  if (!t) return null;
+  return { product: t.product, option: (t.versions || {})[pkgId] || '', optionName: (t.labels || {})[pkgId] || '' };
+}
+/* 결제 버튼이 여는 주소 — Gumroad 상품 소개 페이지를 건너뛰고 그 버전이 선택된 결제창으로 직행한다.
+   ?wanted=true 가 "바로 결제창", ?option=<버전 ID> 가 "그 버전 미리 선택"이다(공식 URL 파라미터).
+   나머지 사이트 파라미터(name·ko·format·character …)는 결제창에서 무시되는 메모용으로 함께 넘긴다. */
 function gumroadURL() {
-  const raw = CONFIG.payment.gumroad[state.tab] && CONFIG.payment.gumroad[state.tab][state.pkg[state.tab]];
-  if (!raw) return '';
+  const t = gumroadEntry();
+  if (!t || !t.product) return '';
   try {
-    const u = new URL(raw);
+    const u = new URL(t.product);
+    if (t.option) u.searchParams.set('option', t.option);
+    u.searchParams.set('wanted', 'true');
+    u.searchParams.set('quantity', '1');
     u.searchParams.set('name', state.name || '');
     u.searchParams.set('ko', state.ko || '');
+    u.searchParams.set('name_size', state.nameSize);
+    u.searchParams.set('name_color', state.nameColor);
     u.searchParams.set('format', pkgCode(currentPkg().id));
     if (state.giftTo.on) {
       u.searchParams.set('gift', '1');
@@ -1047,7 +1152,7 @@ function gumroadURL() {
       u.searchParams.set('seal', currentSeal().name);
     }
     return u.toString();
-  } catch (e) { return raw; }
+  } catch (e) { return t.product; }
 }
 
 /* ───────────── 8. OPTION LINKS / URL / VIEWS ───────────── */
@@ -1071,6 +1176,8 @@ function refreshOptionLinks() {
         if (tab === 'portrait') { q.set('char', state.char); q.set('pbg', state.pbg); q.set('seal', state.seal); }
         else { q.set('brush', state.script); q.set('seal', state.seal); q.set('bg', state.bg); }
         q.set('tone', state.ctone);
+        if (state.nameSize !== 'md') q.set('size', state.nameSize);
+        if (state.nameColor !== 'auto') q.set('ncolor', state.nameColor);
         if (state.name && state.name !== 'Sophia') q.set('name', state.name);
         if (state.isGift) q.set('gift', '1');
         return '?' + q.toString();
@@ -1090,6 +1197,8 @@ function writeUrl() {
   if (state.tab === 'portrait') { q.set('char', state.char); q.set('pbg', state.pbg); q.set('seal', state.seal); }
   else { q.set('brush', state.script); q.set('seal', state.seal); q.set('bg', state.bg); }
   q.set('tone', state.ctone);
+  if (state.nameSize !== 'md') q.set('size', state.nameSize);
+  if (state.nameColor !== 'auto') q.set('ncolor', state.nameColor);
   if (state.name && state.name !== 'Sophia') q.set('name', state.name);
   if (state.isGift) q.set('gift', '1');
   const next = location.pathname + '?' + q.toString() + (location.hash || '#portrait');
@@ -1149,6 +1258,10 @@ function readParams() {
   if (tone && TONES.some(t => t.id === tone)) state.ctone = tone;
   const pbg = q.get('pbg');
   if (pbg && PORTRAIT_BGS.some(b => b.id === pbg)) state.pbg = pbg;
+  const size = q.get('size') || q.get('name_size');
+  if (size && SIZES.some(s => s.id === size)) state.nameSize = size;
+  const ncolor = q.get('ncolor') || q.get('name_color');
+  if (ncolor && NAME_COLORS.some(c => c.id === ncolor)) state.nameColor = ncolor;
   const name = q.get('name');
   if (name) { state.name = name; state.ko = transliterate(name); }
   /* 선물 모드: ?gift=1 이면 주문 검토의 'Send as a gift' 가 켜진 채로 열린다. */
@@ -1187,6 +1300,7 @@ function setBg(id) { state.bg = id; syncSelections(); }
 function setTone(id) { state.ctone = id; syncSelections(); }
 function setPbg(id) { state.pbg = id; syncSelections(); }
 function setSize(id) { state.nameSize = id; syncSelections(); }
+function setNameColor(id) { state.nameColor = id; syncSelections(); }
 function setPlace(id, tab) { state.place[tab || state.tab] = id; syncSelections(); }
 
 function blockConsent() {
@@ -1260,7 +1374,8 @@ function bind() {
       state.tab = tab;
       state.pkg[tab] = opt.dataset.pkg;
       syncSelections();
-      if (location.hash === '#studio') showView('studio'); else location.hash = '#studio';
+      /* 본 페이지에서 고른 그대로 바로 주문 확인창 — 스튜디오 폼은 건너뛴다. */
+      openReview();
       return;
     }
     if (e.target.closest('[data-track]')) { e.preventDefault(); openTrack(); return; }
@@ -1275,6 +1390,7 @@ function bind() {
     const tn = e.target.closest('[data-ctone]'); if (tn) { setTone(tn.dataset.ctone); return; }
     const pb = e.target.closest('[data-pbg]'); if (pb) { setPbg(pb.dataset.pbg); return; }
     const sz = e.target.closest('[data-size]'); if (sz) { setSize(sz.dataset.size); return; }
+    const nc = e.target.closest('[data-ncolor]'); if (nc) { setNameColor(nc.dataset.ncolor); return; }
     const pl = e.target.closest('[data-place]'); if (pl) { setPlace(pl.dataset.place, pl.dataset.placeTab); return; }
 
     const arr = e.target.closest('.arr');
@@ -1305,11 +1421,11 @@ function bind() {
   });
 
   /* name inputs */
-  [el.enName, el.enName2, el.nmName].forEach(input => {
+  [el.enName, el.enName2, el.nmName, el.pvName].forEach(input => {
     if (!input) return;
     input.addEventListener('input', () => {
       state.name = input.value;
-      [el.enName, el.enName2, el.nmName].forEach(other => {
+      [el.enName, el.enName2, el.nmName, el.pvName].forEach(other => {
         if (other && other !== input && other.value !== input.value) other.value = input.value;
       });
       clearTimeout(input._t);
@@ -1337,6 +1453,7 @@ function bind() {
   const browse = $('#browseBtn'); if (browse) browse.addEventListener('click', openFile);
   const replace = $('#photoReplace'); if (replace) replace.addEventListener('click', openFile);
   const remove = $('#photoRemove'); if (remove) remove.addEventListener('click', removePhoto);
+  if (el.rvPhotoBtn) el.rvPhotoBtn.addEventListener('click', openFile);
   if (el.photoInput) el.photoInput.addEventListener('change', e => handlePhoto(e.target.files[0]));
   if (el.dropZone) {
     ['dragenter','dragover'].forEach(ev => el.dropZone.addEventListener(ev, e => { e.preventDefault(); el.dropZone.classList.add('is-drag'); }));
@@ -1706,7 +1823,6 @@ function init(){
   renderPortraitStrip();
   renderStudioGrid();
   renderPickers();
-  renderTones();
   renderPBgs();
   renderNameStyle();
   renderPackages();
