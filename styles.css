@@ -510,6 +510,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
   .sty{flex-basis:180px}
   .arr{display:block}
   .opts{grid-template-columns:repeat(2,1fr)}
+  /* 5번째 옵션(홀수 마지막 카드)은 한 줄을 다 쓴다 */
+  .opts[data-tab]>.opt:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center;gap:22px}
+  .opts[data-tab]>.opt:last-child:nth-child(odd)>div{flex:1}
+  .opts[data-tab]>.opt:last-child:nth-child(odd) p{display:flex;align-items:baseline;gap:18px;text-align:right}
   .opt{flex-direction:column;align-items:stretch;justify-content:space-between;gap:14px}
   .opt p{text-align:left;display:flex;justify-content:space-between;align-items:baseline}
   section{padding:70px 0}
