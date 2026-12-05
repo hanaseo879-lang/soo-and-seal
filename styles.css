@@ -220,6 +220,42 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 @media(min-width:760px){.opts.duo{grid-template-columns:1fr 1fr}}
 .poster small{max-width:100%}
 
+/* ───────────── NAME — 좌우 고정 · 가로 스크롤 작업대 ───────────── */
+.name-workbench{display:grid;gap:26px;margin-top:22px}
+.name-preview{min-width:0}
+.name-preview .poster--hero{max-width:330px;margin:0 auto}
+.name-preview .picked{margin-top:10px;text-align:center}
+.name-controls{display:grid;gap:14px;min-width:0}
+.name-block{min-width:0}
+.name-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.name-head h3{margin:0;font-size:17px}
+.name-head h3 label{cursor:pointer}
+.name-head span{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.name-nfield{position:relative}
+.name-nfield input{padding-right:92px}
+.name-nfield output{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-family:var(--kbrush);font-size:19px;line-height:1;color:var(--ink);pointer-events:none;max-width:88px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rail-wrap{margin-top:0}
+.strip.rail{display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:3px 2px 10px;margin:0}
+.strip.rail>*{flex:0 0 auto;scroll-snap-align:start}
+.rail .fnt{min-height:76px;padding:9px 6px;gap:0}
+.rail .fnt span{font-size:25px;line-height:1.15}
+.rail .fnt em{font-size:12px;margin-top:2px}
+.rail .fnt[data-brush]{flex-basis:106px}
+.rail .fnt[data-seal]{flex-basis:92px;gap:4px}
+.rail .fnt[data-seal] .sealdemo{width:34px;height:34px}
+.rail--bg .sty{flex-basis:82px;padding-bottom:2px}
+.rail--bg .sty img{border-radius:8px}
+.rail--bg .sty span{font-size:12px;margin-top:5px}
+.name-workbench .arr{display:none;top:50%;transform:translateY(-50%);width:34px;height:34px;font-size:20px}
+.name-workbench .arr[data-dir="-1"]{left:-14px}
+.name-workbench .arr[data-dir="1"]{right:-14px}
+@media(min-width:900px){
+  .name-workbench{grid-template-columns:minmax(0,332px) minmax(0,1fr);gap:34px;align-items:start}
+  .name-preview{position:sticky;top:calc(var(--nav-h) + 18px)}
+  .name-controls{gap:12px}
+  .name-workbench .arr{display:block}
+}
+
 /* ───────────── 6. SAJU ───────────── */
 :root{--el-wood:#4e7a56;--el-fire:#b8302a;--el-earth:#a3813c;--el-metal:#79818f;--el-water:#33556f}
 .sf{margin-top:26px;border:1.5px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:18px}
@@ -445,8 +481,14 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .case-shot .art-inner{position:absolute;inset:0;height:100%;background:transparent}
 .case-art .art-inner{height:100%}
 .case-art .art-inner>img{height:100%;width:100%;aspect-ratio:auto;object-fit:contain;object-position:50% 50%}
-.case-art .poster{height:100%;padding-top:30%}
-.case-art .poster.corner{padding-top:16%}
+/* 캘리그라피 케이스 — 그림은 아래쪽에 깔고(center bottom·cover), 이름·낙관은 위쪽 여백(상단 26.5~45%)에 올려 그림과 겹치지 않게 */
+.case-print{position:absolute;left:0;right:0;bottom:0;height:50%;z-index:1;background:center bottom/cover no-repeat;overflow:hidden;-webkit-mask-image:linear-gradient(to top,#000 86%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(to top,#000 86%,rgba(0,0,0,0) 100%)}
+.case-print::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:4;background:linear-gradient(90deg,rgba(176,136,58,0),rgba(176,136,58,.5) 20%,rgba(176,136,58,.5) 80%,rgba(176,136,58,0))}
+.case-nameposter{position:absolute;left:0;right:0;top:0;height:50%;z-index:2;margin:0;max-width:none;aspect-ratio:auto;border-radius:0;box-shadow:none;background:none;justify-content:flex-start;padding:26.5% 12px 0}
+.case-nameposter small{font-size:11px;letter-spacing:.22em;opacity:.8}
+.case-nameposter strong{font-size:min(46px,calc(168px / var(--n,3)));line-height:1.12;max-width:100%}
+.case-nameposter .seal{position:static;width:18px;height:18px;margin-top:5px}
+.case-nameposter .po-gift,.case-nameposter .po-from{display:none}
 /* 카메라 섬 — 실제 카메라 모듈 크기(가로 40%·세로 23%), 위치는 왼쪽 위. 안전 여백(위 33%)보다 작다 */
 .case-cam{position:absolute;left:3.6%;top:2.6%;width:40%;height:23%;border-radius:24%;background:linear-gradient(155deg,#262c38,#0d1015 62%);border:1px solid rgba(255,255,255,.10);z-index:6;box-shadow:inset 0 0 0 3px rgba(255,255,255,.045),0 6px 16px -8px rgba(0,0,0,.6)}
 .case-cam b{position:absolute;display:block;border-radius:50%;background:radial-gradient(circle at 38% 32%,#2c3550 0 18%,#0b0e14 46%,#05070b 72%);border:2px solid rgba(255,255,255,.13);box-shadow:inset 0 0 6px rgba(0,0,0,.9)}
@@ -612,6 +654,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
   .giftbar-btn{flex:0 0 auto;margin-left:48px}
   .poster{max-width:280px}
   .poster--hero{max-width:290px}
+  .name-preview .poster--hero{max-width:250px}
   .poster strong{font-size:52px}
   .sbody{padding-left:0}
   .shead{grid-template-columns:24px 1fr;gap:10px}

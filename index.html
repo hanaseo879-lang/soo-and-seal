@@ -167,7 +167,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500&family=East+Sea+Dokdo&family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Yeon+Sung&family=Gugi&family=Gaegu&family=Song+Myung&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261205c">
+<link rel="stylesheet" href="styles.css?v=20261205d">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -250,25 +250,54 @@
   <section class="view" id="name">
     <div class="wrap">
       <h2>Name</h2>
-      <p class="lead">Your name, brushed in Hangul and sealed with a Korean motif. Pick a brush, a seal and a ground below — the example changes as you go.</p>
-      <div class="poster poster--hero" data-poster data-tone="light" id="pvPoster">
-        <small>Sophia</small><strong>소피아</strong><i class="seal"></i>
+      <p class="lead">Your name, brushed in Hangul and sealed with a Korean motif. Pick a brush, a seal and a ground — the poster on the left changes as you go.</p>
+
+      <div class="name-workbench">
+        <div class="name-preview">
+          <div class="poster poster--hero" data-poster data-tone="light" id="pvPoster">
+            <small>Sophia</small><strong>소피아</strong><i class="seal"></i>
+          </div>
+          <p class="picked" id="namePicked" aria-live="polite"></p>
+        </div>
+
+        <div class="name-controls">
+          <div class="name-block">
+            <div class="name-head"><h3><label for="nmName">Your name</label></h3><span>English · Hangul</span></div>
+            <div class="nfield name-nfield">
+              <span class="pfx">EN</span>
+              <input id="nmName" type="text" value="Sophia" placeholder="Sophia" autocomplete="given-name" spellcheck="false" maxlength="26" aria-label="Your name in English">
+              <output id="nmHangul" for="nmName">소피아</output>
+            </div>
+          </div>
+
+          <div class="name-block">
+            <div class="name-head"><h3>Brush</h3><span>12 brushes · swipe</span></div>
+            <div class="strip-wrap rail-wrap">
+              <button type="button" class="arr" data-dir="-1" aria-label="Scroll brushes left">‹</button>
+              <div class="strip rail" id="pvFonts" tabindex="0" role="group" aria-label="Choose a brush"></div>
+              <button type="button" class="arr" data-dir="1" aria-label="Scroll brushes right">›</button>
+            </div>
+          </div>
+
+          <div class="name-block">
+            <div class="name-head"><h3>Seal</h3><span>8 seals</span></div>
+            <div class="strip-wrap rail-wrap">
+              <button type="button" class="arr" data-dir="-1" aria-label="Scroll seals left">‹</button>
+              <div class="strip rail" id="pvSeals" tabindex="0" role="group" aria-label="Choose a seal"></div>
+              <button type="button" class="arr" data-dir="1" aria-label="Scroll seals right">›</button>
+            </div>
+          </div>
+
+          <div class="name-block">
+            <div class="name-head"><h3>Background</h3><span>8 grounds</span></div>
+            <div class="strip-wrap rail-wrap">
+              <button type="button" class="arr" data-dir="-1" aria-label="Scroll backgrounds left">‹</button>
+              <div class="strip rail rail--bg" id="pvBgs" tabindex="0" role="group" aria-label="Choose a background"></div>
+              <button type="button" class="arr" data-dir="1" aria-label="Scroll backgrounds right">›</button>
+            </div>
+          </div>
+        </div>
       </div>
-
-      <h3>Choose a brush</h3>
-      <div class="fonts" id="pvFonts" role="group" aria-label="Choose a brush"></div>
-
-      <h3>Choose a seal</h3>
-      <div class="fonts seals" id="pvSeals" role="group" aria-label="Choose a seal"></div>
-
-      <h3>Choose a background</h3>
-      <p class="lead">Eight grounds, from moonlit ink to navy gold leaf. Swipe sideways, then tap one.</p>
-      <div class="strip-wrap">
-        <button type="button" class="arr" data-dir="-1" aria-label="Scroll left">‹</button>
-        <div class="strip" id="pvBgs" tabindex="0" role="group" aria-label="Choose a background"></div>
-        <button type="button" class="arr" data-dir="1" aria-label="Scroll right">›</button>
-      </div>
-      <p class="picked" id="namePicked" aria-live="polite"></p>
 
       <h3>Choose your option</h3>
       <p class="lead">Pick a format, then type your name in the studio and see the live preview.</p>
@@ -704,6 +733,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261205c"></script>
+<script src="app.js?v=20261205d"></script>
 </body>
 </html>

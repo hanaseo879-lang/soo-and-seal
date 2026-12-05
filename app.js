@@ -499,7 +499,7 @@ const countCat = cat => charactersFor(cat).length;
 const el = {};
 function grab() {
   ['stageMain','stageModal','reviewBtn','previewPrice','previewTag','previewNote','hangulOut','hangulOut2',
-   'enName','enName2','giftMsg','giftMsg2','giftFrom','giftFrom2','giftCount','giftCount2',
+   'enName','enName2','nmName','nmHangul','giftMsg','giftMsg2','giftFrom','giftFrom2','giftCount','giftCount2',
    'photoInput','dropZone','uploadEmpty','uploadFilled','photoThumb','photoName','photoSize',
    'reviewModal','summaryList','modalTotal','modalDelivery','giftToggle','giftPanel','giftName','giftEmail',
    'giftModeBar','giftModeOff',
@@ -629,6 +629,10 @@ function renderPackages() {
 
 function setHangulText() {
   [el.hangulOut, el.hangulOut2].forEach(node => { if (node) node.textContent = state.ko || '—'; });
+  if (el.nmHangul) {
+    el.nmHangul.textContent = state.ko || '—';
+    el.nmHangul.style.fontFamily = currentBrush().font;
+  }
   $$('.fnt[data-brush] span').forEach(s => { s.textContent = state.ko || '이름'; });
 }
 
@@ -709,9 +713,10 @@ function syncSelections() {
     el.namePicked.innerHTML = `Selected: <b>${esc(b.name)}</b> brush · <b>${esc(s.name)}</b> seal · <b>${esc(g.name)}</b> ground.`;
   }
 
-  /* studio name fields */
-  if (el.enName && el.enName.value !== state.name) el.enName.value = state.name;
-  if (el.enName2 && el.enName2.value !== state.name) el.enName2.value = state.name;
+  /* studio name fields + Name 섹션 입력창 하나로 동기화 */
+  [el.enName, el.enName2, el.nmName].forEach(input => {
+    if (input && input.value !== state.name) input.value = state.name;
+  });
   setHangulText();
 
   renderStage();
@@ -813,9 +818,17 @@ function caseStageHTML() {
       ${nameMark}
     </div><span class="case-sign" aria-hidden="true">SOO &amp; SEAL · SEOUL</span></div>`;
   } else {
-    const bg = currentBg();
+    const bg = currentBg(), tone = currentTone(), seal = currentSeal(), brush = currentBrush();
+    const toneLayer = tone.over ? `<div class="poster-tone" aria-hidden="true" style="background:${tone.over};mix-blend-mode:${tone.blend};opacity:${tone.op}"></div>` : '';
+    const koLen = Math.max(1, String(state.ko || '이름').replace(/\s/g, '').length);
     brand = `<span class="case-brand" aria-hidden="true">SOO &amp; SEAL · SEOUL</span>`;
-    art = `<div class="poster" data-tone="${bg.tone}" style="position:absolute;inset:0;max-width:none;margin:0;aspect-ratio:auto;border-radius:0;box-shadow:none;background-image:url('assets/bg/${bg.img}.webp')">${posterInner()}</div>`;
+    /* 그림은 아래 절반에만 깔고, 이름·낙관은 위 여백(카메라 섬 아래~그림 위)에 올린다 */
+    art = `<div class="case-print" aria-hidden="true" style="background-image:url('assets/bg/${bg.img}.webp')"><div class="art-wm"></div>${toneLayer}</div>
+      <div class="poster case-nameposter" data-tone="light" style="--n:${koLen}">
+        <small>${esc(state.name || 'Your name')}</small>
+        <strong style="font-family:${brush.font}">${esc(state.ko || '이름')}</strong>
+        <i class="seal"><img src="${sealSrc(seal.id)}" alt="" width="48" height="48"></i>
+      </div>`;
   }
   return `<div class="case-mock"><div class="case-art" data-pbg="${state.tab === 'portrait' ? state.pbg : state.bg}"><div class="case-paper" aria-hidden="true"></div>${art}${brand}<span class="case-cam" aria-hidden="true"><b></b><b></b><b></b></span></div><span class="case-tag">${esc(state.caseModel)}</span></div>`;
 }
@@ -1256,12 +1269,13 @@ function bind() {
   });
 
   /* name inputs */
-  [el.enName, el.enName2].forEach(input => {
+  [el.enName, el.enName2, el.nmName].forEach(input => {
     if (!input) return;
     input.addEventListener('input', () => {
       state.name = input.value;
-      const other = input === el.enName ? el.enName2 : el.enName;
-      if (other && other.value !== input.value) other.value = input.value;
+      [el.enName, el.enName2, el.nmName].forEach(other => {
+        if (other && other !== input && other.value !== input.value) other.value = input.value;
+      });
       clearTimeout(input._t);
       input._t = setTimeout(() => { state.ko = transliterate(state.name); syncSelections(); }, 100);
     });
@@ -1663,6 +1677,7 @@ function init(){
 
   if (el.enName) el.enName.value = state.name;
   if (el.enName2) el.enName2.value = state.name;
+  if (el.nmName) el.nmName.value = state.name;
   state.ko = state.ko || transliterate(state.name);
 
   bind();
