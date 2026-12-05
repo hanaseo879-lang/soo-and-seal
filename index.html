@@ -167,7 +167,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500&family=East+Sea+Dokdo&family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Yeon+Sung&family=Gugi&family=Gaegu&family=Song+Myung&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261205t">
+<link rel="stylesheet" href="styles.css?v=20261205u">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -192,79 +192,84 @@
   <!-- ═══════════════ PORTRAIT ═══════════════ -->
   <section class="view" id="portrait">
     <div class="wrap">
-      <h2>Portrait</h2>
-      <p class="lead">Turn one photo into a Joseon portrait. Custom-crafted in Seoul and shipped worldwide.</p>
-
-      <ol class="steps">
-        <li><b>Choose a character</b><span>Forty-three figures — kings and queens, modern hanbok, couples, families, pets, and a set painted for children.</span></li>
-        <li><b>Upload a photo</b><span>A clear, front-facing photo in daylight — add it when you review the order.</span></li>
-        <li><b>Crafted in Seoul</b><span>Your photo is hand-finished and checked before printing.</span></li>
-      </ol>
-
-      <h3>Choose a character</h3>
-      <p class="lead">Swipe sideways to see all forty-three, then tap one. Your choice follows you into the order.</p>
-      <div class="chips" id="pvChips" role="group" aria-label="Filter portraits">
-        <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="chip" data-filter="men" aria-pressed="false">Men</button>
-        <button type="button" class="chip" data-filter="women" aria-pressed="false">Women</button>
-        <button type="button" class="chip" data-filter="boys" aria-pressed="false">Boys</button>
-        <button type="button" class="chip" data-filter="girls" aria-pressed="false">Girls</button>
-        <button type="button" class="chip" data-filter="couple" aria-pressed="false">Couple &amp; family</button>
-        <button type="button" class="chip" data-filter="dog" aria-pressed="false">Dogs</button>
-        <button type="button" class="chip" data-filter="cat" aria-pressed="false">Cats</button>
+      <div class="work-head">
+        <h2>Portrait</h2>
+        <p class="lead">Turn one photo into a Joseon portrait — custom-crafted in Seoul and shipped worldwide.<span class="lead-wide"> Sixty-three figures: pick one, brush on a name, and the frame on the left follows every choice.</span></p>
       </div>
-      <div class="strip-wrap">
-        <button type="button" class="arr" data-dir="-1" aria-label="Scroll left">‹</button>
-        <div class="strip" id="pvStrip" tabindex="0" role="group" aria-label="Choose a character"></div>
-        <button type="button" class="arr" data-dir="1" aria-label="Scroll right">›</button>
-      </div>
-      <p class="picked" id="pvPicked" aria-live="polite">No character picked yet.</p>
 
-      <label class="consent" data-consent-box hidden>
-        <input type="checkbox" data-consent>
-        <span>I confirm I am the parent or legal guardian, or have their permission, to upload this child’s photo.
-          <em class="consent-warn" data-consent-warn hidden>Please tick the box to continue.</em></span>
-      </label>
+      <div class="pv-workbench">
+        <div class="pv-preview">
+          <div class="stage-host pv-stage-host" id="pvStageMain" aria-live="polite"></div>
+          <div class="pv-seg" role="group" aria-label="Preview style">
+            <button type="button" data-pvframe="frame" aria-pressed="true">Framed</button>
+            <button type="button" data-pvframe="case" aria-pressed="false">Phone case</button>
+          </div>
+          <p class="picked" id="pvPicked" aria-live="polite">No character picked yet.</p>
+        </div>
 
-      <h3>Make it yours</h3>
-      <p class="lead">The name brushed on the painting, its size and colour, the seal beside it and the ground behind the figure.</p>
-      <div class="pv-personal">
-        <div class="name-block">
-          <div class="name-head"><h3><label for="pvName">Your name on the piece</label></h3><span>English · Hangul</span></div>
-          <div class="nfield name-nfield">
-            <span class="pfx">EN</span>
-            <input id="pvName" type="text" value="Sophia" placeholder="Sophia" autocomplete="given-name" spellcheck="false" maxlength="26" aria-label="Your name in English">
-            <output id="pvHangul" for="pvName">소피아</output>
+        <div class="pv-controls">
+          <div class="name-block">
+            <div class="name-head"><h3>Category</h3><span class="name-nav"><span class="name-count" id="pvCatCount">63 portraits</span></span></div>
+            <div class="chips chips--rail" id="pvChips" role="group" aria-label="Filter portraits">
+              <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="chip" data-filter="men" aria-pressed="false">Men</button>
+              <button type="button" class="chip" data-filter="women" aria-pressed="false">Women</button>
+              <button type="button" class="chip" data-filter="boys" aria-pressed="false">Boys</button>
+              <button type="button" class="chip" data-filter="girls" aria-pressed="false">Girls</button>
+              <button type="button" class="chip" data-filter="couple" aria-pressed="false">Couple &amp; family</button>
+              <button type="button" class="chip" data-filter="dog" aria-pressed="false">Dogs</button>
+              <button type="button" class="chip" data-filter="cat" aria-pressed="false">Cats</button>
+            </div>
+          </div>
+
+          <div class="name-block">
+            <div class="name-head"><h3>Choose a character</h3><span class="name-nav"><span class="name-count" id="pvCharCount"></span><button type="button" class="arr" data-dir="-1" aria-label="Scroll characters left">‹</button><button type="button" class="arr" data-dir="1" aria-label="Scroll characters right">›</button></span></div>
+            <div class="strip rail rail--chars" id="pvStrip" tabindex="0" role="group" aria-label="Choose a character"></div>
+            <label class="consent" data-consent-box hidden>
+              <input type="checkbox" data-consent>
+              <span>I confirm I am the parent or legal guardian, or have their permission, to upload this child’s photo.
+                <em class="consent-warn" data-consent-warn hidden>Please tick the box to continue.</em></span>
+            </label>
+          </div>
+
+          <div class="name-block">
+            <div class="name-head"><h3>Background</h3><span class="name-nav"><span class="name-count">The ground behind the figure</span></span></div>
+            <div class="tonepick" id="pvPBgs" role="group" aria-label="Portrait background"></div>
+          </div>
+
+          <div class="name-block">
+            <div class="name-head"><h3><label for="pvName">Your name on the piece</label></h3><span>English · Hangul</span></div>
+            <div class="nfield name-nfield">
+              <span class="pfx">EN</span>
+              <input id="pvName" type="text" value="Sophia" placeholder="Sophia" autocomplete="given-name" spellcheck="false" maxlength="26" aria-label="Your name in English">
+              <output id="pvHangul" for="pvName">소피아</output>
+            </div>
+            <div class="pv-nameopts">
+              <div><span class="nslabel">Size</span><div class="chips chips--inline" id="pvPortraitSizes" role="group" aria-label="Name size"></div></div>
+              <div><span class="nslabel">Colour</span><div class="chips chips--inline" id="pvPortraitColors" role="group" aria-label="Name colour"></div></div>
+            </div>
+          </div>
+
+          <div class="name-block">
+            <div class="name-head"><h3>Seal</h3><span class="name-nav"><span class="name-count">8 seals</span><button type="button" class="arr" data-dir="-1" aria-label="Scroll seals left">‹</button><button type="button" class="arr" data-dir="1" aria-label="Scroll seals right">›</button></span></div>
+            <div class="strip rail rail--seals" id="pvPortraitSeals" tabindex="0" role="group" aria-label="Name seal"></div>
           </div>
         </div>
-
-        <div class="name-block">
-          <div class="name-head"><h3>Name size &amp; colour</h3><span>Letters printed on the piece</span></div>
-          <span class="nslabel">Size</span>
-          <div class="chips chips--inline" id="pvPortraitSizes" role="group" aria-label="Name size"></div>
-          <span class="nslabel" style="margin-top:14px">Colour</span>
-          <div class="chips chips--inline" id="pvPortraitColors" role="group" aria-label="Name colour"></div>
-        </div>
-
-        <div class="name-block">
-          <div class="name-head"><h3>Seal</h3><span>Carved in cinnabar</span></div>
-          <div class="fonts seals seals--compact" id="pvPortraitSeals" role="group" aria-label="Name seal"></div>
-        </div>
-
-        <div class="name-block">
-          <div class="name-head"><h3>Background</h3><span>The ground behind the figure</span></div>
-          <div class="tonepick" id="pvPBgs" role="group" aria-label="Portrait background"></div>
-        </div>
       </div>
 
-      <h3>Choose your option</h3>
-      <p class="lead">Pick a format — then check the piece and pay. Nothing is charged until checkout.</p>
-      <div class="opts" data-tab="portrait">
-        <a class="opt" href="#studio" data-pkg="digital"><div><b>Digital 300 dpi</b><span>300 dpi print-ready file, 4:5 and 2:3 crops</span></div><p><em>$39</em><u>Review</u></p></a>
-        <a class="opt" href="#studio" data-pkg="print8"><div><b>8 × 10 fine art print</b><span>Archival matte museum paper, unframed, free worldwide shipping</span></div><p><em>$59</em><u>Review</u></p></a>
-        <a class="opt" href="#studio" data-pkg="framed8"><div><b>8 × 10 framed</b><span>Walnut or black solid wood frame, ready to hang, free worldwide shipping</span></div><p><em>$79</em><u>Review</u></p></a>
-        <a class="opt" href="#studio" data-pkg="framed11"><div><b>11 × 14 framed <small>Most gifted</small></b><span>Walnut or black gallery frame, ready to hang, free worldwide shipping</span></div><p><em>$99</em><u>Review</u></p></a>
-        <a class="opt" href="#studio" data-pkg="case"><div><b>iPhone Tough Case</b><span>Dual-layer glossy/matte protective case, free worldwide shipping · Choose your iPhone model at order review</span></div><p><em>$49</em><u>Review</u></p></a>
+      <div class="opt-block">
+        <div class="opt-head">
+          <h3>Choose your option</h3>
+          <p class="lead">Pick a format — then check the piece and pay. Nothing is charged until checkout.</p>
+        </div>
+        <div class="opts opts--row" data-tab="portrait">
+          <a class="opt" href="#studio" data-pkg="digital"><div><b>Digital 300 dpi</b><span>300 dpi print-ready file, 4:5 and 2:3 crops</span></div><p><em>$39</em><u>Review</u></p></a>
+          <a class="opt" href="#studio" data-pkg="print8"><div><b>8 × 10 fine art print</b><span>Archival matte museum paper, unframed, free worldwide shipping</span></div><p><em>$59</em><u>Review</u></p></a>
+          <a class="opt" href="#studio" data-pkg="framed8"><div><b>8 × 10 framed</b><span>Walnut or black solid wood frame, ready to hang, free worldwide shipping</span></div><p><em>$79</em><u>Review</u></p></a>
+          <a class="opt" href="#studio" data-pkg="framed11"><div><b>11 × 14 framed <small>Most gifted</small></b><span>Walnut or black gallery frame, ready to hang, free worldwide shipping</span></div><p><em>$99</em><u>Review</u></p></a>
+          <a class="opt" href="#studio" data-pkg="case"><div><b>iPhone Tough Case</b><span>Dual-layer glossy/matte protective case, free worldwide shipping · Choose your iPhone model at order review</span></div><p><em>$49</em><u>Review</u></p></a>
+        </div>
+        <p class="opt-note">Add your photo at review — one clear, front-facing shot in daylight. Every piece is hand-finished and checked in Seoul before printing.</p>
       </div>
     </div>
   </section>
@@ -318,14 +323,18 @@
         </div>
       </div>
 
-      <h3>Choose your option</h3>
-      <p class="lead">Pick a format — then check the piece and pay. Nothing is charged until checkout.</p>
-      <div class="opts" data-tab="calligraphy">
+      <div class="opt-block">
+        <div class="opt-head">
+          <h3>Choose your option</h3>
+          <p class="lead">Pick a format — then check the piece and pay. Nothing is charged until checkout.</p>
+        </div>
+        <div class="opts opts--row" data-tab="calligraphy">
         <a class="opt" href="#studio" data-pkg="digital"><div><b>Digital 300 dpi</b><span>300 dpi print-ready file, 4:5 and 2:3 crops</span></div><p><em>$39</em><u>Review</u></p></a>
         <a class="opt" href="#studio" data-pkg="print8"><div><b>8 × 10 fine art print</b><span>Archival matte museum paper, unframed, free worldwide shipping</span></div><p><em>$59</em><u>Review</u></p></a>
         <a class="opt" href="#studio" data-pkg="framed8"><div><b>8 × 10 framed</b><span>Walnut or black solid wood frame, ready to hang, free worldwide shipping</span></div><p><em>$79</em><u>Review</u></p></a>
         <a class="opt" href="#studio" data-pkg="framed11"><div><b>11 × 14 framed <small>Most gifted</small></b><span>Walnut or black gallery frame, ready to hang, free worldwide shipping</span></div><p><em>$99</em><u>Review</u></p></a>
         <a class="opt" href="#studio" data-pkg="case"><div><b>iPhone Tough Case</b><span>Dual-layer glossy/matte protective case, free worldwide shipping · Choose your iPhone model at order review</span></div><p><em>$49</em><u>Review</u></p></a>
+        </div>
       </div>
 
       <h3>Finished examples</h3>
@@ -434,7 +443,7 @@
             </section>
 
             <section class="sblock">
-              <div class="shead"><span class="snum">02</span><div><h3>Choose a character</h3><p id="charIntro">All forty-three — men, women, couples &amp; families, kids and pets. Each is painted around your own face.</p></div></div>
+              <div class="shead"><span class="snum">02</span><div><h3>Choose a character</h3><p id="charIntro">All sixty-three — men, women, couples &amp; families, kids and pets. Each is painted around your own face.</p></div></div>
               <div class="sbody">
                 <div class="chips" id="stChips" role="group" aria-label="Filter characters"></div>
                 <div class="sgrid" id="stGrid" role="group" aria-label="Portrait character"></div>
@@ -769,6 +778,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261205t"></script>
+<script src="app.js?v=20261205u"></script>
 </body>
 </html>

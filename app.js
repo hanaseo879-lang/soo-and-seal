@@ -103,24 +103,31 @@ const CATS = [
   { id: 'cat',    name: 'Cats' }
 ];
 
-/* 초상화 43점 — 한 점은 정확히 한 분류에만 들어간다.
-   Men 11 · Women 11 · Boys 6 · Girls 6 · Couple & family 3 · Dogs 3 · Cats 3 = 43 */
+/* 초상화 63점 — 한 점은 정확히 한 분류에만 들어간다.
+   Men 12 · Women 17 · Boys 7 · Girls 9 · Couple & family 4 · Dogs 7 · Cats 7 = 63 */
 const CHARACTERS = [
   { id:'king',              cat:'men',    name:'King',                ko:'왕',            art:'art-01-king',              alt:'King in a red dragon robe and royal hat', tone:'light' },
-  { id:'royal-guard',       cat:'men',    name:'Royal guard',         ko:'금군',          art:'art-52-royal-guard',       alt:'Royal guard in black lacquered armor with a spear', tone:'light' },
   { id:'artist-scholar',    cat:'men',    name:'Artist scholar',      ko:'묵화 선비',     art:'art-53-artist-scholar',    alt:'Scholar painting an orchid with an ink brush', tone:'light' },
-  { id:'sunglasses-king',   cat:'men',    name:'Sunglasses king',     ko:'선글라스 왕',   art:'art-54-sunglasses-king',   alt:'King in a red dragon robe wearing sunglasses', tone:'light' },
+  { id:'moonlight-brush-scholar', cat:'men', name:'Moonlight brush scholar', ko:'달밤 붓글씨 선비', art:'art-56-moonlight-brush-scholar', alt:'Scholar brushing calligraphy by lantern light at a moonlit window', tone:'dark' },
   { id:'guitar-scholar',    cat:'men',    name:'Guitar scholar',      ko:'기타 선비',     art:'art-55-guitar-scholar',    alt:'Scholar on a veranda playing a guitar', tone:'light' },
   { id:'cafe-king',         cat:'men',    name:'Cafe king',           ko:'카페 왕',       art:'art-44-cafe-king',         alt:'King holding a latte in a cafe', tone:'light' },
   { id:'night-market-king', cat:'men',    name:'Night market king',   ko:'야시장 왕',     art:'art-29-night-market-king', alt:'King eating at a night market', tone:'light' },
+  { id:'moonlight-nobleman',cat:'men',    name:'Moonlight nobleman',  ko:'달밤 선비',     art:'art-67-moonlight-nobleman',alt:'Nobleman in a black gat and navy robe under the moon', tone:'dark' },
+  { id:'grand-tiger-minister', cat:'men', name:'Grand tiger minister', ko:'백호 흉배 대감', art:'art-68-grand-tiger-minister', alt:'Minister in a red robe with a white tiger rank badge', tone:'dark' },
   { id:'smartphone-scholar',cat:'men',    name:'Smartphone scholar',  ko:'스마트폰 선비', art:'art-37-smartphone-scholar',alt:'Scholar looking at a smartphone', tone:'light' },
   { id:'subway-scholar',    cat:'men',    name:'Subway scholar',      ko:'지하철 선비',   art:'art-25-subway-scholar',    alt:'Scholar standing on the subway', tone:'light' },
   { id:'bike-scholar',      cat:'men',    name:'Bike scholar',        ko:'자전거 선비',   art:'art-30-bike-scholar',      alt:'Scholar riding a bicycle', tone:'light' },
   { id:'bamboo-scholar',    cat:'men',    name:'Bamboo scholar',      ko:'대나무 선비',   art:'art-42-bamboo-scholar',    alt:'Scholar standing among bamboo', tone:'light' },
 
   { id:'queen',             cat:'women',  name:'Queen',               ko:'중전',          art:'art-02-queen',             alt:'Queen in a red silk hanbok and royal headdress', tone:'light' },
-  { id:'noble-lady',        cat:'women',  name:'Noble lady',          ko:'아씨',          art:'art-06-noble-lady',        alt:'Noble lady in a pale hanbok', tone:'light' },
+  { id:'royal-phoenix-queen', cat:'women',name:'Royal phoenix queen', ko:'봉황 대례복 왕비', art:'art-64-royal-phoenix-queen', alt:'Empress in a red phoenix ceremonial robe with a gold crown', tone:'dark' },
+  { id:'golden-scroll-empress', cat:'women', name:'Golden scroll empress', ko:'금박 대례복 왕비', art:'art-69-golden-scroll-empress', alt:'Empress in a red and gold ceremonial robe on a gold scroll ground', tone:'light' },
   { id:'emerald-queen',     cat:'women',  name:'Emerald queen',       ko:'비취 중전',     art:'art-39-emerald-queen',     alt:'Queen in an emerald silk hanbok', tone:'light' },
+  { id:'emerald-court-queen', cat:'women',name:'Emerald court queen', ko:'초록 당의 왕비', art:'art-63-emerald-court-queen', alt:'Queen in an emerald and gold court robe', tone:'dark' },
+  { id:'tech-royal-queen',  cat:'women',  name:'Tech royal queen',    ko:'스마트폰 중전', art:'art-58-tech-royal-queen',  alt:'Queen in a navy phoenix robe holding a smartphone', tone:'dark' },
+  { id:'noble-lady',        cat:'women',  name:'Noble lady',          ko:'아씨',          art:'art-06-noble-lady',        alt:'Noble lady in a pale hanbok', tone:'light' },
+  { id:'palace-rose-lady',  cat:'women',  name:'Palace rose lady',    ko:'궁궐 모란 아씨', art:'art-66-palace-rose-lady', alt:'Lady in a peony-patterned hanbok in a palace garden', tone:'dark' },
+  { id:'ten-symbols-empress', cat:'women',name:'Ten-symbols empress', ko:'십장생도 왕비', art:'art-75-ten-symbols-empress', alt:'Queen before a ten-symbols folk painting screen', tone:'dark' },
   { id:'reading-queen',     cat:'women',  name:'Reading queen',       ko:'독서 중전',     art:'art-26-reading-queen',     alt:'Queen reading a book in a palace library', tone:'light' },
   { id:'royal-chef',        cat:'women',  name:'Royal chef',          ko:'수라간',        art:'art-28-royal-chef',        alt:'Royal kitchen chef with a brass bowl', tone:'light' },
   { id:'modern-hanbok',     cat:'women',  name:'Modern hanbok',       ko:'현대 한복',     art:'art-14-headset',           alt:'Woman in a modern hanbok portrait', tone:'light' },
@@ -132,12 +139,16 @@ const CHARACTERS = [
 
   { id:'royal-prince',      cat:'boys',   name:'Crown prince',        ko:'세자',          art:'art-child-prince',         alt:'Crown prince portrait', tone:'light' },
   { id:'young-crown-prince',cat:'boys',   name:'Young crown prince',  ko:'어린 세자',     art:'art-38-young-crown-prince',alt:'Young crown prince smiling', tone:'light' },
+  { id:'crown-prince-horse',cat:'boys',   name:'Crown prince horse',  ko:'목마 세자',     art:'art-59-crown-prince-horse',alt:'Little prince in a blue dragon robe holding a wooden horse', tone:'light' },
   { id:'toy-horse-boy',     cat:'boys',   name:'Toy horse boy',       ko:'목마 도령',     art:'art-46-toy-horse-boy',     alt:'Boy holding a wooden toy horse', tone:'light' },
   { id:'young-scholar',     cat:'boys',   name:'Young scholar',       ko:'꼬마 선비',      art:'art-child-scholar',        alt:'Young scholar portrait', tone:'light' },
   { id:'modern-kid',        cat:'boys',   name:'Modern kid',          ko:'현대 아이',     art:'art-child-modern',         alt:'Kid in modern clothes, portrait', tone:'light' },
   { id:'doljanchi-boy',     cat:'boys',   name:'First birthday boy',  ko:'돌잡이 도령',   art:'art-49-doljanchi-boy',     alt:'Boy at his first birthday table', tone:'light' },
 
   { id:'royal-princess',    cat:'girls',  name:'Royal princess',      ko:'옹주',          art:'art-child-princess',       alt:'Royal princess portrait', tone:'light' },
+  { id:'lavender-blossom-princess', cat:'girls', name:'Lavender blossom princess', ko:'연보라 꽃 옹주', art:'art-65-lavender-blossom-princess', alt:'Girl in a lavender hanbok before a blossom palace', tone:'light' },
+  { id:'folk-painting-princess', cat:'girls', name:'Folk painting princess', ko:'민화 색동 옹주', art:'art-71-folk-painting-princess', alt:'Girl in a striped saekdong hanbok, folk painting', tone:'light' },
+  { id:'lucky-pouch-princess', cat:'girls', name:'Lucky pouch princess', ko:'복주머니 아기 옹주', art:'art-60-lucky-pouch-princess', alt:'Baby princess in a peach hanbok holding a lucky pouch', tone:'light' },
   { id:'blue-blossom-girl', cat:'girls',  name:'Blue blossom girl',   ko:'푸른 꽃 옹주',  art:'art-32-blue-blossom-girl', alt:'Girl in a pale blue hanbok', tone:'light' },
   { id:'lucky-pouch-girl',  cat:'girls',  name:'Lucky pouch girl',    ko:'복주머니 옹주', art:'art-33-lucky-pouch-girl',  alt:'Girl holding a lucky pouch', tone:'light' },
   { id:'plum-blossom-girl', cat:'girls',  name:'Plum blossom girl',   ko:'매화 옹주',     art:'art-40-plum-blossom-girl', alt:'Girl under plum blossoms', tone:'light' },
@@ -145,16 +156,25 @@ const CHARACTERS = [
   { id:'doljanchi-girl',    cat:'girls',  name:'First birthday girl', ko:'돌잡이 옹주',   art:'art-50-doljanchi-girl',    alt:'Girl at her first birthday table', tone:'light' },
 
   { id:'royal-couple',      cat:'couple', name:'Royal couple',        ko:'왕실 부부',     art:'art-21-royal-couple',      alt:'Royal couple portrait', tone:'light' },
+  { id:'grand-royal-couple',cat:'couple', name:'Grand royal couple',  ko:'대례복 왕실 부부', art:'art-57-grand-royal-couple', alt:'Royal couple in red and navy ceremonial robes', tone:'dark' },
   { id:'royal-family',      cat:'couple', name:'Royal family',        ko:'왕실 가족',     art:'art-22-royal-family',      alt:'Royal family portrait', tone:'light' },
   { id:'royal-siblings',    cat:'couple', name:'Royal siblings',      ko:'왕실 남매',     art:'art-36-royal-siblings',    alt:'Crown prince and princess together', tone:'light' },
 
   { id:'pet-dog',           cat:'dog',    name:'Royal pup',           ko:'곤룡포 반려견', art:'art-23-pet-dog',           alt:'Royal pup portrait', tone:'light' },
+  { id:'royal-shiba-king',  cat:'dog',    name:'Royal shiba king',    ko:'곤룡포 시바',   art:'art-61-royal-shiba-king',  alt:'Shiba inu in a red dragon robe', tone:'light' },
   { id:'pet-shiba',         cat:'dog',    name:'Scholar shiba',       ko:'선비 시바',     art:'art-41-scholar-shiba',     alt:'Shiba inu in a scholar robe with a fan', tone:'light' },
   { id:'pet-retriever',     cat:'dog',    name:'Golden king',         ko:'골든 왕',       art:'art-27-golden-king',       alt:'Golden retriever in royal dragon robes', tone:'light' },
+  { id:'haetae-folk-retriever', cat:'dog',name:'Haetae folk retriever', ko:'민화 해태 리트리버', art:'art-76-haetae-folk-retriever', alt:'Golden retriever in a folk painting with a haetae statue', tone:'light' },
+  { id:'pine-moon-jindo',   cat:'dog',    name:'Pine & moon jindo',   ko:'민화 백구',     art:'art-77-pine-moon-jindo',   alt:'White jindo dog under a pine and red moon, folk painting', tone:'light' },
+  { id:'folk-painting-corgi', cat:'dog',  name:'Folk painting corgi', ko:'민화 웰시코기', art:'art-70-folk-painting-corgi', alt:'Corgi in a folk painting with lotus flowers', tone:'light' },
 
   { id:'pet-cat',           cat:'cat',    name:'Noble cat',           ko:'한복 반려묘',   art:'art-24-pet-cat',           alt:'Noble cat portrait', tone:'light' },
   { id:'pet-tabby',         cat:'cat',    name:'Royal tabby',         ko:'왕실 태비',     art:'art-35-royal-tabby',       alt:'Tabby cat in royal robes', tone:'light' },
-  { id:'peony-cat',         cat:'cat',    name:'Peony cat',           ko:'모란 반려묘',   art:'art-48-peony-cat',         alt:'Fluffy cat in a pink peony hanbok', tone:'light' }
+  { id:'peony-cat',         cat:'cat',    name:'Peony cat',           ko:'모란 반려묘',   art:'art-48-peony-cat',         alt:'Fluffy cat in a pink peony hanbok', tone:'light' },
+  { id:'blossom-noble-cat', cat:'cat',    name:'Blossom noble cat',   ko:'화관 반려묘',   art:'art-62-blossom-noble-cat', alt:'Fluffy cat in a blossom crown and pink hanbok', tone:'light' },
+  { id:'plum-blossom-folk-cat', cat:'cat',name:'Plum blossom folk cat', ko:'매화 까치 민화묘', art:'art-72-plum-blossom-folk-cat', alt:'Black and white cat under blossoming plum branches with a magpie', tone:'light' },
+  { id:'chaekgado-white-cat', cat:'cat',  name:'Chaekgado white cat', ko:'책가도 백묘',   art:'art-73-chaekgado-white-cat', alt:'White cat in a bookcase still life painting', tone:'light' },
+  { id:'chaekgado-ginger-tabby', cat:'cat', name:'Chaekgado ginger tabby', ko:'책가도 치즈묘', art:'art-74-chaekgado-ginger-tabby', alt:'Ginger tabby cat in a bookcase still life painting', tone:'light' }
 ];
 
 const BRUSHES = [
@@ -510,6 +530,7 @@ const state = {
   pkg: { portrait: 'framed11', calligraphy: 'digital' },
   caseModel: 'iPhone 16 Pro Max',
   nameSize: 'md',
+  pvFrame: 'frame',
   place: { portrait: 'tr', calligraphy: 'center' },
   photo: null,
   photoName: '',
@@ -541,18 +562,25 @@ const ART_LUM = {
   'art-16-skateboard':[0.85,0.85], 'art-17-coffee-laptop':[0.85,0.85], 'art-18-gaming':[0.85,0.85],
   'art-19-selfie-street':[0.85,0.85], 'art-20-bicycle':[0.85,0.85], 'art-21-royal-couple':[0.56,0.46],
   'art-22-royal-family':[0.54,0.46], 'art-23-pet-dog':[0.61,0.55], 'art-24-pet-cat':[0.60,0.52],
-  'art-25-subway-scholar':[0.35,0.30], 'art-26-reading-queen':[0.30,0.46], 'art-27-golden-king':[0.44,0.35],
-  'art-28-royal-chef':[0.36,0.26], 'art-29-night-market-king':[0.31,0.20], 'art-30-bike-scholar':[0.34,0.34],
-  'art-31-gamer-queen':[0.29,0.23], 'art-32-blue-blossom-girl':[0.56,0.54], 'art-33-lucky-pouch-girl':[0.66,0.58],
-  'art-34-subway-queen':[0.40,0.44], 'art-35-royal-tabby':[0.32,0.28], 'art-36-royal-siblings':[0.35,0.36],
-  'art-37-smartphone-scholar':[0.46,0.39], 'art-38-young-crown-prince':[0.45,0.40], 'art-39-emerald-queen':[0.35,0.22],
-  'art-40-plum-blossom-girl':[0.72,0.74], 'art-41-scholar-shiba':[0.62,0.64], 'art-42-bamboo-scholar':[0.61,0.59],
-  'art-43-selfie-princess':[0.42,0.51], 'art-44-cafe-king':[0.31,0.41], 'art-45-sunglasses-queen':[0.51,0.50],
-  'art-46-toy-horse-boy':[0.28,0.34], 'art-47-headset-princess':[0.45,0.48], 'art-48-peony-cat':[0.63,0.54],
-  'art-49-doljanchi-boy':[0.45,0.44], 'art-50-doljanchi-girl':[0.46,0.37], 'art-51-flower-fan-girl':[0.58,0.43],
-  'art-52-royal-guard':[0.25,0.44], 'art-53-artist-scholar':[0.59,0.56], 'art-54-sunglasses-king':[0.28,0.33],
-  'art-55-guitar-scholar':[0.35,0.24], 'art-child-modern':[0.54,0.51], 'art-child-prince':[0.55,0.49],
-  'art-child-princess':[0.53,0.51], 'art-child-scholar':[0.54,0.44],
+  'art-25-subway-scholar':[0.33,0.3], 'art-26-reading-queen':[0.29,0.47], 'art-27-golden-king':[0.44,0.35],
+  'art-28-royal-chef':[0.33,0.25], 'art-29-night-market-king':[0.28,0.2], 'art-30-bike-scholar':[0.34,0.34],
+  'art-31-gamer-queen':[0.3,0.22], 'art-32-blue-blossom-girl':[0.54,0.53], 'art-33-lucky-pouch-girl':[0.63,0.57],
+  'art-34-subway-queen':[0.36,0.44], 'art-35-royal-tabby':[0.32,0.28], 'art-36-royal-siblings':[0.33,0.34],
+  'art-37-smartphone-scholar':[0.42,0.38], 'art-38-young-crown-prince':[0.45,0.41], 'art-39-emerald-queen':[0.34,0.21],
+  'art-40-plum-blossom-girl':[0.72,0.74], 'art-41-scholar-shiba':[0.62,0.64], 'art-42-bamboo-scholar':[0.6,0.59],
+  'art-43-selfie-princess':[0.42,0.51], 'art-44-cafe-king':[0.3,0.4], 'art-45-sunglasses-queen':[0.47,0.48],
+  'art-46-toy-horse-boy':[0.27,0.33], 'art-47-headset-princess':[0.46,0.47], 'art-48-peony-cat':[0.63,0.54],
+  'art-49-doljanchi-boy':[0.47,0.44], 'art-50-doljanchi-girl':[0.46,0.37], 'art-51-flower-fan-girl':[0.59,0.43],
+  'art-53-artist-scholar':[0.6,0.56], 'art-55-guitar-scholar':[0.34,0.24], 'art-child-modern':[0.54,0.51],
+  'art-child-prince':[0.55,0.49], 'art-child-princess':[0.53,0.51], 'art-child-scholar':[0.54,0.44],
+  'art-56-moonlight-brush-scholar':[0.1,0.18], 'art-57-grand-royal-couple':[0.18,0.17], 'art-58-tech-royal-queen':[0.15,0.17],
+  'art-59-crown-prince-horse':[0.41,0.47], 'art-60-lucky-pouch-princess':[0.43,0.3], 'art-61-royal-shiba-king':[0.44,0.43],
+  'art-62-blossom-noble-cat':[0.46,0.34], 'art-63-emerald-court-queen':[0.28,0.24], 'art-64-royal-phoenix-queen':[0.11,0.08],
+  'art-65-lavender-blossom-princess':[0.22,0.35], 'art-66-palace-rose-lady':[0.1,0.2], 'art-67-moonlight-nobleman':[0.09,0.06],
+  'art-68-grand-tiger-minister':[0.2,0.19], 'art-69-golden-scroll-empress':[0.32,0.28], 'art-70-folk-painting-corgi':[0.29,0.3],
+  'art-71-folk-painting-princess':[0.29,0.28], 'art-72-plum-blossom-folk-cat':[0.43,0.26], 'art-73-chaekgado-white-cat':[0.32,0.24],
+  'art-74-chaekgado-ginger-tabby':[0.37,0.34], 'art-75-ten-symbols-empress':[0.26,0.24], 'art-76-haetae-folk-retriever':[0.3,0.25],
+  'art-77-pine-moon-jindo':[0.46,0.24],
 };
 const nameTone = (place) => {
   const m = ART_LUM[currentChar().art];
@@ -590,7 +618,8 @@ function grab() {
    'rvCaseRow','rvCaseModel',
    'giftAddr','giftCity','giftZip','giftCountry','giftHide','payBtn','payNote',
    'trackModal','trackForm','trackOrder','trackEmail','trackBtn','trackOut',
-   'toast','siteHeader','pvPoster','pvPicked','namePicked','charIntro','stChips','pvChips'
+   'toast','siteHeader','pvPoster','pvPicked','namePicked','charIntro','stChips','pvChips',
+   'pvStageMain','pvCharCount','pvCatCount'
   ].forEach(id => { el[id] = document.getElementById(id); });
 }
 
@@ -600,9 +629,13 @@ function chipHTML(cat, count, pressed) {
 }
 
 function renderFilters() {
-  /* 43점 전체 기준 분류 (Men 11 · Women 11 · Boys 6 · Girls 6 · Couple 3 · Dogs 3 · Cats 3) */
+  /* 63점 전체 기준 분류 (Men 12 · Women 17 · Boys 7 · Girls 9 · Couple 4 · Dogs 7 · Cats 7) */
   if (el.pvChips) el.pvChips.innerHTML = CATS.map(c => chipHTML(c, countCat(c.id), state.cat === c.id)).join('');
   if (el.stChips) el.stChips.innerHTML = CATS.map(c => chipHTML(c, countCat(c.id), state.cat === c.id)).join('');
+  if (el.pvCatCount) el.pvCatCount.textContent = `${CHARACTERS.length} portraits`;
+  if (el.pvCharCount) el.pvCharCount.textContent = state.cat === 'all'
+    ? `${CHARACTERS.length} in All`
+    : `${countCat(state.cat)} in ${catLabel(state.cat)}`;
 }
 
 function stripHTML(c) {
@@ -772,6 +805,7 @@ function syncSelections() {
   $$('[data-size]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.size === state.nameSize)));
   $$('[data-ncolor]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ncolor === state.nameColor)));
   $$('[data-place]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.place === state.place[b.dataset.placeTab])));
+  $$('[data-pvframe]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pvframe === state.pvFrame)));
 
   /* tabs */
   $$('.tab').forEach(t => {
@@ -862,11 +896,11 @@ function paintPosters() {
   requestAnimationFrame(() => fitStage(null, node));
 }
 
-function portraitHTML() {
+function portraitHTML(forceFrame) {
   const c = currentChar(), tone = currentTone();
   const toneLayer = tone.over ? `<div class="art-tone" aria-hidden="true" style="background:${tone.over};mix-blend-mode:${tone.blend};opacity:${tone.op}"></div>` : '';
   const imgFilter = tone.img && tone.img !== 'none' ? ` style="filter:${tone.img}"` : '';
-  return `<div class="art-frame" data-frame="${frameStyle()}">
+  return `<div class="art-frame" data-frame="${forceFrame || frameStyle()}">
     <div class="art-mat"><div class="art-inner" data-pbg="${state.pbg}">
       <img src="assets/art/${c.art}.webp" alt="${esc(c.name)} portrait of ${esc(state.name || 'you')}"${imgFilter}>
       <div class="art-tint" aria-hidden="true"></div>
@@ -894,10 +928,10 @@ function stageHTML() {
 /* 아이폰 케이스 — 같은 작품을 케이스 위에 올린 미리보기.
    왼쪽 위 카메라 섬(iPhone Pro 계열은 케이스 위 33%까지 내려온다)에는 아무것도 두지 않는다.
    위 40%는 한지 여백이고, 그림은 그 아래에서 시작해 머리·얼굴이 카메라에 절대 닿지 않는다. */
-function caseStageHTML() {
+function caseStageHTML(forceTab) {
   const tone = currentTone();
   let art, nameMark = '', brand = '';
-  if (state.tab === 'portrait') {
+  if ((forceTab || state.tab) === 'portrait') {
     const c = currentChar();
     const toneLayer = tone.over ? `<div class="art-tone" aria-hidden="true" style="background:${tone.over};mix-blend-mode:${tone.blend};opacity:${tone.op}"></div>` : '';
     /* 인물은 쨍하게 — 색은 조금 살리고 대비를 세운다(흐리게 덮는 워터마크·한지 오버레이는 케이스에서 쓰지 않는다) */
@@ -928,13 +962,26 @@ function caseStageHTML() {
         <i class="seal"><img src="${sealSrc(seal.id)}" alt="" width="48" height="48"></i>
       </div>`;
   }
-  return `<div class="case-mock"><div class="case-art" data-pbg="${state.tab === 'portrait' ? state.pbg : state.bg}"><div class="case-paper" aria-hidden="true"></div>${art}${brand}<span class="case-cam" aria-hidden="true"><b></b><b></b><b></b></span></div><span class="case-tag">${esc(state.caseModel)}</span></div>`;
+  return `<div class="case-mock"><div class="case-art" data-pbg="${(forceTab || state.tab) === 'portrait' ? state.pbg : state.bg}"><div class="case-paper" aria-hidden="true"></div>${art}${brand}<span class="case-cam" aria-hidden="true"><b></b><b></b><b></b></span></div><span class="case-tag">${esc(state.caseModel)}</span></div>`;
+}
+
+/* 포트레이션 페이지 왼쪽 미리보기 — 액자/폰케이스 두 모습을 오간다. */
+function pvStageHTML() {
+  const piece = state.pvFrame === 'case' ? caseStageHTML('portrait') : portraitHTML('framed8');
+  const c = currentChar();
+  return `<div class="stage-piece">${piece}</div>
+    <p class="stage-cap">${esc(c.name)} · ${esc(c.ko)}</p>
+    <p class="stage-sign"><i aria-hidden="true"></i>SOO &amp; SEAL · SEOUL</p>`;
 }
 
 function renderStage() {
   if (!el.stageMain) return;
   const html = stageHTML();
   el.stageMain.innerHTML = html;
+  if (el.pvStageMain) {
+    el.pvStageMain.innerHTML = pvStageHTML();
+    requestAnimationFrame(() => fitStage(el.pvStageMain));
+  }
   const open = el.reviewModal && el.reviewModal.classList.contains('is-open');
   if (open && el.stageModal) el.stageModal.innerHTML = html;
   requestAnimationFrame(() => {
@@ -1411,6 +1458,9 @@ function bind() {
     const nc = e.target.closest('[data-ncolor]'); if (nc) { setNameColor(nc.dataset.ncolor); return; }
     const pl = e.target.closest('[data-place]'); if (pl) { setPlace(pl.dataset.place, pl.dataset.placeTab); return; }
 
+    const pf = e.target.closest('[data-pvframe]');
+    if (pf) { state.pvFrame = pf.dataset.pvframe; syncSelections(); return; }
+
     const arr = e.target.closest('.arr');
     if (arr) {
       const strip = (arr.closest('.name-block') || arr.parentNode).querySelector('.strip');
@@ -1590,7 +1640,7 @@ const REC = [
   { bg:['bamboo','Bamboo','assets/bg/bg-bamboo.webp','Green ink and a growing thing'], seal:['bamboo','Bamboo','assets/img/seal-bamboo.png','Cut in an upright wood stroke'], f:['emerald-queen','Emerald queen','assets/thumbs/art-39-emerald-queen.webp','Green silk, a wood palette'], m:['bamboo-scholar','Bamboo scholar','assets/thumbs/art-42-bamboo-scholar.webp','A scholar standing in bamboo'], n:['bamboo-scholar','Bamboo scholar','assets/thumbs/art-42-bamboo-scholar.webp','A scholar standing in bamboo'] },
   { bg:['plum','Ink plum','assets/bg/bg-plum.webp','Blossom drawn in vermilion'], seal:['dragon','Dragon','assets/img/seal-dragon.png','A dragon in seal red'], f:['queen','Queen','assets/thumbs/art-02-queen.webp','Red silk and gold'], m:['king','King','assets/thumbs/art-01-king.webp','A crimson dragon robe'], n:['queen','Queen','assets/thumbs/art-02-queen.webp','Red silk and gold'] },
   { bg:['hanji','Hanji paper','assets/bg/bg-hanji.webp','Warm paper, an earth ground'], seal:['taeguk','Taeguk','assets/img/seal-taeguk.png','The still centre'], f:['noble-lady','Noble lady','assets/thumbs/art-06-noble-lady.webp','A pale hanbok, earth tones'], m:['artist-scholar','Artist scholar','assets/thumbs/art-53-artist-scholar.webp','An orchid painted on paper'], n:['noble-lady','Noble lady','assets/thumbs/art-06-noble-lady.webp','A pale hanbok, earth tones'] },
-  { bg:['navy','Navy & gold','assets/bg/bg-navy.webp','Gold leaf on deep navy'], seal:['crane','Crane','assets/img/seal-crane.png','A white crane, clean lines'], f:['sunglasses-queen','Sunglasses queen','assets/thumbs/art-45-sunglasses-queen.webp','A modern metal sheen'], m:['royal-guard','Royal guard','assets/thumbs/art-52-royal-guard.webp','Black lacquer and a blade'], n:['royal-guard','Royal guard','assets/thumbs/art-52-royal-guard.webp','Black lacquer and a blade'] },
+  { bg:['navy','Navy & gold','assets/bg/bg-navy.webp','Gold leaf on deep navy'], seal:['crane','Crane','assets/img/seal-crane.png','A white crane, clean lines'], f:['sunglasses-queen','Sunglasses queen','assets/thumbs/art-45-sunglasses-queen.webp','A modern metal sheen'], m:['moonlight-nobleman','Moonlight nobleman','assets/thumbs/art-67-moonlight-nobleman.webp','A nobleman under the moon'], n:['moonlight-nobleman','Moonlight nobleman','assets/thumbs/art-67-moonlight-nobleman.webp','A nobleman under the moon'] },
   { bg:['moon','Moonlight','assets/bg/bg-moon.webp','Moonlight on still water'], seal:['clouds','Clouds','assets/img/seal-clouds.png','Rain, drawn in one curve'], f:['reading-queen','Reading queen','assets/thumbs/art-26-reading-queen.webp','Ink and deep shadow'], m:['subway-scholar','Subway scholar','assets/thumbs/art-25-subway-scholar.webp','A traveller in the current'], n:['reading-queen','Reading queen','assets/thumbs/art-26-reading-queen.webp','Ink and deep shadow'] }
 ];
 const RAD = Math.PI / 180;
