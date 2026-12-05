@@ -167,7 +167,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500&family=East+Sea+Dokdo&family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Yeon+Sung&family=Gugi&family=Gaegu&family=Song+Myung&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261205u">
+<link rel="stylesheet" href="styles.css?v=20261205v">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -201,7 +201,8 @@
         <div class="pv-preview">
           <div class="stage-host pv-stage-host" id="pvStageMain" aria-live="polite"></div>
           <div class="pv-seg" role="group" aria-label="Preview style">
-            <button type="button" data-pvframe="frame" aria-pressed="true">Framed</button>
+            <button type="button" data-pvframe="walnut" aria-pressed="true">Walnut frame</button>
+            <button type="button" data-pvframe="museum" aria-pressed="false">Black frame</button>
             <button type="button" data-pvframe="case" aria-pressed="false">Phone case</button>
           </div>
           <p class="picked" id="pvPicked" aria-live="polite">No character picked yet.</p>
@@ -282,8 +283,12 @@
 
       <div class="name-workbench">
         <div class="name-preview">
-          <div class="poster poster--hero" data-poster data-tone="light" id="pvPoster">
-            <small>Sophia</small><strong>소피아</strong><i class="seal"></i>
+          <div class="poster-frame-wrap" data-frame="walnut">
+            <div class="poster-mat">
+              <div class="poster poster--hero" data-poster data-tone="light" id="pvPoster">
+                <small>Sophia</small><strong>소피아</strong><i class="seal"></i>
+              </div>
+            </div>
           </div>
           <p class="picked" id="namePicked" aria-live="polite"></p>
         </div>
@@ -778,6 +783,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261205u"></script>
+<script src="app.js?v=20261205v"></script>
 </body>
 </html>

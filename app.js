@@ -530,7 +530,7 @@ const state = {
   pkg: { portrait: 'framed11', calligraphy: 'digital' },
   caseModel: 'iPhone 16 Pro Max',
   nameSize: 'md',
-  pvFrame: 'frame',
+  pvFrame: 'walnut',
   place: { portrait: 'tr', calligraphy: 'center' },
   photo: null,
   photoName: '',
@@ -967,7 +967,7 @@ function caseStageHTML(forceTab) {
 
 /* 포트레이션 페이지 왼쪽 미리보기 — 액자/폰케이스 두 모습을 오간다. */
 function pvStageHTML() {
-  const piece = state.pvFrame === 'case' ? caseStageHTML('portrait') : portraitHTML('framed8');
+  const piece = state.pvFrame === 'case' ? caseStageHTML('portrait') : portraitHTML(state.pvFrame === 'museum' ? 'museum' : 'walnut');
   const c = currentChar();
   return `<div class="stage-piece">${piece}</div>
     <p class="stage-cap">${esc(c.name)} · ${esc(c.ko)}</p>
