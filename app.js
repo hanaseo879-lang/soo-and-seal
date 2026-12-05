@@ -797,8 +797,8 @@ function caseStageHTML() {
     const filter = ` style="filter:${tone.img && tone.img !== 'none' ? tone.img + ' ' : ''}${baseFilter}"`;
     /* 이름·낙관은 초상화 안 오른쪽 위 여백에 배경·테두리 없이 세로로 작게. 얼굴·머리 장식과 겹치지 않는 자리. */
     const nameLen = Math.max(1, String(state.ko || '이름').replace(/\s/g, '').length);
-    const nameFs = nameLen <= 3 ? 16 : nameLen <= 4 ? 14 : nameLen <= 5 ? 12.5 : 11;
-    nameMark = `<div class="case-vname" aria-hidden="true" style="font-size:${nameFs}px">
+    /* 인쇄 시안과 같은 비율 — 초상화 폭의 7%(이름이 길면 높이에 맞춰 줄임), 크기 선택값 k 적용 */
+    nameMark = `<div class="case-vname" aria-hidden="true" style="--n:${nameLen};--k:${sizeK()}">
         <span class="case-kr">${esc(state.ko || '이름')}</span>
         <i class="seal"><img src="${sealSrc(state.seal)}" alt="" width="48" height="48"></i>
       </div>`;
