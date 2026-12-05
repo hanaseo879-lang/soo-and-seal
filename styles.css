@@ -749,3 +749,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .rv-checkout:empty{display:none}
 
 .rv-photo[hidden]{display:none}
+
+/* Name 섹션 Finished examples — 스크롤 없이 3열 고정 */
+.exs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.exs-grid .ex{margin:0}
+@media (max-width:880px){.exs-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.exs-grid{grid-template-columns:1fr}}

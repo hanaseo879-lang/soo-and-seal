@@ -769,6 +769,7 @@ function syncSelections() {
   $$('[data-ctone]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ctone === state.ctone)));
   $$('[data-pbg]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pbg === state.pbg)));
   $$('[data-size]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.size === state.nameSize)));
+  $$('[data-ncolor]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ncolor === state.nameColor)));
   $$('[data-place]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.place === state.place[b.dataset.placeTab])));
 
   /* tabs */
@@ -1678,15 +1679,6 @@ function renderSaju(r, y, m, d, hb, gender, unknown){
 
   h += `<div class="read"><div><p class="dm"><span>Day master</span> · ${STEMS[P.day.stem]} ${SROM[P.day.stem]}, ${EN[SE[P.day.stem]]}</p><p>${DM[P.day.stem]}</p></div>
     <div><p class="dm"><span>Balance</span></p><p>${bal.text}</p></div></div>`;
-
-  const wk = bal.weak.map(enName);
-  const intro = wk.length>1 ? listEN(wk)+' are what your chart needs; these pieces begin with '+EN[wi]
-    : EN[wi]+' is what your chart needs, so these pieces are drawn in it';
-  h += `<div><h3>Your element, in the studio</h3><p class="sub">${intro}. Tap one and the studio opens with it chosen.</p><div class="recs">`;
-  h += recBtn('Background', R.bg, 'calligraphy', false);
-  h += recBtn('Seal', R.seal, 'calligraphy', true);
-  h += recBtn('Portrait', R[pick], 'portrait', false);
-  h += '</div><p class="note">Nothing is charged. You can change any of these in the studio.</p></div>';
 
   h += '<div><h3>Take your reading further</h3><p class="sub">A written reading of your four pillars, made to sit beside your name or your portrait.</p><div class="opts duo">';
   h += sajuOpt('Digital Saju Reading + Custom Hangul Print', '$19', 'Your four pillars, element balance and a personal reading, with your name set in Hangul as a print-ready file.', true, y, m, d, hb, gender, unknown, pl);
