@@ -167,7 +167,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500&family=East+Sea+Dokdo&family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Yeon+Sung&family=Gugi&family=Gaegu&family=Song+Myung&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261205a2">
+<link rel="stylesheet" href="styles.css?v=20261205a3">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -274,7 +274,7 @@
   <section class="view" id="name">
     <div class="wrap">
       <h2>Name</h2>
-      <p class="lead">Your name, brushed in Hangul and sealed with a Korean motif.<span class="lead-wide"> Pick a brush, a seal and a ground — the poster on the left changes as you go.</span></p>
+      <p class="lead">Your name, brushed in Hangul and sealed with a Korean motif.<span class="lead-wide"> The poster on the left follows every choice.</span></p>
 
       <div class="name-workbench">
         <div class="name-preview">
@@ -300,10 +300,10 @@
 
           <div class="name-block">
             <div class="name-head"><h3>Name size &amp; colour</h3><span>Letters on the piece</span></div>
-            <span class="nslabel">Size</span>
-            <div class="chips chips--inline" id="pvNameSizes" role="group" aria-label="Name size"></div>
-            <span class="nslabel" style="margin-top:14px">Colour</span>
-            <div class="chips chips--inline" id="pvNameColors" role="group" aria-label="Name colour"></div>
+            <div class="nsc-grid">
+              <div><span class="nslabel">Size</span><div class="chips chips--inline" id="pvNameSizes" role="group" aria-label="Name size"></div></div>
+              <div><span class="nslabel">Colour</span><div class="chips chips--inline" id="pvNameColors" role="group" aria-label="Name colour"></div></div>
+            </div>
           </div>
 
           <div class="name-block">

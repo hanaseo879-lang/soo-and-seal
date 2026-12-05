@@ -919,3 +919,17 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .case-nameposter{background:none}
 .case-print{-webkit-mask-image:linear-gradient(to top,#000 78%,rgba(255,255,255,0) 100%);mask-image:linear-gradient(to top,#000 78%,rgba(255,255,255,0) 100%)}
 .name-nfield input:disabled{color:var(--muted);background:var(--soft);cursor:not-allowed;opacity:.8}
+
+/* ── Name 섹션 슬림화 ───────────────────────────── */
+.nsc-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 22px;align-items:start}
+.nsc-grid>div{min-width:0}
+@media(max-width:899px){.nsc-grid{grid-template-columns:1fr}}
+#name{padding-top:14px}
+#name .name-workbench{margin-top:6px}
+#name .name-controls{gap:8px}
+#name .opt-block{margin-top:10px}
+#name .rail--bg .sty{flex:0 0 70px}
+#name .rail--bg .sty img{height:54px;aspect-ratio:auto;object-fit:cover}
+#name .rail--bg .sty span{font-size:11px;margin-top:3px}
+#name .rail .fnt[data-seal]{flex-basis:84px;min-height:72px}
+#name .nfield input{min-height:42px}
