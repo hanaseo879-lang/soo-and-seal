@@ -762,3 +762,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .rv-case select{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-height:40px}
 .rv-case small{grid-column:1/-1;color:var(--muted);font-size:12px}
 .rv-case[hidden]{display:none}
+
+/* Review order — 결제 버튼을 창 아래에 고정해 스크롤 없이 보이게 */
+.review-cta{position:sticky;bottom:-30px;margin:6px -34px -30px;padding:12px 34px 20px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 24px -18px rgba(0,0,0,.35)}
+.review-cta .modal-cta:first-of-type{margin-top:4px}
+@media (max-width:880px){
+  .review-cta{bottom:-22px;margin:6px -20px -22px;padding:10px 20px 16px}
+}
