@@ -227,6 +227,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .name-workbench{display:grid;gap:26px;margin-top:22px}
 .name-preview{min-width:0}
 .name-preview .poster--hero{max-width:330px;margin:0 auto}
+.lead-wide{display:none}
 .name-preview .picked{margin-top:10px;text-align:center}
 .name-controls{display:grid;gap:14px;min-width:0}
 .name-block{min-width:0}
@@ -261,6 +262,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
   .name-controls{gap:12px}
   .name-nav{display:flex}
   .name-workbench .arr{display:inline-flex;align-items:center;justify-content:center}
+  .lead-wide{display:inline}
 }
 
 /* ───────────── 6. SAJU ───────────── */
@@ -665,7 +667,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
   .giftbar-btn{flex:0 0 auto;margin-left:48px}
   .poster{max-width:280px}
   .poster--hero{max-width:290px}
-  .name-preview .poster--hero{max-width:250px}
+  .name-preview .poster--hero{max-width:230px}
   .poster strong{font-size:52px}
   .sbody{padding-left:0}
   .shead{grid-template-columns:24px 1fr;gap:10px}
