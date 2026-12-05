@@ -3,636 +3,493 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SOO &amp; SEAL — Korean Heritage Portrait &amp; Hangul Calligraphy Atelier</title>
-<meta name="description" content="Custom Joseon portraits and hand-brushed Hangul name art. Choose a character, upload a photo, see your name in ink, and seal it with a traditional Korean motif. Painted in Seoul, shipped worldwide.">
+<title>SOO &amp; SEAL — Joseon portraits and your name in Hangul</title>
+<meta name="description" content="A Joseon portrait from your photo, your name brushed in Hangul, and a saju reading of the moment you were born. Made to order in Seoul, shipped worldwide.">
 <meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="SOO &amp; SEAL — Your name in ink. Your portrait in history.">
-<meta property="og:description" content="Custom Joseon portraits and Hangul calligraphy, painted to order in Seoul.">
+<meta property="og:title" content="SOO &amp; SEAL — Your portrait in history, your name in ink">
+<meta property="og:description" content="Custom Joseon portraits, Hangul calligraphy and Korean saju readings, made to order in Seoul.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/art/art-02-queen.webp">
-<link rel="preload" href="assets/fonts/cormorant-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/k-brush.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffffff'/%3E%3Crect x='14' y='14' width='36' height='36' fill='%23b8302a'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500&family=East+Sea+Dokdo&family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Yeon+Sung&family=Gugi&family=Gaegu&family=Song+Myung&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffffff'/%3E%3Crect x='14' y='14' width='36' height='36' fill='%239e2b22'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffffff'/%3E%3C/svg%3E">
-<!--
-  ══════════════════════════════════════════════════════════════════
-  BRAND NAME / DOMAIN LIVE IN ONE PLACE: see the BRAND block at the
-  very top of app.js. Change it there and every mention on the page
-  updates (wordmark, footer, email, meta).
-  ══════════════════════════════════════════════════════════════════
--->
+<script>document.documentElement.className="js"</script>
 </head>
 <body>
 <a class="skip" href="#studio">Skip to the studio</a>
+<div class="notice"><b>Free digital proof</b> · Free worldwide shipping on prints and frames · Nothing is printed until you approve.</div>
 
-<!-- ───────────── TOP NAVBAR ───────────── -->
-<header class="site-header" id="siteHeader">
-  <div class="wrap nav-inner">
-    <a class="wordmark" href="#top" aria-label="SOO &amp; SEAL — home">
-      <span class="wordmark-dot" aria-hidden="true"></span>
-      <span class="wordmark-text" data-brand="name">SOO &amp; SEAL</span>
-    </a>
-    <nav class="site-nav" id="siteNav" aria-label="Primary">
-      <a href="#studio">Studio</a>
-      <a href="#studio" data-jump-tab="portrait">Portraits</a>
-      <a href="#studio" data-jump-tab="calligraphy">Calligraphy</a>
-      <a href="#craft">How It Works</a>
+<header id="siteHeader">
+  <div class="wrap">
+    <a class="logo" href="#portrait"><i></i>SOO &amp; SEAL</a>
+    <nav aria-label="Main">
+      <a href="#portrait">Portrait</a>
+      <a href="#name">Name</a>
+      <a href="#saju">Saju</a>
       <a href="#faq">FAQ</a>
-      <a class="nav-cta" href="#studio">Start Customizing</a>
+      <a href="#" class="nav-track" data-track>Track order</a>
+      <a href="#studio" class="nav-cta">Studio</a>
     </nav>
-    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
-      <span></span><span></span>
-    </button>
   </div>
 </header>
 
 <main id="top">
 
-  <!-- ───────────── HERO ───────────── -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">Seoul Atelier · Est. <span data-brand="since">2026</span></p>
-        <h1>Your name in ink.<br>Your portrait in <em>history.</em></h1>
-        <p class="lede">We paint Western faces into the Joseon dynasty — king, queen, royal couple and family, even the family dog — then brush your name in Hangul and finish it with a traditional seal.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#studio">Start customizing</a>
-          <a class="btn btn-ghost" href="#studio" data-jump-tab="calligraphy">Hangul name art</a>
-        </div>
-        <ul class="hero-trust">
-          <li>Painted in Seoul</li>
-          <li>Walnut &amp; black oak framing</li>
-          <li>Ships worldwide</li>
-        </ul>
-      </div>
+  <!-- ═══════════════ PORTRAIT ═══════════════ -->
+  <section class="view" id="portrait">
+    <div class="wrap">
+      <h2>Portrait</h2>
+      <p class="lead">Turn one photo into a Joseon portrait. You approve the proof before anything is printed.</p>
+      <ol class="steps">
+        <li><b>Choose a character</b><span>Forty-three figures — kings and queens, modern hanbok, couples, families, pets, and a set painted for children.</span></li>
+        <li><b>Upload a photo</b><span>A clear, front-facing photo in daylight, in the studio.</span></li>
+        <li><b>Approve your proof</b><span>Two rounds of changes are included before we print.</span></li>
+      </ol>
 
-      <div class="hero-visual">
-        <figure class="hero-frame">
-          <img src="assets/art/art-02-queen.webp" alt="A custom Joseon queen portrait painted from a customer photograph" width="900" height="1350">
-          <div class="frame-mark">
-            <span class="fm-kr">소피아</span>
-            <span class="seal" data-seal-pattern="lotus" aria-hidden="true"></span>
-          </div>
-        </figure>
-        <figure class="hero-card">
-          <span class="hc-en">Sophia</span>
-          <span class="hc-kr">소피아</span>
-          <span class="seal" data-seal-pattern="plum" aria-hidden="true"></span>
-        </figure>
-        <p class="hero-caption">No. 0142 · Queen · 11 × 14 walnut frame · Hangul calligraphy from $9.9</p>
+      <h3>Choose a character</h3>
+      <p class="lead">Swipe sideways to see all forty-three, then tap one. Your choice follows you into the studio.</p>
+      <div class="chips" id="pvChips" role="group" aria-label="Filter portraits">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="men" aria-pressed="false">Men</button>
+        <button type="button" class="chip" data-filter="women" aria-pressed="false">Women</button>
+        <button type="button" class="chip" data-filter="boys" aria-pressed="false">Boys</button>
+        <button type="button" class="chip" data-filter="girls" aria-pressed="false">Girls</button>
+        <button type="button" class="chip" data-filter="couple" aria-pressed="false">Couple &amp; family</button>
+        <button type="button" class="chip" data-filter="dog" aria-pressed="false">Dogs</button>
+        <button type="button" class="chip" data-filter="cat" aria-pressed="false">Cats</button>
       </div>
-    </div>
+      <div class="strip-wrap">
+        <button type="button" class="arr" data-dir="-1" aria-label="Scroll left">‹</button>
+        <div class="strip" id="pvStrip" tabindex="0" role="group" aria-label="Choose a character"></div>
+        <button type="button" class="arr" data-dir="1" aria-label="Scroll right">›</button>
+      </div>
+      <p class="picked" id="pvPicked" aria-live="polite">No character picked yet.</p>
 
-    <div class="wrap hero-stats">
-      <div><b>12</b><span>characters — 8 grown-up, 4 for children</span></div>
-      <div><b>48h</b><span>to your painted proof</span></div>
-      <div><b>3–5</b><span>days to print &amp; frame</span></div>
-      <div><b>Worldwide</b><span>tracked delivery</span></div>
+      <label class="consent" data-consent-box hidden>
+        <input type="checkbox" data-consent>
+        <span>I confirm I am the parent or legal guardian, or have their permission, to upload this child’s photo.
+          <em class="consent-warn" data-consent-warn hidden>Please tick the box to continue.</em></span>
+      </label>
+
+      <h3>Choose your option</h3>
+      <p class="lead">Pick a format. Next you upload your photo and see a live preview — nothing is charged until you approve.</p>
+      <div class="opts" data-tab="portrait">
+        <a class="opt" href="#studio" data-pkg="digital"><div><b>Digital 300 dpi</b><span>300 dpi print-ready file, 4:5 and 2:3 crops</span></div><p><em>$39</em><u>Choose</u></p></a>
+        <a class="opt" href="#studio" data-pkg="print8"><div><b>8 × 10 fine art print</b><span>Archival matte museum paper, unframed, free worldwide shipping</span></div><p><em>$59</em><u>Choose</u></p></a>
+        <a class="opt" href="#studio" data-pkg="framed8"><div><b>8 × 10 framed</b><span>Walnut or black solid wood frame, ready to hang, free proof &amp; shipping</span></div><p><em>$79</em><u>Choose</u></p></a>
+        <a class="opt" href="#studio" data-pkg="framed11"><div><b>11 × 14 framed <small>Most gifted</small></b><span>Walnut or black gallery frame, ready to hang, free proof &amp; shipping</span></div><p><em>$99</em><u>Choose</u></p></a>
+      </div>
     </div>
   </section>
 
-  <!-- ───────────── STUDIO ───────────── -->
-  <section class="studio" id="studio">
+  <!-- ═══════════════ NAME ═══════════════ -->
+  <section class="view" id="name">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">The Studio</p>
-        <h2>See it before you order it.</h2>
-        <p class="section-sub">Upload a photo, choose a character, type your name. Everything updates live — nothing is charged until you approve the painting.</p>
+      <h2>Name</h2>
+      <p class="lead">Your name, brushed in Hangul and sealed with a Korean motif. Pick a brush, a seal and a ground below — the example changes as you go.</p>
+      <div class="poster poster--hero" data-poster data-tone="light" id="pvPoster">
+        <small>Sophia</small><strong>소피아</strong><i class="seal"></i>
       </div>
 
+      <h3>Choose a brush</h3>
+      <div class="fonts" id="pvFonts" role="group" aria-label="Choose a brush"></div>
+
+      <h3>Choose a seal</h3>
+      <div class="fonts seals" id="pvSeals" role="group" aria-label="Choose a seal"></div>
+
+      <h3>Choose a background</h3>
+      <p class="lead">Eight grounds, from moonlit ink to navy gold leaf. Swipe sideways, then tap one.</p>
+      <div class="strip-wrap">
+        <button type="button" class="arr" data-dir="-1" aria-label="Scroll left">‹</button>
+        <div class="strip" id="pvBgs" tabindex="0" role="group" aria-label="Choose a background"></div>
+        <button type="button" class="arr" data-dir="1" aria-label="Scroll right">›</button>
+      </div>
+      <p class="picked" id="namePicked" aria-live="polite"></p>
+
+      <h3>Choose your option</h3>
+      <p class="lead">Pick a format, then type your name in the studio and see the live proof.</p>
+      <div class="opts" data-tab="calligraphy">
+        <a class="opt" href="#studio" data-pkg="digital"><div><b>Digital 300 dpi</b><span>300 dpi print-ready file, 4:5 and 2:3 crops</span></div><p><em>$39</em><u>Choose</u></p></a>
+        <a class="opt" href="#studio" data-pkg="print8"><div><b>8 × 10 fine art print</b><span>Archival matte museum paper, unframed, free worldwide shipping</span></div><p><em>$59</em><u>Choose</u></p></a>
+        <a class="opt" href="#studio" data-pkg="framed8"><div><b>8 × 10 framed</b><span>Walnut or black solid wood frame, ready to hang, free proof &amp; shipping</span></div><p><em>$79</em><u>Choose</u></p></a>
+        <a class="opt" href="#studio" data-pkg="framed11"><div><b>11 × 14 framed <small>Most gifted</small></b><span>Walnut or black gallery frame, ready to hang, free proof &amp; shipping</span></div><p><em>$99</em><u>Choose</u></p></a>
+      </div>
+
+      <h3>Finished examples</h3>
+      <p class="lead">Framed in real rooms, with the name Sophia. Swipe sideways.</p>
+      <div class="strip-wrap">
+        <button type="button" class="arr" data-dir="-1" aria-label="Scroll left">‹</button>
+        <div class="strip exs" tabindex="0" role="group" aria-label="Finished examples">
+          <figure class="ex"><img src="assets/img/example-minimal-circle-room.webp" alt="Sophia brushed in Hangul inside a fine circle, in a light oak frame on a living room wall above a cream sofa" width="900" height="1125" loading="lazy"><figcaption>Minimal circle · living room</figcaption></figure>
+          <figure class="ex"><img src="assets/img/example-lotus-moon-room.webp" alt="Sophia under a full moon above lotus leaves, in a black frame above a wooden console" width="900" height="1125" loading="lazy"><figcaption>Lotus moon · console</figcaption></figure>
+          <figure class="ex"><img src="assets/img/example-midnight-palace-room.webp" alt="White Sophia lettering on midnight blue with a palace and moon, in a walnut frame leaning on a study desk" width="900" height="1125" loading="lazy"><figcaption>Midnight palace · study</figcaption></figure>
+          <figure class="ex"><img src="assets/img/example-hanji-clouds-room.webp" alt="Sophia on cream hanji with gold cloud scrolls, in a dark frame on a bedroom wall" width="900" height="1125" loading="lazy"><figcaption>Hanji clouds · bedroom</figcaption></figure>
+          <figure class="ex"><img src="assets/img/example-plum-blossom-room.webp" alt="Sophia beneath a plum branch in bloom, in a walnut frame on a sunlit living room wall" width="900" height="1125" loading="lazy"><figcaption>Plum blossom · sunlit wall</figcaption></figure>
+        </div>
+        <button type="button" class="arr" data-dir="1" aria-label="Scroll right">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SAJU ═══════════════ -->
+  <section class="view" id="saju">
+    <div class="wrap">
+      <p class="eyebrow">Korean astrology</p>
+      <h2>Saju</h2>
+      <p class="lead">Saju (사주) reads the four pillars of your birth — year, month, day and hour, two characters each. It is the Korean way of describing a temperament, and the oldest portrait we make.</p>
+
+      <form class="sf" id="sajuForm" novalidate>
+        <div class="sf-fields">
+          <div class="fld">
+            <label for="sbDate">Birth date</label>
+            <input id="sbDate" type="date" value="1990-05-15" min="1920-01-01" max="2026-12-31" required>
+            <em>Solar calendar, 1920–2026</em>
+          </div>
+          <div class="fld">
+            <label for="sbTime">Birth time</label>
+            <select id="sbTime">
+              <option value="u">I don't know / Unknown</option>
+              <option value="0">子 Zǐ · Rat, 23:00–01:00</option>
+              <option value="1">丑 Chǒu · Ox, 01:00–03:00</option>
+              <option value="2">寅 Yín · Tiger, 03:00–05:00</option>
+              <option value="3">卯 Mǎo · Rabbit, 05:00–07:00</option>
+              <option value="4">辰 Chén · Dragon, 07:00–09:00</option>
+              <option value="5">巳 Sì · Snake, 09:00–11:00</option>
+              <option value="6" selected>午 Wǔ · Horse, 11:00–13:00</option>
+              <option value="7">未 Wèi · Goat, 13:00–15:00</option>
+              <option value="8">申 Shēn · Monkey, 15:00–17:00</option>
+              <option value="9">酉 Yǒu · Rooster, 17:00–19:00</option>
+              <option value="10">戌 Xū · Dog, 19:00–21:00</option>
+              <option value="11">亥 Hài · Pig, 21:00–23:00</option>
+            </select>
+            <em>Two hours to a pillar</em>
+          </div>
+          <fieldset class="fld">
+            <legend>Gender</legend>
+            <div class="segbtns">
+              <label><input type="radio" name="sbGender" value="Female" checked><span>Female</span></label>
+              <label><input type="radio" name="sbGender" value="Male"><span>Male</span></label>
+              <label><input type="radio" name="sbGender" value="Prefer not to say"><span>Prefer not to say</span></label>
+            </div>
+            <em>For the portrait suggestion</em>
+          </fieldset>
+        </div>
+        <button type="submit" class="btn main">Analyze my Saju</button>
+      </form>
+
+      <div class="res" id="sajuOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ STUDIO ═══════════════ -->
+  <section class="view" id="studio">
+    <div class="wrap">
+      <p class="eyebrow">The studio</p>
+      <h2>See it before you order it.</h2>
+      <p class="lead">Everything you picked on the page is already here. Add a photo, change anything, and review the order — nothing is charged.</p>
+
       <div class="tabs" role="tablist" aria-label="Commission type">
-        <button class="tab is-active" id="tab-portrait" role="tab" aria-selected="true" aria-controls="panel-portrait" data-tab="portrait">
-          <span class="tab-name">Joseon Portrait<em>from $49</em></span>
-        </button>
-        <button class="tab" id="tab-calligraphy" role="tab" aria-selected="false" aria-controls="panel-calligraphy" data-tab="calligraphy">
-          <span class="tab-name">Hangul Calligraphy<em>from $9.9</em></span>
-        </button>
+        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="portrait">Joseon portrait<em>from $39</em></button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="calligraphy">Hangul calligraphy<em>from $39</em></button>
       </div>
 
       <div class="studio-grid">
-        <!-- PANEL 1 : PORTRAIT -->
-        <div class="studio-panel" id="panel-portrait" role="tabpanel" aria-labelledby="tab-portrait">
-
-          <section class="field-group">
-            <header class="field-head">
-              <span class="step">01</span>
-              <div><h3>Upload a photo</h3><p>One clear photograph is all we need. It stays in your browser until you order.</p></div>
-            </header>
-            <div class="upload" id="upload">
-              <input type="file" id="photoInput" accept="image/*" hidden>
-              <div class="upload-empty" id="uploadEmpty">
-                <span class="up-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-                </span>
-                <p class="up-title">Drop a photo here</p>
-                <p class="up-sub">or <button type="button" class="link" id="browseBtn">browse files</button> — JPG or PNG, up to 10&nbsp;MB</p>
-                <p class="up-fine">Front-facing, daylight, no hat. A phone portrait is enough.</p>
-                <p class="up-fine up-privacy">Used only for your piece, deleted within 7 days of shipping. <button type="button" class="link" data-privacy>Privacy Policy</button></p>
-              </div>
-              <div class="upload-filled" id="uploadFilled" hidden>
-                <img id="photoThumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Your uploaded photograph">
-                <div class="upload-meta">
-                  <b id="photoName">photo.jpg</b>
-                  <span id="photoSize">1.2 MB</span>
-                  <span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Photo ready — the preview follows it</span>
-                </div>
-                <div class="upload-tools">
-                  <button type="button" class="icon-btn" id="photoReplace" aria-label="Replace photo">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l1.5-2h5L16 7h4v12H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
-                  </button>
-                  <button type="button" class="icon-btn" id="photoRemove" aria-label="Remove photo">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-                  </button>
+        <div class="studio-main">
+          <!-- PORTRAIT PANEL -->
+          <div class="panel" id="panel-portrait">
+            <section class="sblock">
+              <div class="shead"><span class="snum">01</span><div><h3>Upload a photo</h3><p>One clear photograph is all we need. It stays in your browser until you order.</p></div></div>
+              <div class="sbody">
+                <div class="drop" id="dropZone">
+                  <input type="file" id="photoInput" accept="image/*" hidden>
+                  <div id="uploadEmpty">
+                    <span class="up-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+                    <b>Drop a photo here</b>
+                    <span>or <button type="button" class="link" id="browseBtn">browse files</button> — JPG or PNG, up to 10 MB</span>
+                    <small>Front-facing, daylight, no hat. A phone portrait is enough. Deleted within 7 days of shipping. <button type="button" class="link" data-privacy>Privacy Policy</button></small>
+                  </div>
+                  <div class="photo-added" id="uploadFilled" hidden>
+                    <img id="photoThumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Your uploaded photograph">
+                    <div class="pa-meta"><b id="photoName">photo.jpg</b><span id="photoSize">1.2 MB</span><em>Photo ready — the preview follows it.</em></div>
+                    <div class="pa-tools">
+                      <button type="button" class="icon-btn" id="photoReplace" aria-label="Replace photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l1.5-2h5L16 7h4v12H4z"/><circle cx="12" cy="13" r="3.2"/></svg></button>
+                      <button type="button" class="icon-btn" id="photoRemove" aria-label="Remove photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </section>
+            </section>
 
-          <section class="field-group">
-            <header class="field-head">
-              <span class="step">02</span>
-              <div><h3>Who is it for?</h3><p>The age changes the costume, the badge and the way the portrait is composed.</p></div>
-            </header>
-            <div class="chips" id="ageChips" role="radiogroup" aria-label="Subject age">
-              <button class="chip is-active" data-age="adult" role="radio" aria-checked="true">Adult<small>Grown-up</small></button>
-              <button class="chip" data-age="youth" role="radio" aria-checked="false">Youth · Teen<small>12–19</small></button>
-              <!-- Child · Baby (0–11): 전용 아이 초상화 4점(세자·옹주·꼬마 선비·현대 믹스)으로 열려 있다. app.js 의 CHILD_AGE_ENABLED 스위치로 켜고 끈다. -->
-              <button class="chip" data-age="child" role="radio" aria-checked="false">Child · Baby<small>0–11</small></button>
-            </div>
-            <label class="consent" id="guardianConsent" hidden>
-              <input type="checkbox" id="guardianCheck">
-              <span>I confirm I am the parent/legal guardian or have permission to upload this photo (required for minors).</span>
-            </label>
-          </section>
-
-          <section class="field-group">
-            <header class="field-head">
-              <span class="step">03</span>
-              <div><h3>Choose a character</h3><p id="charIntro">Twelve figures — classic Joseon, modern hanbok, royal couples and family, and two pets. Each is painted around the face in your photo.</p></div>
-            </header>
-            <div class="char-filter" id="charFilter" role="radiogroup" aria-label="Character collection">
-              <button type="button" class="fchip is-active" data-char-cat="all" role="radio" aria-checked="true">All <small>8</small></button>
-              <button type="button" class="fchip" data-char-cat="classic" role="radio" aria-checked="false">Classic Heritage <small>3</small></button>
-              <button type="button" class="fchip" data-char-cat="modern" role="radio" aria-checked="false">Modern Mix <small>1</small></button>
-              <button type="button" class="fchip" data-char-cat="couple" role="radio" aria-checked="false">Couple &amp; Family <small>2</small></button>
-              <button type="button" class="fchip" data-char-cat="pets" role="radio" aria-checked="false">Pets <small>2</small></button>
-            </div>
-            <div class="char-grid" id="charGrid" role="radiogroup" aria-label="Portrait character"></div>
-            <p class="char-age-note" id="charAgeNote" hidden></p>
-          </section>
-
-          <section class="field-group">
-            <header class="field-head">
-              <span class="step">04</span>
-              <div><h3>Your name</h3><p>Typed in English, brushed in Hangul.</p></div>
-            </header>
-            <div class="name-row">
-              <div class="name-field">
-                <label class="sr-only" for="enName">English first name</label>
-                <span class="name-prefix">EN</span>
-                <input id="enName" type="text" value="Sophia" placeholder="Sophia" autocomplete="given-name" spellcheck="false" maxlength="26">
+            <section class="sblock">
+              <div class="shead"><span class="snum">02</span><div><h3>Who is it for?</h3><p>The age changes the costume and the way the portrait is composed.</p></div></div>
+              <div class="sbody">
+                <div class="chips" id="ageChips" role="group" aria-label="Subject age">
+                  <button type="button" class="chip" data-age="adult" aria-pressed="true">Adult</button>
+                  <button type="button" class="chip" data-age="youth" aria-pressed="false">Youth · Teen <i class="n">12–19</i></button>
+                  <button type="button" class="chip" data-age="child" aria-pressed="false">Child · Baby <i class="n">0–11</i></button>
+                </div>
+                <label class="consent" data-consent-box hidden>
+                  <input type="checkbox" data-consent>
+                  <span>I confirm I am the parent or legal guardian, or have their permission, to upload this child’s photo.
+                    <em class="consent-warn" data-consent-warn hidden>Please tick the box to continue.</em></span>
+                </label>
               </div>
-              <div class="name-out" aria-live="polite">
-                <span class="name-out-label">Hangul</span>
-                <span class="name-out-kr" id="hangulOut">소피아</span>
-              </div>
-            </div>
-            <p class="hint">Spelling follows standard Korean transliteration. You can request another spelling when we send your proof.</p>
+            </section>
 
-            <div class="name-style">
-              <div class="ns-group">
-                <span class="ns-label">Name size</span>
-                <div class="chips chips--inline" id="sizeChipsPortrait" role="radiogroup" aria-label="Name size"></div>
+            <section class="sblock">
+              <div class="shead"><span class="snum">03</span><div><h3>Choose a character</h3><p id="charIntro">Forty-three figures, each painted around the face in your photo.</p></div></div>
+              <div class="sbody">
+                <div class="chips" id="stChips" role="group" aria-label="Filter characters"></div>
+                <div class="sgrid" id="stGrid" role="group" aria-label="Portrait character"></div>
               </div>
-              <div class="ns-group">
-                <span class="ns-label">Placement</span>
-                <div class="chips chips--inline" id="placeChipsPortrait" role="radiogroup" aria-label="Name placement"></div>
+            </section>
+
+            <section class="sblock">
+              <div class="shead"><span class="snum">04</span><div><h3>Your name</h3><p>Typed in English, brushed in Hangul on the portrait.</p></div></div>
+              <div class="sbody">
+                <div class="nrow">
+                  <div class="nfield"><span class="pfx">EN</span><input id="enName" type="text" value="Sophia" placeholder="Sophia" autocomplete="given-name" spellcheck="false" maxlength="26" aria-label="English name"></div>
+                  <div class="nout"><b id="hangulOut">소피아</b></div>
+                </div>
+                <p class="hint">Spelling follows standard Korean transliteration. You can ask for another spelling on your proof.</p>
+                <div class="nstyle">
+                  <div><span class="nslabel">Name size</span><div class="chips chips--inline" id="sizeChipsPortrait" role="group" aria-label="Name size"></div></div>
+                  <div><span class="nslabel">Placement</span><div class="chips chips--inline" id="placeChipsPortrait" role="group" aria-label="Name placement"></div></div>
+                </div>
+                <div class="giftnote">
+                  <textarea id="giftMsg" rows="2" maxlength="120" placeholder="Gift note (optional) — e.g. For Sophia, who always wanted to be royalty."></textarea>
+                  <div class="giftnote-row">
+                    <input id="giftFrom" type="text" maxlength="28" placeholder="From (optional) — Emma" autocomplete="off">
+                    <span class="counter" id="giftCount">0 / 120</span>
+                  </div>
+                </div>
               </div>
-            </div>
+            </section>
 
-            <div class="gift-fields">
-              <label class="sr-only" for="giftMsg">Gift note</label>
-              <textarea id="giftMsg" rows="2" maxlength="120" placeholder="Gift note (optional) — e.g. For Sophia, who always wanted to be royalty."></textarea>
-              <div class="gift-row">
-                <label class="sr-only" for="giftFrom">From</label>
-                <input id="giftFrom" type="text" maxlength="28" placeholder="From (optional) — Emma" autocomplete="off">
-                <span class="counter" id="giftCount">0 / 120</span>
+            <section class="sblock">
+              <div class="shead"><span class="snum">05</span><div><h3>Background &amp; tone</h3><p>The ground behind the figure, and the colour of the whole piece.</p></div></div>
+              <div class="sbody">
+                <div class="tonepick" id="pbgGrid" role="group" aria-label="Portrait background"></div>
+                <span class="nslabel" style="margin-top:18px">Colour tone</span>
+                <div class="tonepick tonepick--tones" id="toneGrid" role="group" aria-label="Colour tone"></div>
               </div>
-            </div>
-          </section>
+            </section>
 
-          <section class="field-group">
-            <header class="field-head">
-              <span class="step">05</span>
-              <div><h3>Background</h3><p>The ground behind the figure — from raw hanji to a palace night.</p></div>
-            </header>
-            <div class="opt-grid opt-grid--4" id="pbgGrid" role="radiogroup" aria-label="Portrait background"></div>
-            <div class="tone-block">
-              <span class="ns-label">Color tone</span>
-              <div class="tone-grid" id="toneGrid" role="radiogroup" aria-label="Color tone"></div>
-            </div>
-          </section>
+            <section class="sblock">
+              <div class="shead"><span class="snum">06</span><div><h3>Format</h3><p>A digital proof is included with every order.</p></div></div>
+              <div class="sbody"><div class="pkgs" id="portraitPkgs" role="radiogroup" aria-label="Portrait format"></div></div>
+            </section>
+          </div>
 
-          <section class="field-group">
-            <header class="field-head">
-              <span class="step">06</span>
-              <div><h3>Format</h3><p>Digital proof is included with every order.</p></div>
-            </header>
-            <div class="pkg-list" id="portraitPkgs" role="radiogroup" aria-label="Portrait format"></div>
-          </section>
+          <!-- CALLIGRAPHY PANEL -->
+          <div class="panel" id="panel-calligraphy" hidden>
+            <section class="sblock">
+              <div class="shead"><span class="snum">01</span><div><h3>Your name</h3><p>One name, brushed by hand and sealed with a Korean motif.</p></div></div>
+              <div class="sbody">
+                <div class="nrow">
+                  <div class="nfield"><span class="pfx">EN</span><input id="enName2" type="text" value="Sophia" placeholder="Sophia" autocomplete="given-name" spellcheck="false" maxlength="26" aria-label="English name"></div>
+                  <div class="nout"><b id="hangulOut2">소피아</b></div>
+                </div>
+                <p class="hint">Spelling follows standard Korean transliteration. You can ask for another spelling on your proof.</p>
+                <div class="nstyle">
+                  <div><span class="nslabel">Name size</span><div class="chips chips--inline" id="sizeChipsCalli" role="group" aria-label="Name size"></div></div>
+                  <div><span class="nslabel">Placement</span><div class="chips chips--inline" id="placeChipsCalli" role="group" aria-label="Name placement"></div></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="sblock">
+              <div class="shead"><span class="snum">02</span><div><h3>Brush style</h3><p>Twelve hands, twelve temperaments.</p></div></div>
+              <div class="sbody"><div class="fonts" id="stFonts" role="group" aria-label="Brush style"></div></div>
+            </section>
+
+            <section class="sblock">
+              <div class="shead"><span class="snum">03</span><div><h3>Seal motif</h3><p>A Korean motif, carved in cinnabar — the mark that finishes the piece.</p></div></div>
+              <div class="sbody"><div class="fonts seals" id="stSeals" role="group" aria-label="Seal motif"></div></div>
+            </section>
+
+            <section class="sblock">
+              <div class="shead"><span class="snum">04</span><div><h3>Paper &amp; ground</h3><p>Eight grounds, from moonlit ink to navy gold leaf — then a colour tone over the whole piece.</p></div></div>
+              <div class="sbody">
+                <div class="strip-wrap">
+                  <button type="button" class="arr" data-dir="-1" aria-label="Scroll left">‹</button>
+                  <div class="strip" id="stBgs" tabindex="0" role="group" aria-label="Background"></div>
+                  <button type="button" class="arr" data-dir="1" aria-label="Scroll right">›</button>
+                </div>
+                <span class="nslabel" style="margin-top:18px">Colour tone</span>
+                <div class="tonepick tonepick--tones" id="toneGrid2" role="group" aria-label="Colour tone"></div>
+              </div>
+            </section>
+
+            <section class="sblock">
+              <div class="shead"><span class="snum">05</span><div><h3>Gift note</h3><p>Brushed beneath the name, in your own words.</p></div></div>
+              <div class="sbody">
+                <div class="giftnote">
+                  <textarea id="giftMsg2" rows="2" maxlength="120" placeholder="Gift note (optional) — e.g. May you always shine."></textarea>
+                  <div class="giftnote-row">
+                    <input id="giftFrom2" type="text" maxlength="28" placeholder="From (optional) — Emma" autocomplete="off">
+                    <span class="counter" id="giftCount2">0 / 120</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="sblock">
+              <div class="shead"><span class="snum">06</span><div><h3>Package</h3><p>Digital files, a poster, or framed.</p></div></div>
+              <div class="sbody"><div class="pkgs" id="calliPkgs" role="radiogroup" aria-label="Calligraphy package"></div></div>
+            </section>
+          </div>
         </div>
 
-        <!-- PANEL 2 : CALLIGRAPHY -->
-        <div class="studio-panel" id="panel-calligraphy" role="tabpanel" aria-labelledby="tab-calligraphy" hidden>
-          <section class="field-group">
-            <header class="field-head">
-              <span class="step">01</span>
-              <div><h3>Your name</h3><p>One name, brushed by hand, sealed with a traditional motif.</p></div>
-            </header>
-            <div class="name-row">
-              <div class="name-field">
-                <label class="sr-only" for="enName2">English first name</label>
-                <span class="name-prefix">EN</span>
-                <input id="enName2" type="text" value="Sophia" placeholder="Sophia" autocomplete="given-name" spellcheck="false" maxlength="26">
-              </div>
-              <div class="name-out" aria-live="polite">
-                <span class="name-out-label">Hangul</span>
-                <span class="name-out-kr" id="hangulOut2">소피아</span>
-              </div>
-            </div>
-            <p class="hint">Spelling follows standard Korean transliteration. Alternative spellings can be requested on your proof.</p>
-
-            <div class="name-style">
-              <div class="ns-group">
-                <span class="ns-label">Name size</span>
-                <div class="chips chips--inline" id="sizeChipsCalli" role="radiogroup" aria-label="Name size"></div>
-              </div>
-              <div class="ns-group">
-                <span class="ns-label">Placement</span>
-                <div class="chips chips--inline" id="placeChipsCalli" role="radiogroup" aria-label="Name placement"></div>
-              </div>
-            </div>
-          </section>
-
-          <section class="field-group">
-            <header class="field-head">
-              <span class="step">02</span>
-              <div><h3>Brush style</h3><p>Four hands, four temperaments.</p></div>
-            </header>
-            <div class="opt-grid opt-grid--4" id="scriptGrid" role="radiogroup" aria-label="Brush style"></div>
-          </section>
-
-          <section class="field-group">
-            <header class="field-head">
-              <span class="step">03</span>
-              <div><h3>Seal motif</h3><p>A Korean motif, carved in cinnabar — the mark that finishes the piece.</p></div>
-            </header>
-            <div class="opt-grid opt-grid--3" id="sealGrid" role="radiogroup" aria-label="Seal motif"></div>
-          </section>
-
-          <section class="field-group">
-            <header class="field-head">
-              <span class="step">04</span>
-              <div><h3>Paper &amp; ground</h3><p>Nine grounds, from a moonlit ink landscape to navy gold leaf — then a colour tone over the whole piece.</p></div>
-            </header>
-            <div class="bg-grid" id="bgGrid" role="radiogroup" aria-label="Background"></div>
-            <div class="tone-block">
-              <span class="ns-label">Color tone</span>
-              <div class="tone-grid" id="toneGrid2" role="radiogroup" aria-label="Color tone"></div>
-            </div>
-          </section>
-
-          <section class="field-group">
-            <header class="field-head">
-              <span class="step">05</span>
-              <div><h3>Gift note</h3><p>Brushed beneath the name, in your own words.</p></div>
-            </header>
-            <div class="gift-fields">
-              <label class="sr-only" for="giftMsg2">Gift note</label>
-              <textarea id="giftMsg2" rows="2" maxlength="120" placeholder="Gift note (optional) — e.g. May you always shine."></textarea>
-              <div class="gift-row">
-                <label class="sr-only" for="giftFrom2">From</label>
-                <input id="giftFrom2" type="text" maxlength="28" placeholder="From (optional) — Emma" autocomplete="off">
-                <span class="counter" id="giftCount2">0 / 120</span>
-              </div>
-            </div>
-          </section>
-
-          <section class="field-group">
-            <header class="field-head">
-              <span class="step">06</span>
-              <div><h3>Package</h3><p>Digital files, a poster, or framed.</p></div>
-            </header>
-            <div class="pkg-list" id="calliPkgs" role="radiogroup" aria-label="Calligraphy package"></div>
-          </section>
-        </div>
-
-        <!-- LIVE PREVIEW -->
-        <aside class="preview-wrap" aria-label="Live preview">
+        <aside class="preview" aria-label="Live preview">
           <div class="preview-head">
             <span class="live"><i></i>Live preview</span>
-            <span class="preview-age" id="previewAge">Adult</span>
+            <span class="ptag" id="previewTag">Adult</span>
           </div>
-          <div class="stage-host" id="stage-main"></div>
+          <div class="stage-host" id="stageMain"></div>
           <p class="preview-note" id="previewNote"></p>
-          <div class="preview-actions">
-            <div class="preview-total"><span>Your selection</span><b id="previewPrice">$89</b></div>
-            <button class="btn btn-primary" id="reviewBtn" type="button">Review order</button>
-          </div>
-          <p class="preview-fine">Digital preview only. The final artwork is painted from your photo and approved by you before printing.</p>
+          <div class="preview-total"><span>Your selection</span><b id="previewPrice">$99</b></div>
+          <button class="btn main preview-cta" id="reviewBtn" type="button">Review order</button>
+          <p class="preview-fine">Digital preview only. The final piece is made from your photo and approved by you before printing.</p>
         </aside>
       </div>
     </div>
   </section>
 
-  <!-- ───────────── HOW IT WORKS ───────────── -->
-  <section class="craft" id="craft">
-    <div class="wrap craft-grid">
-      <div class="craft-intro">
-        <p class="eyebrow">How It Works</p>
-        <h2>Three weeks of handwork.<br>You see it in two days.</h2>
-        <p class="section-sub">A commission passes through four pairs of hands in Seoul: the painter, the calligrapher, the seal carver and the framer.</p>
-        <div class="craft-images">
-          <img src="assets/img/shot-digital.webp" alt="A painted Joseon portrait displayed on a studio screen" loading="lazy">
-          <img src="assets/img/shot-frame.webp" alt="A framed Hangul calligraphy print in a walnut frame" loading="lazy">
-        </div>
-      </div>
-      <ol class="craft-steps">
-        <li>
-          <span class="craft-no">01</span>
-          <h3>Upload your photograph</h3>
-          <p>Drop a phone photo straight into the studio. We read the face, the hair and the way you hold yourself, and build the costume around it.</p>
-        </li>
-        <li>
-          <span class="craft-no">02</span>
-          <h3>Approve the painting</h3>
-          <p>Within 48 hours you receive the portrait as a digital proof. Two rounds of notes are included — the eyes, the hanbok, the name.</p>
-        </li>
-        <li>
-          <span class="craft-no">03</span>
-          <h3>Brushed and sealed</h3>
-          <p>Your name is brushed in Hangul and a hand-carved motif seal is pressed in cinnabar, on hanji stock.</p>
-        </li>
-        <li>
-          <span class="craft-no">04</span>
-          <h3>Framed and shipped</h3>
-          <p>Walnut or black oak, an acid-free mat and archival pigment print. Tracked delivery, worldwide.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ───────────── GALLERY ───────────── -->
-  <section class="gallery" id="gallery">
+  <!-- ═══════════════ FAQ ═══════════════ -->
+  <section class="view" id="faq">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Recent Commissions</p>
-        <h2>Painted once, for one person.</h2>
-        <p class="section-sub">A few pieces that left the atelier this season. Names shown with permission.</p>
+      <h2>FAQ</h2>
+      <div class="track-card">
+        <div>
+          <b>Where is my order?</b>
+          <span>Enter the order number from your confirmation email and the email you used.</span>
+        </div>
+        <button type="button" class="btn" data-track>Track order</button>
       </div>
-      <div class="gallery-grid">
-        <figure>
-          <img src="assets/img/mock-portrait.webp" alt="A framed custom Joseon queen portrait hanging on a plaster wall" loading="lazy">
-          <figcaption><b>Sophia</b><span>Queen · 11 × 14 walnut</span></figcaption>
-        </figure>
-        <figure>
-          <img src="assets/img/mock-sophia.webp" alt="Framed Hangul calligraphy of Sophia above a walnut sideboard" loading="lazy">
-          <figcaption><b>Sophia</b><span>Calligraphy · walnut frame</span></figcaption>
-        </figure>
-        <figure>
-          <img src="assets/img/mock-navy.webp" alt="Navy and gold calligraphy print of Sophia in a study" loading="lazy">
-          <figcaption><b>Sophia</b><span>Calligraphy · navy &amp; gold</span></figcaption>
-        </figure>
-      </div>
+      <details><summary>How is my artwork made?</summary><p>Portraits are drawn from your photo and the character you choose, then finished by hand in Seoul. Prints and frames are produced by our printing partner and shipped with tracking.</p></details>
+      <details><summary>Will the portrait look like me?</summary><p>The face and hair come from your photo, so a sharp, front-facing photo works best. You can ask for changes on your proof before anything is printed.</p></details>
+      <details><summary>How long does it take?</summary><p>Your digital proof arrives within 48 hours. Prints and frames are made after you approve, then shipped with tracking. Delivery time depends on your country.</p></details>
+      <details><summary>What happens to my photo?</summary><p>Your photo is used only to make your artwork and is never published on this website. It is deleted from our servers automatically within 7 days after your piece ships, or right away if you ask us at hello@sooandseal.com. For children, please upload only with a parent or guardian's consent. See our <a href="#privacy">Privacy Policy</a>.</p></details>
+      <details><summary>Can I get a refund?</summary><p>Each piece is made just for you, so orders are final once you approve the proof. If a print arrives damaged, we remake it.</p></details>
     </div>
   </section>
 
-  <!-- ───────────── GIFT ───────────── -->
-  <section class="gift">
-    <div class="wrap gift-grid">
-      <div class="gift-copy">
-        <p class="eyebrow">Gift</p>
-        <h2>It speaks in two languages.</h2>
-        <p class="section-sub">Latin letters for the life you have. Hangul for the story you're borrowing. Every piece arrives with a hand-written gift card and hanji wrap — no price on the paper.</p>
-        <ul class="gift-list">
-          <li><b>Hand-written card</b><span>Your note, brushed in ink and tucked behind the mat.</span></li>
-          <li><b>Hanji wrap</b><span>Mulberry paper, tied with a cotton cord.</span></li>
-          <li><b>Ready to hang</b><span>Framed pieces arrive with hardware and a hanging guide.</span></li>
-        </ul>
-      </div>
-      <figure class="gift-img">
-        <img src="assets/img/mock-alex.webp" alt="Framed Hangul calligraphy on a moon jar ground, hanging in a hanok room" loading="lazy">
-        <figcaption><span class="seal" data-seal-pattern="crane" aria-hidden="true"></span>Sealed in Seoul, opened anywhere.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ───────────── FAQ ───────────── -->
-  <section class="faq" id="faq">
-    <div class="wrap faq-grid">
-      <div class="faq-intro">
-        <p class="eyebrow">Questions</p>
-        <h2>Before you commission.</h2>
-        <p class="section-sub">Still unsure? Write to <a href="mailto:hello@sooandseal.com" data-brand="email-link">hello@sooandseal.com</a> — a person answers, usually within a day.</p>
-      </div>
-      <div class="faq-list" id="faqList">
-        <details open>
-          <summary>Will the portrait actually look like me?<span></span></summary>
-          <p>Yes. The face, hair and build come from your photograph; the costume, light and paper come from the Joseon archive. Nothing ships until you approve the painted proof.</p>
-        </details>
-        <details>
-          <summary>How long does it take?<span></span></summary>
-          <p>Digital proofs arrive within 48 hours of your photo and order. Prints and frames leave the atelier in 3–5 business days, then travel with tracked shipping.</p>
-        </details>
-        <details>
-          <summary>What photo should I upload?<span></span></summary>
-          <p>A sharp, front-facing photo in daylight, without sunglasses or a hat. A phone portrait is fine. For couples or children, one clear photo per person.</p>
-        </details>
-        <details>
-          <summary>Is my photo uploaded straight away?<span></span></summary>
-          <p>Yes. You drop it into the studio while you design, and it is attached to the commission you review. It stays in your browser until you order, then travels only with your order.</p>
-        </details>
-        <details>
-          <summary>Which seal do I get?</summary>
-          <p>You choose one of six traditional Korean motifs — royal crest, lotus, plum blossom, taeguk, crane or cloud — and we carve it into your seal. Your name is brushed beside it.</p>
-        </details>
-        <details>
-          <summary>Is the frame real wood?<span></span></summary>
-          <p>Walnut and black oak frames with an acid-free cream mat and an archival pigment print behind glazing. Museum frames use a wider mat and deeper rebate.</p>
-        </details>
-        <details>
-          <summary>Do you ship to my country?<span></span></summary>
-          <p>We ship worldwide with tracked delivery. Duties and taxes are shown at checkout where applicable.</p>
-        </details>
-        <details>
-          <summary>What is your refund policy?<span></span></summary>
-          <p>Because each piece is made for one person, orders are final once the proof is approved. If a print arrives damaged, we remake it and cover the return.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ───────────── CLOSING ───────────── -->
-  <section class="closing">
-    <div class="wrap closing-inner">
-      <p class="eyebrow">Begin</p>
-      <h2>Your name is waiting<br>for its brush.</h2>
-      <a class="btn btn-primary" href="#studio">Open the studio</a>
-      <p class="closing-note">From $9.9 · digital proof included · worldwide delivery</p>
+  <!-- ═══════════════ PRIVACY ═══════════════ -->
+  <section class="view" id="privacy">
+    <div class="wrap">
+      <h2>Privacy Policy</h2>
+      <p class="lead">Short and specific — how we treat the photograph you send us.</p>
+      <h3>Your photo</h3>
+      <p>We use the photograph you upload <b>only to make your portrait or calligraphy</b>. It is never used for advertising, never sold, and never shown on this website.</p>
+      <p>Original photos are <b>deleted from our servers automatically within 7 days</b> after your piece ships. Ask us to delete yours sooner at <a href="mailto:hello@sooandseal.com">hello@sooandseal.com</a> and we remove it right away.</p>
+      <h3>Children</h3>
+      <p>If you order a portrait of a child or baby, you must be the <b>parent or legal guardian</b>, or have their permission. We ask you to confirm this before the photo is uploaded, and the same 7-day deletion applies.</p>
+      <h3>What we keep</h3>
+      <p>Order details — name, shipping address, email, and the artwork we made for you — are kept to fulfil your order and meet tax rules. We do not send marketing mail unless you ask for it.</p>
+      <h3>Questions</h3>
+      <p>Write to <a href="mailto:hello@sooandseal.com">hello@sooandseal.com</a> — a person answers, usually within a day.</p>
+      <p class="lead" style="font-size:13px;opacity:.7">Last updated: 5 December 2026</p>
     </div>
   </section>
 
 </main>
 
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand">
-      <a href="#top" class="wordmark">
-        <span class="wordmark-dot" aria-hidden="true"></span>
-        <span class="wordmark-text" data-brand="name">SOO &amp; SEAL</span>
-      </a>
-      <p>Portraits and calligraphy painted to order in <span data-brand="city">Seoul, Korea</span>. Founded <span data-brand="since">2026</span>.</p>
-      <a class="footer-mail" href="mailto:hello@sooandseal.com" data-brand="email-link">hello@sooandseal.com</a>
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="#portrait"><i></i>SOO &amp; SEAL</a>
+        <p>Portraits and calligraphy made to order in Seoul, Korea. Since 2026.</p>
+      </div>
+      <nav class="foot-col" aria-label="Commission">
+        <span>Commission</span>
+        <a href="#portrait">Portrait</a>
+        <a href="#name">Hangul name</a>
+        <a href="#saju">Saju reading</a>
+        <a href="#studio">The studio</a>
+      </nav>
+      <nav class="foot-col" aria-label="Help">
+        <span>Help</span>
+        <a href="#faq">FAQ</a>
+        <a href="#" data-track>Track order</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="mailto:hello@sooandseal.com">hello@sooandseal.com</a>
+      </nav>
+      <div class="foot-col">
+        <span>Atelier</span>
+        <p>Made to order in Seoul</p>
+        <p>Digital proof in 48 hours</p>
+        <p>Worldwide tracked delivery</p>
+      </div>
     </div>
-    <div class="footer-col">
-      <h4>Commission</h4>
-      <a href="#studio" data-jump-tab="portrait">Joseon portrait</a>
-      <a href="#studio" data-jump-tab="calligraphy">Hangul calligraphy</a>
-      <a href="#gallery">Recent commissions</a>
-      <a href="#craft">How it works</a>
+    <div class="foot-base">
+      <span>© 2026 SOO &amp; SEAL</span>
+      <span class="pay">Payment by Gumroad · card or PayPal</span>
     </div>
-    <div class="footer-col">
-      <h4>Atelier</h4>
-      <a href="#faq">Questions</a>
-      <a href="#faq">Shipping &amp; returns</a>
-      <a href="#faq">Gift notes</a>
-      <a href="mailto:hello@sooandseal.com" data-brand="email-link">Contact</a>
-    </div>
-    <div class="footer-col">
-      <h4>Elsewhere</h4>
-      <a href="#" aria-disabled="true">Instagram</a>
-      <a href="#" aria-disabled="true">Pinterest</a>
-      <a href="#" aria-disabled="true">Journal</a>
-    </div>
-  </div>
-  <div class="wrap footer-base">
-    <p>© <span data-brand="since">2026</span> <span data-brand="name">SOO &amp; SEAL</span>. All artwork made to order.</p>
-    <p class="footer-pay">PayPal · Visa · Mastercard · Gumroad <em>(coming soon)</em></p>
-    <p class="footer-links"><a href="#privacy" data-privacy>Privacy Policy</a><a href="#" aria-disabled="true">Terms</a></p>
   </div>
 </footer>
 
-<!-- ───────────── MOBILE STICKY BAR ───────────── -->
-<div class="mbar" id="mbar" aria-hidden="true">
-  <img id="mbarThumb" src="assets/thumbs/art-02-queen.webp" alt="">
-  <div class="mbar-meta"><b id="mbarTitle">Queen</b><span id="mbarSub">소피아 · 11 × 14 framed</span></div>
-  <div class="mbar-right"><b id="mbarPrice">$89</b><button class="btn btn-primary btn-sm" id="mbarBtn" type="button">Review</button></div>
-</div>
-
-<!-- ───────────── PRIVACY POLICY ───────────── -->
-<dialog class="privacy-dlg" id="privacyDlg" aria-labelledby="privacyTitle">
-  <div class="privacy-card">
-    <form method="dialog" class="privacy-x"><button type="submit" aria-label="Close privacy policy">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button></form>
-    <p class="eyebrow">Privacy</p>
-    <h2 id="privacyTitle">Privacy Policy</h2>
-    <p class="privacy-lead">Short and specific — how we treat the photograph you send us.</p>
-
-    <h3>Your photo</h3>
-    <ul>
-      <li>We use the photograph you upload <b>only to make your portrait or calligraphy</b>. It is never used for advertising, never sold, and never shown on this website.</li>
-      <li>It stays in your browser until you order; after that it is held on our server only while the piece is being made.</li>
-      <li>Original photos are <b>deleted from our servers automatically within 7 days</b> after your piece ships. Ask us to delete yours sooner at <a href="mailto:hello@sooandseal.com" data-brand="email-link">hello@sooandseal.com</a> and we remove it right away.</li>
-    </ul>
-
-    <h3>Children</h3>
-    <p>If you order a portrait of a child or baby, you must be the <b>parent or legal guardian</b>, or have their permission. We ask you to confirm this before the photo is uploaded, and the same 7-day deletion applies.</p>
-
-    <h3>What we keep</h3>
-    <p>Order details — name, shipping address, email, and the artwork we made for you — are kept to fulfil your order and meet tax rules. We do not send marketing mail unless you ask for it.</p>
-
-    <h3>Questions</h3>
-    <p>Write to <a href="mailto:hello@sooandseal.com" data-brand="email-link">hello@sooandseal.com</a> — a person answers, usually within a day.</p>
-    <p class="privacy-fine">Last updated: 5 December 2026</p>
-  </div>
-</dialog>
-
-<!-- ───────────── CHECKOUT MODAL ───────────── -->
-<div class="modal" id="checkoutModal" aria-hidden="true">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
-    <button class="modal-close" type="button" data-close aria-label="Close checkout">
+<!-- ═══════════════ TRACK ORDER ═══════════════ -->
+<div class="modal" id="trackModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-track></div>
+  <div class="modal-card modal-card--track" role="dialog" aria-modal="true" aria-labelledby="trackTitle">
+    <button class="modal-close" type="button" data-close-track aria-label="Close">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    <div class="modal-grid">
-      <div class="modal-visual"><div class="stage-host" id="stage-modal"></div></div>
-      <div class="modal-body">
-        <p class="eyebrow">Checkout preview</p>
-        <h2 id="checkoutTitle">Your commission</h2>
+    <p class="eyebrow">Order status</p>
+    <h2 id="trackTitle">Track your order</h2>
+    <p class="lead">Enter the order number from your confirmation email and the email you used at checkout.</p>
+    <form id="trackForm" class="track-form" novalidate>
+      <div class="fld">
+        <label for="trackOrder">Order number</label>
+        <input id="trackOrder" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="GUM-1042" required>
+      </div>
+      <div class="fld">
+        <label for="trackEmail">Email</label>
+        <input id="trackEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
+      </div>
+      <button class="btn main" type="submit" id="trackBtn">Check status</button>
+    </form>
+    <div class="track-out" id="trackOut" aria-live="polite"></div>
+  </div>
+</div>
 
-        <div class="gift-ship">
-          <label class="gift-toggle" for="giftToggle">
-            <input type="checkbox" id="giftToggle">
-            <span class="gt-box" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
-            <span class="gt-text">
-              <b>Send as a gift</b>
-              <em>Ship to a different address · no price on the packing slip</em>
-            </span>
-          </label>
-
-          <div class="gift-panel" id="giftPanel" hidden>
-            <div class="gf-row">
-              <label for="giftName">Recipient name</label>
-              <input id="giftName" type="text" placeholder="Sophia Bennett" autocomplete="off">
-            </div>
-            <div class="gf-row">
-              <label for="giftEmail">Recipient email</label>
-              <input id="giftEmail" type="email" placeholder="sophia@example.com" autocomplete="off" inputmode="email">
-              <small>Digital gift card and tracking go here — not to you.</small>
-            </div>
-            <div class="gf-row">
-              <label for="giftAddr">Shipping address</label>
-              <input id="giftAddr" type="text" placeholder="Street address" autocomplete="off">
-            </div>
-            <div class="gf-grid">
-              <input id="giftCity" type="text" placeholder="City" autocomplete="off" aria-label="City">
-              <input id="giftZip" type="text" placeholder="Postal code" autocomplete="off" aria-label="Postal code">
-            </div>
-            <div class="gf-row">
-              <label for="giftCountry">Country</label>
-              <select id="giftCountry">
-                <option>United States</option>
-                <option>Canada</option>
-                <option>United Kingdom</option>
-                <option>Australia</option>
-                <option>Germany</option>
-                <option>France</option>
-                <option>Netherlands</option>
-                <option>Sweden</option>
-                <option>Japan</option>
-                <option>Singapore</option>
-                <option>South Korea</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <label class="gift-check" for="giftHide">
-              <input type="checkbox" id="giftHide" checked>
-              <span>Hide price on the packing slip</span>
-            </label>
-            <p class="gf-note" id="giftDeliveryNote"></p>
+<!-- ═══════════════ REVIEW ORDER ═══════════════ -->
+<div class="modal" id="reviewModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-review></div>
+  <div class="modal-card modal-card--review" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <button class="modal-close" type="button" data-close-review aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="review-grid">
+      <div class="review-visual"><div class="stage-host" id="stageModal"></div></div>
+      <div class="review-body">
+        <p class="eyebrow">Review</p>
+        <h2 id="reviewTitle">Your piece</h2>
+        <label class="gift-toggle" for="giftToggle">
+          <input type="checkbox" id="giftToggle">
+          <span class="gt-box" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <span class="gt-text"><b>Send as a gift</b><em>Ship to a different address · no price on the packing slip</em></span>
+        </label>
+        <div class="gift-panel" id="giftPanel" hidden>
+          <div class="gf-row"><label for="giftName">Recipient name</label><input id="giftName" type="text" placeholder="Sophia Bennett" autocomplete="off"></div>
+          <div class="gf-row"><label for="giftEmail">Recipient email</label><input id="giftEmail" type="email" placeholder="sophia@example.com" autocomplete="off"><small>Digital gift card and tracking go here — not to you.</small></div>
+          <div class="gf-row"><label for="giftAddr">Shipping address</label><input id="giftAddr" type="text" placeholder="Street address" autocomplete="off"></div>
+          <div class="gf-grid"><input id="giftCity" type="text" placeholder="City" aria-label="City"><input id="giftZip" type="text" placeholder="Postal code" aria-label="Postal code"></div>
+          <div class="gf-row"><label for="giftCountry">Country</label>
+            <select id="giftCountry"><option>United States</option><option>Canada</option><option>United Kingdom</option><option>Australia</option><option>Germany</option><option>France</option><option>Netherlands</option><option>Sweden</option><option>Japan</option><option>Singapore</option><option>South Korea</option><option>Other</option></select>
           </div>
+          <label class="gift-check"><input type="checkbox" id="giftHide" checked> Hide price on the packing slip</label>
         </div>
-
         <dl class="summary" id="summaryList"></dl>
-        <div class="modal-total"><span>Total</span><b id="modalTotal">$89</b></div>
+        <div class="modal-total"><span>Total</span><b id="modalTotal">$99</b></div>
         <p class="delivery" id="modalDelivery"></p>
-        <div class="pay-row">
-          <button class="pay-btn" type="button" disabled><span>PayPal</span><em>soon</em></button>
-          <button class="pay-btn" type="button" disabled><span>Card via Gumroad</span><em>soon</em></button>
-        </div>
-        <p class="fineprint">This is a design preview — no payment is taken and no order is placed. At launch, payment will run through Gumroad and PayPal. Questions? <a href="mailto:hello@sooandseal.com" data-brand="email-link">hello@sooandseal.com</a></p>
-        <button class="btn btn-primary modal-cta" type="button" data-close>Keep designing</button>
+        <button class="btn main modal-cta" type="button" id="payBtn">Continue to payment</button>
+        <p class="fineprint" id="payNote"></p>
+        <button class="btn ghost modal-cta" type="button" data-close-review>Keep designing</button>
       </div>
     </div>
   </div>

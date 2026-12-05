@@ -1,244 +1,205 @@
 /* ============================================================
    SOO & SEAL — app.js
+   One page: Portrait · Name · Saju · Studio · FAQ · Privacy
    ------------------------------------------------------------
-   BRAND NAME / DOMAIN → change them once in the BRAND block
-   below. Every mention on the page (header, footer, seals,
-   email links, meta) updates from here.
+   1. CONFIG  ← brand, Gumroad links, tracking endpoint
+   2. DATA    ← portraits, brushes, seals, grounds, tones, formats
+   3. STATE
+   4. HELPERS
+   5. RENDERING (page pickers + studio)
+   6. LIVE STAGE (portrait frame, calligraphy poster)
+   7. EVENTS
+   8. URL / VIEW ROUTER
+   9. SAJU
+   10. TRACK ORDER
+   11. INIT
    ============================================================ */
 
-const BRAND = {
-  name: 'SOO & SEAL',        // ← brand name shown in the header, footer, seal
-  seal: '수',                 // ← one character inside the red brand seal
-  tagline: 'Korean Heritage Atelier',
-  domain: 'sooandseal.com',
-  email: 'hello@sooandseal.com',
-  city: 'Seoul, Korea',
-  since: '2026'
-};
-
-/* ───────────── 2. DATA ───────────── */
-/* 라이브에 노출하는 초상화는 오늘 받은 고화질 12점뿐이다 — 금빛 한지 위에
-   같은 화풍으로 그린 8점(성인) + 아이 4점. 예전 생성 카탈로그(이순신·퓨전 한복·
-   기생·대장장이·의녀·암행어사·카페 왕·해변·지하철·드라이브…)는 화풍이 달라
-   노출 목록에서 빼 두었다(파일은 art/ 폴더에 그대로 남아 있다).
-   Child · Baby(0–11)에는 전용 아이 초상화 4점(세자·옹주·꼬마 도령·현대 아이)만
-   보이고, 나이대를 바꾸면 그림도 그 캐릭터의 아이 그림으로 바뀐다. */
-const CHARACTERS = [
-  { id:'king',         art:'art-01-king',         childArt:'art-child-prince',   cat:'classic', tone:'light',
-    labels:{ adult:['King','왕'],              youth:['Young King','젊은 왕'],       child:['Crown Prince','세자'] } },
-  { id:'queen',        art:'art-02-queen',        childArt:'art-child-princess', cat:'classic', tone:'light',
-    labels:{ adult:['Queen','중전'],            youth:['Young Queen','젊은 중전'],    child:['Royal Princess','옹주'] } },
-  { id:'noble-lady',   art:'art-06-noble-lady',   cat:'classic', tone:'light',
-    labels:{ adult:['Noble Lady','아씨'],       youth:['Young Lady','아가씨'],       child:['Little Lady','꼬마 아씨'] } },
-  { id:'scholar',      art:'art-08-scholar',      childArt:'art-child-scholar',  cat:'classic', tone:'light', ageOnly:['child'],
-    labels:{ adult:['Noble Scholar','선비'],    youth:['Young Scholar','젊은 선비'],  child:['Young Scholar','꼬마 도령'] } },
-  { id:'headset',      art:'art-14-headset',      childArt:'art-child-modern',   cat:'modern',  tone:'light',
-    labels:{ adult:['Modern Hanbok','헤드셋 한복'], youth:['Playlist Muse','플레이리스트'], child:['Modern Kid','현대 아이'] } },
-  { id:'royal-couple', art:'art-21-royal-couple', cat:'couple',  tone:'light',
-    labels:{ adult:['Royal Couple','왕실 커플'],  youth:['Royal Couple','왕실 커플'],   child:['Royal Couple','왕실 커플'] } },
-  { id:'royal-family', art:'art-22-royal-family', cat:'couple',  tone:'light',
-    labels:{ adult:['Royal Family','왕실 가족'],  youth:['Royal Family','왕실 가족'],   child:['Royal Family','왕실 가족'] } },
-  { id:'pet-dog',      art:'art-23-pet-dog',      cat:'pets',    tone:'light',
-    labels:{ adult:['Royal Pup','곤룡포 반려견'], youth:['Royal Pup','곤룡포 반려견'],  child:['Royal Pup','곤룡포 반려견'] } },
-  { id:'pet-cat',      art:'art-24-pet-cat',      cat:'pets',    tone:'light',
-    labels:{ adult:['Noble Cat','한복 반려묘'],   youth:['Noble Cat','한복 반려묘'],   child:['Noble Cat','한복 반려묘'] } }
-];
-
-/* 나이대에 맞는 그림 파일 — Child 에서는 그 캐릭터의 아이 그림(childArt)이 있으면 그것을 쓴다. */
-const ART_FOR = (c, age = 'adult') => (age === 'child' && c.childArt) ? c.childArt : c.art;
-
-/* ── 나이대 오픈 스위치 ──────────────────────────────────────────────
-   아이 초상화 4점(세자·옹주·꼬마 선비·현대 믹스 아이)이 들어왔으므로
-   Child · Baby(0–11) 버튼을 다시 연다. */
-const CHILD_AGE_ENABLED = true;
-
-/* 나이대별 노출 규칙
-   ① 성인 전용 컨셉은 다른 나이대 목록에 올리지 않는다.
-   ② Child 에서는 아이 그림(childArt)이 있는 캐릭터만 보여준다 —
-      아이를 골랐는데 어른 그림이 뜨는 일이 없도록. */
-const charAllowed = (c, age) => {
-  if (c.ageOnly && !c.ageOnly.includes(age)) return false;
-  if (age === 'child' && !c.childArt) return false;
-  return true;
-};
-const charsForAge = (age = state.age) => CHARACTERS.filter(c => charAllowed(c, age));
-const gridCharsFor = (age = state.age, cat = state.charCat) => {
-  const list = charsForAge(age);
-  return cat === 'all' ? list : list.filter(c => c.cat === cat);
-};
-
-const CHAR_CATS = [
-  { id:'all',     name:'All',               n:CHARACTERS.length },
-  { id:'classic', name:'Classic Heritage',  short:'classic',            n:CHARACTERS.filter(c => c.cat === 'classic').length },
-  { id:'modern',  name:'Modern Mix',        short:'modern',             n:CHARACTERS.filter(c => c.cat === 'modern').length },
-  { id:'couple',  name:'Couple & Family',   short:'couples & families', n:CHARACTERS.filter(c => c.cat === 'couple').length },
-  { id:'pets',    name:'Pets',              short:'pets',               n:CHARACTERS.filter(c => c.cat === 'pets').length }
-];
-
-/* ── 색상 톤 6종 — 미리보기·주문요약·300dpi 출력에 함께 적용 ──
-   sw: 선택 버튼의 색 견본.  img: 원본 사진에 거는 필터.  over: 덮는 색유리. */
-const COLOR_TONES = [
-  { id:'gold',     name:'Original Gold',   ko:'고풍 미색·금빛 한지', sw:'linear-gradient(140deg,#f2e2bd,#c79a56 60%,#8e6a30)',
-    img:'none', over:'', blend:'soft-light', op:0, dark:false },
-  { id:'blue',     name:'Royal Blue',      ko:'쪽빛 로열 블루',     sw:'linear-gradient(140deg,#8fb4e6,#2f5ea8 58%,#16305e)',
-    img:'saturate(.88) contrast(1.04)', over:'linear-gradient(165deg,#4f86cf 0%,#1d3f7c 62%,#0d2246 100%)', blend:'color', op:.62, dark:false },
-  { id:'pink',     name:'Blossom Pink',    ko:'벚꽃·모란 핑크',     sw:'linear-gradient(140deg,#fbdbe6,#e88aa6 58%,#b8476a)',
-    img:'saturate(1.06) brightness(1.04)', over:'linear-gradient(165deg,#f6c3d3 0%,#de7c9b 62%,#a8476b 100%)', blend:'color', op:.55, dark:false },
-  { id:'mint',     name:'Jade Mint',       ko:'비취·청자 민트',     sw:'linear-gradient(140deg,#d7efe4,#79bda6 58%,#2f7f69)',
-    img:'saturate(.96) brightness(1.02)', over:'linear-gradient(165deg,#a9dfcd 0%,#4f9c86 62%,#1f5f52 100%)', blend:'color', op:.55, dark:false },
-  { id:'coral',    name:'Coral Sunset',    ko:'산호·노을 톤',       sw:'linear-gradient(140deg,#ffd9c2,#f08a5d 58%,#c05a32)',
-    img:'saturate(1.08) brightness(1.03)', over:'linear-gradient(165deg,#ffc9a8 0%,#e9855c 58%,#b8452c 100%)', blend:'soft-light', op:.8, dark:false },
-  { id:'indigo',   name:'Midnight Indigo', ko:'모던 먹빛·인디고',   sw:'linear-gradient(140deg,#6a7a9e,#2c3252 58%,#0b0f1e)',
-    img:'saturate(.72) brightness(.86) contrast(1.06)', over:'linear-gradient(165deg,#3d4a72 0%,#1c2340 60%,#070a16 100%)', blend:'color', op:.72, dark:true }
-];
-
-const PACKAGES = {
-  portrait: [
-    { id:'digital',   name:'Digital Master',        price:49,  desc:'300 dpi print-ready file · 4:5 and 2:3 crops', tag:'',
-      delivery:'High-resolution files by email within 48 hours of your approval.',
-      ship:'Digital delivery · included' },
-    { id:'framed11',  name:'11 × 14 Framed',        price:89,  desc:'Walnut frame, gold slip, cream mat · ready to hang', tag:'Most gifted',
-      delivery:'Printed and framed in 3–5 business days, then tracked shipping (5–10 days worldwide).',
-      ship:'Calculated at checkout' },
-    { id:'museum18',  name:'18 × 24 Museum Frame',  price:109, desc:'Black oak gallery frame, wide mat, museum glazing', tag:'',
-      delivery:'Printed and framed in 3–5 business days, then tracked shipping (5–10 days worldwide).',
-      ship:'Calculated at checkout' }
-  ],
-  calligraphy: [
-    { id:'digital',   name:'Digital Pack',   price:9.9, desc:'PNG + SVG, tattoo stencil and a practice sheet', tag:'',
-      delivery:'Files by email within 48 hours of your approval.',
-      ship:'Digital delivery · included' },
-    { id:'poster',    name:'Print Poster',   price:24,  desc:'Fine-art matte paper, 12 × 16 in, rolled in a tube', tag:'',
-      delivery:'Printed in 3–5 business days, then tracked shipping (5–10 days worldwide).',
-      ship:'Calculated at checkout' },
-    { id:'framed',    name:'11 × 14 Framed', price:69,  desc:'Walnut frame, cream mat, ready to hang', tag:'',
-      delivery:'Printed and framed in 3–5 business days, then tracked shipping (5–10 days worldwide).',
-      ship:'Calculated at checkout' }
-  ]
-};
-
-const SCRIPTS = [
-  { id:'brush',   name:'Brush',   font:'var(--kbrush)' },
-  { id:'modern',  name:'Modern',  font:'var(--kblack)' },
-  { id:'serif',   name:'Serif',   font:'var(--kr)' },
-  { id:'classic', name:'Classic', font:'var(--kmyeongjo)' }
-];
-
-/* ── 낙관 문양 6종 ─────────────────────────────────────────
-   이름을 넣던 자리 도장을 한국 전통 문양(백문)으로 바꿨다 —
-   Royal Crest(용) · 연꽃 · 매화 · 태극 · 학 · 구름문.
-   모두 인라인 SVG로 그려 어떤 크기에서도 또렷하다. */
-const SEAL_PATTERNS = [
-  { id:'dragon', name:'Royal Crest',  ko:'용 · 왕실 문장' },
-  { id:'lotus',  name:'Lotus',        ko:'연꽃' },
-  { id:'plum',   name:'Plum Blossom', ko:'매화' },
-  { id:'taeguk', name:'Taeguk',       ko:'태극' },
-  { id:'crane',  name:'Crane',        ko:'학' },
-  { id:'cloud',  name:'Cloud Scroll', ko:'구름문' }
-];
-
-const SEAL_INK = '#9E2B22';
-const SEAL_PAPER = '#FBF5EC';
-
-const MOTIF = {
-  /* 태극 — 음양이 감긴 원, 두 눈 */
-  taeguk(c, bg) {
-    return `<circle cx="50" cy="50" r="31" fill="${c}"/>` +
-      `<path d="M50 19A31 31 0 0 1 50 81Z" fill="${bg}"/>` +
-      `<circle cx="50" cy="65.5" r="15.5" fill="${bg}"/>` +
-      `<circle cx="50" cy="34.5" r="15.5" fill="${c}"/>` +
-      `<circle cx="50" cy="34.5" r="5.4" fill="${bg}"/>` +
-      `<circle cx="50" cy="65.5" r="5.4" fill="${c}"/>`;
+/* ───────────── 1. CONFIG ─────────────
+   바꿀 때는 이 블록만 고치면 된다.
+   · Gumroad 상품 URL 을 넣으면 'Continue to payment' 가 그 상품으로 바로 연결된다.
+     빈 문자열이면 "Ordering opens soon" 안내와 메일 링크가 나온다.
+   · 추적 서버 주소도 여기 한 곳에 있다. */
+const CONFIG = {
+  brand: {
+    name: 'SOO & SEAL',
+    email: 'hello@sooandseal.com',
+    city: 'Seoul, Korea',
+    since: '2026'
   },
-  /* 연꽃 — 세 겹 꽃잎과 수면선 */
-  lotus(c) {
-    return `<g fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">` +
-        `<path d="M50 82C45 68 45 45 50 22c5 23 5 46 0 60z"/>` +
-        `<path d="M50 82C43 75 33 62 30 45 41 53 47 67 50 82z"/>` +
-        `<path d="M50 82c7-7 17-20 20-37C59 53 53 67 50 82z"/>` +
-        `<path d="M31 86c8 4.4 30 4.4 38 0"/>` +
-      `</g>`;
+  payment: {
+    /* Gumroad 상품 URL — 지금은 상품별 링크 하나로 네 형식을 모두 받는다.
+       형식별로 따로 링크를 받게 되면 아래 값만 갈아끼우면 된다. */
+    gumroad: {
+      portrait: {
+        digital:  'https://hanaseo4.gumroad.com/l/soo-seal-portrait',
+        print8:   'https://hanaseo4.gumroad.com/l/soo-seal-portrait',
+        framed8:  'https://hanaseo4.gumroad.com/l/soo-seal-portrait',
+        framed11: 'https://hanaseo4.gumroad.com/l/soo-seal-portrait'
+      },
+      calligraphy: {
+        digital:  'https://hanaseo4.gumroad.com/l/soo-seal-calligraphy',
+        print8:   'https://hanaseo4.gumroad.com/l/soo-seal-calligraphy',
+        framed8:  'https://hanaseo4.gumroad.com/l/soo-seal-calligraphy',
+        framed11: 'https://hanaseo4.gumroad.com/l/soo-seal-calligraphy'
+      }
+    }
   },
-  /* 매화 — 다섯 꽃잎, 수술 */
-  plum(c) {
-    const petals = [[50,30.5],[67.6,43.3],[60.9,64],[39.1,64],[32.4,43.3]];
-    const stamens = [0,72,144,216,288].map(a => {
-      const t = a * Math.PI / 180;
-      const x1 = 50 + Math.cos(t) * 4.6, y1 = 49 + Math.sin(t) * 4.6;
-      const x2 = 50 + Math.cos(t) * 8.4, y2 = 49 + Math.sin(t) * 8.4;
-      return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>`;
-    }).join('');
-    return `<g fill="${c}">${petals.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9.8"/>`).join('')}</g>` +
-      `<circle cx="50" cy="49" r="3.4" fill="${c}"/>${stamens}`;
-  },
-  /* 학 — 긴 목과 다리 */
-  crane(c) {
-    return `<g fill="${c}">` +
-        `<ellipse cx="60" cy="62" rx="16.5" ry="10.5" transform="rotate(-8 60 62)"/>` +
-        `<circle cx="30.5" cy="26" r="4.9"/>` +
-        `<path d="M25.6 24.6 13 21.4l12.6 8z"/>` +
-      `</g>` +
-      `<path d="M47 58C40 50 34.6 40 31 29" fill="none" stroke="${c}" stroke-width="5.6" stroke-linecap="round"/>` +
-      `<g fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round">` +
-        `<path d="M56 71 54 84"/><path d="M64 71 65 84"/>` +
-        `<path d="M75 58c6-2 11-7 13-13"/>` +
-      `</g>`;
-  },
-  /* 구름문 — 물결 세 마루와 말린 끝 */
-  cloud(c) {
-    return `<g fill="none" stroke="${c}" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round">` +
-        `<path d="M22 64c0-10 10-16 19-11 2-10 17-13 22-3 10-4 18 4 16 14"/>` +
-        `<path d="M22 64h56"/>` +
-        `<path d="M33 64c0-6 8-6 8 0"/><path d="M57 64c0-6 8-6 8 0"/>` +
-      `</g>`;
-  },
-  /* 용 — 정면 용두 문장 (뚜렷한 눈, 뿔, 수염) */
-  dragon(c) {
-    return `<g fill="none" stroke="${c}" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round">` +
-        `<path d="M34 41c0-8 7-14 16-14s16 6 16 14c0 6-3 10-8 13l-8 9.5-8-9.5c-5-3-8-7-8-13z"/>` +
-        `<path d="M38 31c-4-3-6.5-8-6.5-14M62 31c4-3 6.5-8 6.5-14"/>` +
-        `<path d="M46 52h8"/>` +
-        `<path d="M32 48c-6 3-9 9-9 16M68 48c6 3 9 9 9 16"/>` +
-      `</g>` +
-      `<ellipse cx="43" cy="41" rx="3.6" ry="2.6" fill="${c}"/>` +
-      `<ellipse cx="57" cy="41" rx="3.6" ry="2.6" fill="${c}"/>`;
+  tracking: {
+    endpoint: 'https://soo-and-seal-automation-production.up.railway.app/api/track'
   }
 };
 
-function sealSVG(id) {
-  const art = MOTIF[id] || MOTIF.lotus;
-  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">` +
-    `<rect width="100" height="100" fill="${SEAL_INK}"/>` +
-    art(SEAL_PAPER, SEAL_INK) +
-    `</svg>`;
-}
-
-function sealMarkup(id, cls = '') {
-  return `<span class="seal ${cls}" data-pattern="${id}">${sealSVG(id)}</span>`;
-}
-
-function hydrateSeals(root = document) {
-  $$('[data-seal-pattern]', root).forEach(node => {
-    node.innerHTML = sealSVG(node.dataset.sealPattern || 'lotus');
-  });
-}
-
-const BACKGROUNDS = [
-  { id:'moonsumuk', name:'Moon & Sumuk Mountains', ko:'보름달 수묵산수', img:'bg-moon-sumuk', tone:'light' },
-  { id:'hanji',   name:'Hanji paper', img:'bg-hanji',   tone:'light' },
-  { id:'plum',    name:'Ink plum',    img:'bg-plum',    tone:'light' },
-  { id:'moonjar', name:'Moon jar',    img:'bg-moonjar', tone:'light' },
-  { id:'palace',  name:'Palace',      img:'bg-palace',  tone:'light' },
-  { id:'navy',    name:'Navy & gold', img:'bg-navy',    tone:'dark'  },
-  { id:'pine',    name:'Pine & crane',img:'bg-pine',    tone:'light' },
-  { id:'bamboo',  name:'Bamboo',      img:'bg-bamboo',  tone:'light' },
-  { id:'moon',    name:'Moonlight',   img:'bg-moon',    tone:'light' }
+/* ───────────── 2. DATA ───────────── */
+const CATS = [
+  { id: 'all',    name: 'All' },
+  { id: 'men',    name: 'Men' },
+  { id: 'women',  name: 'Women' },
+  { id: 'boys',   name: 'Boys' },
+  { id: 'girls',  name: 'Girls' },
+  { id: 'couple', name: 'Couple & family' },
+  { id: 'dog',    name: 'Dogs' },
+  { id: 'cat',    name: 'Cats' }
 ];
 
-/* ───────────── 3. ENGLISH → HANGUL ─────────────
-   A rule-based transliteration of Western names into Hangul,
-   with a dictionary for the names most often commissioned.
-   ─────────────────────────────────────────────── */
+/* 초상화 43점 — 한 점은 정확히 한 분류에만 들어간다.
+   Men 11 · Women 11 · Boys 6 · Girls 6 · Couple & family 3 · Dogs 3 · Cats 3 = 43 */
+const CHARACTERS = [
+  { id:'king',              cat:'men',    name:'King',                ko:'왕',            art:'art-01-king',              alt:'King in a red dragon robe and royal hat', tone:'light' },
+  { id:'royal-guard',       cat:'men',    name:'Royal guard',         ko:'금군',          art:'art-52-royal-guard',       alt:'Royal guard in black lacquered armor with a spear', tone:'light' },
+  { id:'artist-scholar',    cat:'men',    name:'Artist scholar',      ko:'묵화 선비',     art:'art-53-artist-scholar',    alt:'Scholar painting an orchid with an ink brush', tone:'light' },
+  { id:'sunglasses-king',   cat:'men',    name:'Sunglasses king',     ko:'선글라스 왕',   art:'art-54-sunglasses-king',   alt:'King in a red dragon robe wearing sunglasses', tone:'light' },
+  { id:'guitar-scholar',    cat:'men',    name:'Guitar scholar',      ko:'기타 선비',     art:'art-55-guitar-scholar',    alt:'Scholar on a veranda playing a guitar', tone:'light' },
+  { id:'cafe-king',         cat:'men',    name:'Cafe king',           ko:'카페 왕',       art:'art-44-cafe-king',         alt:'King holding a latte in a cafe', tone:'light' },
+  { id:'night-market-king', cat:'men',    name:'Night market king',   ko:'야시장 왕',     art:'art-29-night-market-king', alt:'King eating at a night market', tone:'light' },
+  { id:'smartphone-scholar',cat:'men',    name:'Smartphone scholar',  ko:'스마트폰 선비', art:'art-37-smartphone-scholar',alt:'Scholar looking at a smartphone', tone:'light' },
+  { id:'subway-scholar',    cat:'men',    name:'Subway scholar',      ko:'지하철 선비',   art:'art-25-subway-scholar',    alt:'Scholar standing on the subway', tone:'light' },
+  { id:'bike-scholar',      cat:'men',    name:'Bike scholar',        ko:'자전거 선비',   art:'art-30-bike-scholar',      alt:'Scholar riding a bicycle', tone:'light' },
+  { id:'bamboo-scholar',    cat:'men',    name:'Bamboo scholar',      ko:'대나무 선비',   art:'art-42-bamboo-scholar',    alt:'Scholar standing among bamboo', tone:'light' },
+
+  { id:'queen',             cat:'women',  name:'Queen',               ko:'중전',          art:'art-02-queen',             alt:'Queen in a red silk hanbok and royal headdress', tone:'light' },
+  { id:'noble-lady',        cat:'women',  name:'Noble lady',          ko:'아씨',          art:'art-06-noble-lady',        alt:'Noble lady in a pale hanbok', tone:'light' },
+  { id:'emerald-queen',     cat:'women',  name:'Emerald queen',       ko:'비취 중전',     art:'art-39-emerald-queen',     alt:'Queen in an emerald silk hanbok', tone:'light' },
+  { id:'reading-queen',     cat:'women',  name:'Reading queen',       ko:'독서 중전',     art:'art-26-reading-queen',     alt:'Queen reading a book in a palace library', tone:'light' },
+  { id:'royal-chef',        cat:'women',  name:'Royal chef',          ko:'수라간',        art:'art-28-royal-chef',        alt:'Royal kitchen chef with a brass bowl', tone:'light' },
+  { id:'modern-hanbok',     cat:'women',  name:'Modern hanbok',       ko:'현대 한복',     art:'art-14-headset',           alt:'Woman in a modern hanbok portrait', tone:'light' },
+  { id:'gamer-queen',       cat:'women',  name:'Gamer queen',         ko:'게이머 중전',   art:'art-31-gamer-queen',       alt:'Queen playing a game with a controller and headset', tone:'light' },
+  { id:'subway-queen',      cat:'women',  name:'Subway queen',        ko:'지하철 중전',   art:'art-34-subway-queen',      alt:'Queen riding the subway', tone:'light' },
+  { id:'selfie-princess',   cat:'women',  name:'Selfie princess',     ko:'셀카 옹주',     art:'art-43-selfie-princess',   alt:'Princess taking a selfie with a phone', tone:'light' },
+  { id:'headset-princess',  cat:'women',  name:'Headset princess',    ko:'헤드셋 옹주',   art:'art-47-headset-princess',  alt:'Princess listening to music in headphones', tone:'light' },
+  { id:'sunglasses-queen',  cat:'women',  name:'Sunglasses queen',    ko:'선글라스 중전', art:'art-45-sunglasses-queen',  alt:'Queen in sunglasses holding a fan', tone:'light' },
+
+  { id:'royal-prince',      cat:'boys',   name:'Crown prince',        ko:'세자',          art:'art-child-prince',         alt:'Crown prince portrait', tone:'light' },
+  { id:'young-crown-prince',cat:'boys',   name:'Young crown prince',  ko:'어린 세자',     art:'art-38-young-crown-prince',alt:'Young crown prince smiling', tone:'light' },
+  { id:'toy-horse-boy',     cat:'boys',   name:'Toy horse boy',       ko:'목마 도령',     art:'art-46-toy-horse-boy',     alt:'Boy holding a wooden toy horse', tone:'light' },
+  { id:'young-scholar',     cat:'boys',   name:'Young scholar',       ko:'꼬마 선비',      art:'art-child-scholar',        alt:'Young scholar portrait', tone:'light' },
+  { id:'modern-kid',        cat:'boys',   name:'Modern kid',          ko:'현대 아이',     art:'art-child-modern',         alt:'Kid in modern clothes, portrait', tone:'light' },
+  { id:'doljanchi-boy',     cat:'boys',   name:'First birthday boy',  ko:'돌잡이 도령',   art:'art-49-doljanchi-boy',     alt:'Boy at his first birthday table', tone:'light' },
+
+  { id:'royal-princess',    cat:'girls',  name:'Royal princess',      ko:'옹주',          art:'art-child-princess',       alt:'Royal princess portrait', tone:'light' },
+  { id:'blue-blossom-girl', cat:'girls',  name:'Blue blossom girl',   ko:'푸른 꽃 옹주',  art:'art-32-blue-blossom-girl', alt:'Girl in a pale blue hanbok', tone:'light' },
+  { id:'lucky-pouch-girl',  cat:'girls',  name:'Lucky pouch girl',    ko:'복주머니 옹주', art:'art-33-lucky-pouch-girl',  alt:'Girl holding a lucky pouch', tone:'light' },
+  { id:'plum-blossom-girl', cat:'girls',  name:'Plum blossom girl',   ko:'매화 옹주',     art:'art-40-plum-blossom-girl', alt:'Girl under plum blossoms', tone:'light' },
+  { id:'flower-fan-girl',   cat:'girls',  name:'Flower fan girl',     ko:'부채 옹주',     art:'art-51-flower-fan-girl',   alt:'Girl in a lavender hanbok holding a flower fan', tone:'light' },
+  { id:'doljanchi-girl',    cat:'girls',  name:'First birthday girl', ko:'돌잡이 옹주',   art:'art-50-doljanchi-girl',    alt:'Girl at her first birthday table', tone:'light' },
+
+  { id:'royal-couple',      cat:'couple', name:'Royal couple',        ko:'왕실 부부',     art:'art-21-royal-couple',      alt:'Royal couple portrait', tone:'light' },
+  { id:'royal-family',      cat:'couple', name:'Royal family',        ko:'왕실 가족',     art:'art-22-royal-family',      alt:'Royal family portrait', tone:'light' },
+  { id:'royal-siblings',    cat:'couple', name:'Royal siblings',      ko:'왕실 남매',     art:'art-36-royal-siblings',    alt:'Crown prince and princess together', tone:'light' },
+
+  { id:'pet-dog',           cat:'dog',    name:'Royal pup',           ko:'곤룡포 반려견', art:'art-23-pet-dog',           alt:'Royal pup portrait', tone:'light' },
+  { id:'pet-shiba',         cat:'dog',    name:'Scholar shiba',       ko:'선비 시바',     art:'art-41-scholar-shiba',     alt:'Shiba inu in a scholar robe with a fan', tone:'light' },
+  { id:'pet-retriever',     cat:'dog',    name:'Golden king',         ko:'골든 왕',       art:'art-27-golden-king',       alt:'Golden retriever in royal dragon robes', tone:'light' },
+
+  { id:'pet-cat',           cat:'cat',    name:'Noble cat',           ko:'한복 반려묘',   art:'art-24-pet-cat',           alt:'Noble cat portrait', tone:'light' },
+  { id:'pet-tabby',         cat:'cat',    name:'Royal tabby',         ko:'왕실 태비',     art:'art-35-royal-tabby',       alt:'Tabby cat in royal robes', tone:'light' },
+  { id:'peony-cat',         cat:'cat',    name:'Peony cat',           ko:'모란 반려묘',   art:'art-48-peony-cat',         alt:'Fluffy cat in a pink peony hanbok', tone:'light' }
+];
+
+const BRUSHES = [
+  { id:'brush',        name:'Brush',        font:'var(--kbrush)' },
+  { id:'dokdo',        name:'Dokdo',        font:'"East Sea Dokdo",cursive' },
+  { id:'nanum-brush',  name:'Nanum Brush',  font:'"Nanum Brush Script",cursive' },
+  { id:'yeon-sung',    name:'Yeon Sung',    font:'"Yeon Sung",serif' },
+  { id:'gugi',         name:'Gugi',         font:'"Gugi",cursive' },
+  { id:'pen',          name:'Pen',          font:'"Nanum Pen Script",cursive' },
+  { id:'gaegu',        name:'Gaegu',        font:'"Gaegu",cursive' },
+  { id:'song-myeong',  name:'Song Myung',   font:'"Song Myung",serif' },
+  { id:'gowun',        name:'Gowun',        font:'var(--kgowun)' },
+  { id:'classic',      name:'Classic',      font:'var(--kmyeongjo)' },
+  { id:'serif',        name:'Serif',        font:'"Noto Serif KR",serif' },
+  { id:'modern',       name:'Modern',       font:'var(--kblack)' }
+];
+
+const SEALS = [
+  { id:'dragon', name:'Dragon',       ko:'용' },
+  { id:'lotus',  name:'Lotus',        ko:'연꽃' },
+  { id:'plum',   name:'Plum blossom', ko:'매화' },
+  { id:'bamboo', name:'Bamboo',       ko:'대나무' },
+  { id:'crane',  name:'Crane',        ko:'학' },
+  { id:'clouds', name:'Clouds',       ko:'구름' },
+  { id:'taeguk', name:'Taeguk',       ko:'태극' },
+  { id:'pine',   name:'Pine',         ko:'소나무' }
+];
+
+/* 배경 8종 — 달항아리(moonjar)는 제외한다. */
+const BACKGROUNDS = [
+  { id:'moonsumuk', name:'Moon & sumuk', img:'bg-moon-sumuk', tone:'light' },
+  { id:'hanji',     name:'Hanji paper',  img:'bg-hanji',      tone:'light' },
+  { id:'plum',      name:'Ink plum',     img:'bg-plum',       tone:'light' },
+  { id:'palace',    name:'Palace',       img:'bg-palace',     tone:'light' },
+  { id:'navy',      name:'Navy & gold',  img:'bg-navy',       tone:'dark'  },
+  { id:'pine',      name:'Pine & crane', img:'bg-pine',       tone:'light' },
+  { id:'bamboo',    name:'Bamboo',       img:'bg-bamboo',     tone:'light' },
+  { id:'moon',      name:'Moonlight',    img:'bg-moon',       tone:'light' }
+];
+
+/* 색조 6종 — 미리보기·주문요약에 함께 적용된다. */
+const TONES = [
+  { id:'gold',   name:'Original gold', ko:'금빛 한지', img:'none', over:'', blend:'soft-light', op:0, dark:false },
+  { id:'blue',   name:'Royal blue',    ko:'쪽빛',      img:'saturate(.88) contrast(1.04)', over:'linear-gradient(165deg,#4f86cf 0%,#1d3f7c 62%,#0d2246 100%)', blend:'color', op:.62, dark:false },
+  { id:'pink',   name:'Blossom pink',  ko:'모란 핑크', img:'saturate(1.06) brightness(1.04)', over:'linear-gradient(165deg,#f6c3d3 0%,#de7c9b 62%,#a8476b 100%)', blend:'color', op:.55, dark:false },
+  { id:'mint',   name:'Jade mint',     ko:'비취 민트', img:'saturate(.96) brightness(1.02)', over:'linear-gradient(165deg,#a9dfcd 0%,#4f9c86 62%,#1f5f52 100%)', blend:'color', op:.55, dark:false },
+  { id:'coral',  name:'Coral sunset',  ko:'산호 노을', img:'saturate(1.08) brightness(1.03)', over:'linear-gradient(165deg,#ffc9a8 0%,#e9855c 58%,#b8452c 100%)', blend:'soft-light', op:.8, dark:false },
+  { id:'indigo', name:'Midnight indigo', ko:'먹빛 인디고', img:'saturate(.72) brightness(.86) contrast(1.06)', over:'linear-gradient(165deg,#3d4a72 0%,#1c2340 60%,#070a16 100%)', blend:'color', op:.72, dark:true }
+];
+
+/* 초상화 배경 4종 — 인물 뒤 바탕. */
+const PORTRAIT_BGS = [
+  { id:'hanji',  name:'Warm hanji',  ko:'한지',     sw:'linear-gradient(160deg,#f4e8cb,#e3cf9f)' },
+  { id:'palace', name:'Palace gold', ko:'궁궐 금빛', sw:'linear-gradient(160deg,#e8c983,#9a6726)' },
+  { id:'sumuk',  name:'Sumuk plum',  ko:'수묵 매화', sw:'linear-gradient(160deg,#e9e4d8,#767a72)' },
+  { id:'indigo', name:'Midnight',    ko:'달빛 남색', sw:'linear-gradient(160deg,#33426e,#0b1122)' }
+];
+
+/* 형식 4종 — 초상화와 이름 모두 같은 구성·가격을 쓴다. */
+const FORMATS = [
+  { id:'digital',  name:'Digital 300 dpi',      price:39, desc:'300 dpi print-ready file, 4:5 and 2:3 crops', tag:'',
+    delivery:'High-resolution files by email within 48 hours of your approval.', ship:'Digital delivery · included' },
+  { id:'print8',   name:'8 × 10 fine art print', price:59, desc:'Archival matte museum paper, unframed, free worldwide shipping', tag:'',
+    delivery:'Printed on archival matte paper in 3–5 business days, then free tracked shipping (5–10 days worldwide).', ship:'Free worldwide shipping' },
+  { id:'framed8',  name:'8 × 10 framed',         price:79, desc:'Walnut or black solid wood frame, ready to hang, free proof & shipping', tag:'',
+    delivery:'Printed, framed and checked in 3–5 business days, then free tracked shipping (5–10 days worldwide).', ship:'Free worldwide shipping' },
+  { id:'framed11', name:'11 × 14 framed',        price:99, desc:'Walnut or black gallery frame, ready to hang, free proof & shipping', tag:'Most gifted',
+    delivery:'Printed, framed and checked in 3–5 business days, then free tracked shipping (5–10 days worldwide).', ship:'Free worldwide shipping' }
+];
+const PACKAGES = { portrait: FORMATS, calligraphy: FORMATS };
+
+const SIZES = [ { id:'sm', name:'Small', k:.8 }, { id:'md', name:'Medium', k:1 }, { id:'lg', name:'Large', k:1.3 } ];
+const PLACEMENTS = {
+  portrait:    [ { id:'tr', name:'Top right' }, { id:'tl', name:'Top left' } ],
+  calligraphy: [ { id:'center', name:'Centred' }, { id:'corner', name:'Corner block' } ]
+};
+const AGE_LABEL = { adult:'Adult', youth:'Youth · Teen', child:'Child · Baby' };
+const STAGES = [
+  { id:'paid',       en:'Order received',    ko:'결제 접수',        note:'Your order is in and in our queue.' },
+  { id:'proof',      en:'Proof in progress', ko:'시안 제작·검수 중', note:'We are making the first proof and checking it.' },
+  { id:'production', en:'In production',     ko:'Printful 제작 중',  note:'Approved — printing and framing with our partner.' },
+  { id:'shipped',    en:'On the way',        ko:'배송 중',          note:'Packed and handed to the carrier.' },
+  { id:'delivered',  en:'Delivered',         ko:'배송 완료',        note:'Delivered to the address on your order.' }
+];
+
+/* ───────────── English → Hangul ───────────── */
 const NAME_DICT = {
   aaron:'에런', abigail:'애비게일', adam:'애덤', ada:'에이다', adele:'아델', adrian:'에이드리언', adriana:'아드리아나',
   aiden:'에이든', aiko:'아이코', alan:'앨런', albert:'앨버트', alex:'알렉스', alexa:'알렉사', alexander:'알렉산더',
@@ -260,7 +221,7 @@ const NAME_DICT = {
   elizabeth:'엘리자베스', ella:'엘라', elle:'엘', ellie:'엘리', elliot:'엘리엇', eloise:'엘로이즈', emily:'에밀리',
   emilia:'에밀리아', emma:'엠마', emmett:'에밋', eric:'에릭', erik:'에릭', erin:'에린', esme:'에스미', esther:'에스더',
   ethan:'이선', eva:'에바', evan:'에번', evelyn:'에벌린', ezra:'에즈라', fatima:'파티마', felix:'펠릭스', finn:'핀',
-  florence:'플로런스', frank:'프랭크', franklin:'프랭클린', fred:'프레드', freya:'프레야', gabriel:'게이브리얼',
+  florence:'플로런스', frank:'프랭크', franklin:'프랭클린', fred:'프레드', freya:'프레이야', gabriel:'게이브리얼',
   gabriela:'가브리엘라', gavin:'개빈', george:'조지', georgia:'조지아', gloria:'글로리아', gordon:'고든',
   grace:'그레이스', grayson:'그레이슨', greg:'그레그', greyson:'그레이슨', hamish:'해미시', hana:'하나',
   hannah:'한나', hans:'한스', harper:'하퍼', harrison:'해리슨', harry:'해리', harvey:'하비', hazel:'헤이즐',
@@ -301,8 +262,8 @@ const NAME_DICT = {
   freja:'프레이아', soren:'소렌', mette:'메테', anya:'안야', sonia:'소니아', irina:'이리나', dmitri:'드미트리',
   lena:'레나', katya:'카티야', hiro:'히로', akira:'아키라', ren:'렌', sota:'소타', riku:'리쿠', yuto:'유토',
   jiho:'지호', minjun:'민준', seoyeon:'서연', harin:'하린', jisoo:'지수', minho:'민호', yuna:'유나',
-  kwame:'콰메', amina:'아미나', omar:'오마르', layla:'레일라', fatima:'파티마', zeynep:'제이넵', emre:'엠레',
-  diego:'디에고', valeria:'발레리아', camila:'카밀라', lucia:'루시아', mateus:'마테우스', rafael:'라파엘', yara:'야라', yuki:'유키', yuna:'유나', zachary:'재커리', zara:'자라', zoe:'조이', zoey:'조이'
+  kwame:'콰메', amina:'아미나', omar:'오마르', zeynep:'제이넵', emre:'엠레',
+  valeria:'발레리아', lucia:'루시아', mateus:'마테우스', yuki:'유키', zachary:'재커리', zara:'자라', zoe:'조이', zoey:'조이'
 };
 
 const VOWEL_JAMO = {
@@ -336,59 +297,48 @@ function composeSyllable(on, vo, co) {
 }
 
 function phonemize(word) {
-  const s = word;
-  const n = s.length;
-  const out = [];
+  const s = word, n = s.length, out = [];
   let i = 0;
   const isV = ch => 'aeiou'.includes(ch);
   const at = k => s[k] || '';
   const magic = k => !!at(k + 1) && !isV(at(k + 1)) && at(k + 2) === 'e' && k + 2 === n - 1;
-
   while (i < n) {
-    const rest = s.slice(i);
-    const c = s[i];
-
+    const rest = s.slice(i), c = s[i];
     if (i === n - 1 && c === 'e' && n > 2) { i++; continue; }
-
-    /* consonant clusters & digraphs */
     if (rest.startsWith('tch')) { out.push('CH'); i += 3; continue; }
     if (rest.startsWith('dge')) { out.push('J'); i += 3; continue; }
     if (rest.startsWith('sch')) { out.push('S', 'K'); i += 3; continue; }
     if (rest.startsWith('chr')) { out.push('K', 'R'); i += 3; continue; }
-    if (rest.startsWith('sh'))  { out.push('SH'); i += 2; continue; }
-    if (rest.startsWith('ph'))  { out.push('F'); i += 2; continue; }
-    if (rest.startsWith('th'))  { out.push(i === 0 ? 'T' : 'TH'); i += 2; continue; }
-    if (rest.startsWith('ch'))  { out.push('CH'); i += 2; continue; }
-    if (rest.startsWith('wh'))  { out.push('W'); i += 2; continue; }
-    if (rest.startsWith('ck'))  { out.push('K'); i += 2; continue; }
-    if (rest.startsWith('nk'))  { out.push('NG', 'K'); i += 2; continue; }
-    if (rest.startsWith('ng'))  { out.push('NG'); i += 2; continue; }
-    if (rest.startsWith('qu'))  { out.push('K', 'W'); i += 2; continue; }
-    if (rest.startsWith('gh'))  { if (!isV(at(i - 1))) out.push('G'); i += 2; continue; }
+    if (rest.startsWith('sh')) { out.push('SH'); i += 2; continue; }
+    if (rest.startsWith('ph')) { out.push('F'); i += 2; continue; }
+    if (rest.startsWith('th')) { out.push(i === 0 ? 'T' : 'TH'); i += 2; continue; }
+    if (rest.startsWith('ch')) { out.push('CH'); i += 2; continue; }
+    if (rest.startsWith('wh')) { out.push('W'); i += 2; continue; }
+    if (rest.startsWith('ck')) { out.push('K'); i += 2; continue; }
+    if (rest.startsWith('nk')) { out.push('NG', 'K'); i += 2; continue; }
+    if (rest.startsWith('ng')) { out.push('NG'); i += 2; continue; }
+    if (rest.startsWith('qu')) { out.push('K', 'W'); i += 2; continue; }
+    if (rest.startsWith('gh')) { if (!isV(at(i - 1))) out.push('G'); i += 2; continue; }
     if (rest.startsWith('kn') && i === 0) { out.push('N'); i += 2; continue; }
     if (rest.startsWith('wr') && i === 0) { out.push('R'); i += 2; continue; }
     if (rest.startsWith('mb') && i + 2 === n) { out.push('M'); i += 2; continue; }
     if (rest.startsWith('mn') && i + 2 === n) { out.push('M'); i += 2; continue; }
-
-    /* vowels */
     if (rest.startsWith('eau')) { out.push('O'); i += 3; continue; }
-    if (rest.startsWith('ee'))  { out.push('EE'); i += 2; continue; }
-    if (rest.startsWith('ea'))  { out.push('EE'); i += 2; continue; }
-    if (rest.startsWith('oo'))  { out.push('OO'); i += 2; continue; }
-    if (rest.startsWith('ou'))  { out.push('A', 'OO'); i += 2; continue; }
-    if (rest.startsWith('ow'))  { out.push(...(i + 2 === n ? ['O'] : ['A', 'OO'])); i += 2; continue; }
+    if (rest.startsWith('ee')) { out.push('EE'); i += 2; continue; }
+    if (rest.startsWith('ea')) { out.push('EE'); i += 2; continue; }
+    if (rest.startsWith('oo')) { out.push('OO'); i += 2; continue; }
+    if (rest.startsWith('ou')) { out.push('A', 'OO'); i += 2; continue; }
+    if (rest.startsWith('ow')) { out.push(...(i + 2 === n ? ['O'] : ['A', 'OO'])); i += 2; continue; }
     if (rest.startsWith('oi') || rest.startsWith('oy')) { out.push('O', 'I'); i += 2; continue; }
     if (rest.startsWith('aya')) { out.push('A', 'Y', 'A'); i += 3; continue; }
     if (rest.startsWith('ai') || rest.startsWith('ay')) { out.push('E', 'I'); i += 2; continue; }
     if (rest.startsWith('ei') || rest.startsWith('ey')) { out.push('E', 'I'); i += 2; continue; }
     if (rest.startsWith('au') || rest.startsWith('aw')) { out.push('O'); i += 2; continue; }
     if (rest.startsWith('oa') && i + 2 < n) { out.push('O'); i += 2; continue; }
-    if (rest.startsWith('ue'))  { out.push('OO'); i += 2; continue; }
-    if (rest.startsWith('ui'))  { out.push('OO'); i += 2; continue; }
-    if (rest.startsWith('ie'))  { out.push('EE'); i += 2; continue; }
-    if (rest.startsWith('oe'))  { out.push('O'); i += 2; continue; }
-
-    /* single vowels */
+    if (rest.startsWith('ue')) { out.push('OO'); i += 2; continue; }
+    if (rest.startsWith('ui')) { out.push('OO'); i += 2; continue; }
+    if (rest.startsWith('ie')) { out.push('EE'); i += 2; continue; }
+    if (rest.startsWith('oe')) { out.push('O'); i += 2; continue; }
     if (c === 'a') {
       if (at(i + 1) === 'r' && !isV(at(i + 2))) { out.push('AR'); i += 2; continue; }
       if (i === n - 1) { out.push('A'); i++; continue; }
@@ -424,8 +374,6 @@ function phonemize(word) {
       else out.push('I');
       i++; continue;
     }
-
-    /* single consonants */
     if (c === 'b') { out.push('B'); i++; continue; }
     if (c === 'c') { out.push('eiy'.includes(at(i + 1)) ? 'S' : 'K'); i++; continue; }
     if (c === 'd') { out.push('D'); i++; continue; }
@@ -459,7 +407,6 @@ function tokensToHangul(tokens) {
     else run.push(t);
   }
   if (run.length) items.push({ cons: run, vowel: null });
-
   const syls = [];
   const add = (on, vo, co = '') => syls.push({ on: on || 'NG', vo, co });
   const addEpen = c => add(c, EPEN_VOWEL[c] || 'EU', '');
@@ -468,7 +415,6 @@ function tokensToHangul(tokens) {
     if (last && !last.co && CODA_JAMO[c]) last.co = c;
     else addEpen(c);
   };
-
   for (const item of items) {
     const cons = item.cons.slice();
     if (item.vowel) {
@@ -494,202 +440,164 @@ function transliterate(raw) {
   }).filter(Boolean).join(' ');
 }
 
-/* ───────────── 4. STATE & DOM ───────────── */
+/* ───────────── 3. STATE ───────────── */
 const state = {
   tab: 'portrait',
   age: 'adult',
   char: 'queen',
-  charCat: 'all',
-  photo: null,
-  photoName: '',
-  photoMeta: '',
+  cat: 'all',
+  script: 'brush',
+  seal: 'plum',
+  bg: 'hanji',
+  ctone: 'gold',
+  pbg: 'hanji',
   name: 'Sophia',
   ko: '소피아',
   gift: '',
   from: '',
   pkg: { portrait: 'framed11', calligraphy: 'digital' },
-  script: 'brush',
-  seal: 'plum',
-  bg: 'moonsumuk',
   nameSize: 'md',
-  pbg: 'hanji',
-  ctone: 'gold',
   place: { portrait: 'tr', calligraphy: 'center' },
-  giftTo: { on: false, name: '', email: '', addr: '', city: '', zip: '', country: 'United States', hide: true }
+  photo: null,
+  photoName: '',
+  photoMeta: '',
+  consent: false,
+  giftTo: { on:false, name:'', email:'', addr:'', city:'', zip:'', country:'United States', hide:true }
 };
 
+/* ───────────── 4. HELPERS ───────────── */
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-
-const el = {
-  header: $('#siteHeader'),
-  nav: $('#siteNav'),
-  navToggle: $('#navToggle'),
-  charGrid: $('#charGrid'),
-  charFilter: $('#charFilter'),
-  charAgeNote: $('#charAgeNote'),
-  charIntro: $('#charIntro'),
-  ageChips: $('#ageChips'),
-  portraitPkgs: $('#portraitPkgs'),
-  calliPkgs: $('#calliPkgs'),
-  scriptGrid: $('#scriptGrid'),
-  sealGrid: $('#sealGrid'),
-  pbgGrid: $('#pbgGrid'),
-  bgGrid: $('#bgGrid'),
-  toneGrid: $('#toneGrid'),
-  toneGrid2: $('#toneGrid2'),
-  stageMain: $('#stage-main'),
-  stageModal: $('#stage-modal'),
-  previewPrice: $('#previewPrice'),
-  previewAge: $('#previewAge'),
-  previewNote: $('#previewNote'),
-  hangulOut: $('#hangulOut'),
-  hangulOut2: $('#hangulOut2'),
-  sizeChipsPortrait: $('#sizeChipsPortrait'),
-  sizeChipsCalli: $('#sizeChipsCalli'),
-  placeChipsPortrait: $('#placeChipsPortrait'),
-  placeChipsCalli: $('#placeChipsCalli'),
-  enName: $('#enName'),
-  enName2: $('#enName2'),
-  giftMsg: $('#giftMsg'),
-  giftMsg2: $('#giftMsg2'),
-  giftFrom: $('#giftFrom'),
-  giftFrom2: $('#giftFrom2'),
-  giftCount: $('#giftCount'),
-  giftCount2: $('#giftCount2'),
-  giftToggle: $('#giftToggle'),
-  giftPanel: $('#giftPanel'),
-  giftName: $('#giftName'),
-  giftEmail: $('#giftEmail'),
-  giftAddr: $('#giftAddr'),
-  giftCity: $('#giftCity'),
-  giftZip: $('#giftZip'),
-  giftCountry: $('#giftCountry'),
-  giftHide: $('#giftHide'),
-  giftNote: $('#giftDeliveryNote'),
-  photoInput: $('#photoInput'),
-  upload: $('#upload'),
-  uploadEmpty: $('#uploadEmpty'),
-  uploadFilled: $('#uploadFilled'),
-  photoThumb: $('#photoThumb'),
-  photoName: $('#photoName'),
-  photoSize: $('#photoSize'),
-  modal: $('#checkoutModal'),
-  summary: $('#summaryList'),
-  modalTotal: $('#modalTotal'),
-  modalDelivery: $('#modalDelivery'),
-  mbar: $('#mbar'),
-  mbarThumb: $('#mbarThumb'),
-  mbarTitle: $('#mbarTitle'),
-  mbarSub: $('#mbarSub'),
-  mbarPrice: $('#mbarPrice'),
-  toast: $('#toast'),
-  reviewBtn: $('#reviewBtn'),
-  mbarBtn: $('#mbarBtn')
-};
-
-const currentChar = () => CHARACTERS.find(c => c.id === state.char) || CHARACTERS[0];
-const currentArt = () => ART_FOR(currentChar(), state.age);
-const currentTone = () => COLOR_TONES.find(t => t.id === state.ctone) || COLOR_TONES[0];
-const toneImgStyle = () => {
-  const t = currentTone();
-  return t.img && t.img !== 'none' ? ` style="filter:${t.img}"` : '';
-};
-const toneLayer = (cls = 'art-tone') => {
-  const t = currentTone();
-  return t.over ? `<div class="${cls}" aria-hidden="true" style="background:${t.over};mix-blend-mode:${t.blend};opacity:${t.op}"></div>` : '';
-};
-const currentLabel = () => currentChar().labels[state.age];
-const currentPkg = () => PACKAGES[state.tab].find(p => p.id === state.pkg[state.tab]) || PACKAGES[state.tab][0];
 const money = n => '$' + (Number.isInteger(n) ? n : n.toFixed(1));
-const sealChars = () => (state.ko || '이름').replace(/\s/g, '').slice(0, 4).split('');
-const AGE_NAME = { adult: 'Adult', youth: 'Youth · Teen', child: 'Child · Baby' };
-const NAME_SIZES = [
-  { id: 'sm', name: 'Small', k: 0.78 },
-  { id: 'md', name: 'Medium', k: 1 },
-  { id: 'lg', name: 'Large', k: 1.32 }
-];
-const PLACEMENTS = {
-  portrait: [{ id: 'tr', name: 'Top right' }, { id: 'tl', name: 'Top left' }],
-  calligraphy: [{ id: 'center', name: 'Center' }, { id: 'tr', name: 'Top right' }]
-};
-const nameSizeK = () => (NAME_SIZES.find(s => s.id === state.nameSize) || NAME_SIZES[1]).k;
-const placeName = (tab, id) => ((PLACEMENTS[tab].find(p => p.id === id) || PLACEMENTS[tab][0]).name);
-const PORTRAIT_BGS = [
-  { id: 'hanji',  name: 'Warm Hanji',          ko: '한지',       sw: 'linear-gradient(160deg,#f4e8cb,#e3cf9f)' },
-  { id: 'palace', name: 'Royal Palace & Gold', ko: '궁궐 금빛',   sw: 'linear-gradient(160deg,#e8c983,#9a6726)' },
-  { id: 'sumuk',  name: 'Sumuk Ink & Plum',    ko: '수묵 매화',   sw: 'linear-gradient(160deg,#e9e4d8,#767a72)' },
-  { id: 'indigo', name: 'Midnight Indigo',     ko: '달빛 남색',   sw: 'linear-gradient(160deg,#33426e,#0b1122)' }
-];
-const portraitBgName = () => (PORTRAIT_BGS.find(b => b.id === state.pbg) || PORTRAIT_BGS[0]).name;
+const byId = id => CHARACTERS.find(c => c.id === id) || null;
+const currentChar = () => byId(state.char) || CHARACTERS[0];
+const currentBrush = () => BRUSHES.find(b => b.id === state.script) || BRUSHES[0];
+const currentSeal = () => SEALS.find(s => s.id === state.seal) || SEALS[0];
+const currentBg = () => BACKGROUNDS.find(b => b.id === state.bg) || BACKGROUNDS[0];
+const currentTone = () => TONES.find(t => t.id === state.ctone) || TONES[0];
+const currentPkg = () => PACKAGES[state.tab].find(p => p.id === state.pkg[state.tab]) || PACKAGES[state.tab][0];
+const isChildCat = c => c.cat === 'boys' || c.cat === 'girls';
+const sizeK = () => (SIZES.find(s => s.id === state.nameSize) || SIZES[1]).k;
+const sealSrc = id => `assets/img/seal-${id}.png`;
+const charactersForAge = age => CHARACTERS.filter(c => age === 'child' ? isChildCat(c) : !isChildCat(c));
+const charactersFor = (age, cat) => charactersForAge(age).filter(c => cat === 'all' || c.cat === cat);
+const countCat = cat => CHARACTERS.filter(c => cat === 'all' || c.cat === cat).length;
 
-/* ───────────── 5. BRAND ───────────── */
-function applyBrand() {
-  $$('[data-brand]').forEach(node => {
-    const key = node.dataset.brand;
-    if (key === 'email-link') {
-      node.textContent = BRAND.email;
-      node.setAttribute('href', 'mailto:' + BRAND.email);
-    } else if (key === 'seal') node.textContent = BRAND.seal;
-    else if (BRAND[key]) node.textContent = BRAND[key];
+const el = {};
+function grab() {
+  ['stageMain','stageModal','reviewBtn','previewPrice','previewTag','previewNote','hangulOut','hangulOut2',
+   'enName','enName2','giftMsg','giftMsg2','giftFrom','giftFrom2','giftCount','giftCount2',
+   'photoInput','dropZone','uploadEmpty','uploadFilled','photoThumb','photoName','photoSize',
+   'reviewModal','summaryList','modalTotal','modalDelivery','giftToggle','giftPanel','giftName','giftEmail',
+   'giftAddr','giftCity','giftZip','giftCountry','giftHide','payBtn','payNote',
+   'trackModal','trackForm','trackOrder','trackEmail','trackBtn','trackOut',
+   'toast','siteHeader','pvPoster','pvPicked','namePicked','charIntro','stChips','pvChips'
+  ].forEach(id => { el[id] = document.getElementById(id); });
+}
+
+/* ───────────── 5. RENDERING ───────────── */
+function chipHTML(cat, count, pressed) {
+  return `<button type="button" class="chip" data-filter="${cat.id}" aria-pressed="${pressed}">${esc(cat.name)}${cat.id === 'all' ? '' : ` <i class="n">${count}</i>`}</button>`;
+}
+
+function renderFilters() {
+  /* Portrait 화면: 43점 전체 기준 분류 (Men 11 · Women 11 · Boys 6 · Girls 6 · 3 · 3 · 3) */
+  if (el.pvChips) el.pvChips.innerHTML = CATS.map(c => chipHTML(c, countCat(c.id), state.cat === c.id)).join('');
+  /* 스튜디오: 지금 나이대에 실제로 있는 분류만 */
+  if (el.stChips) {
+    const list = charactersForAge(state.age);
+    const cats = CATS.filter(c => c.id === 'all' || list.some(x => x.cat === c.id));
+    el.stChips.innerHTML = cats.map(c => chipHTML(c, c.id === 'all' ? list.length : list.filter(x => x.cat === c.id).length, state.cat === c.id)).join('');
+  }
+}
+
+function stripHTML(c) {
+  return `<button type="button" class="sty" data-char="${c.id}" data-cat="${c.cat}" aria-pressed="${c.id === state.char}">
+    <img src="assets/thumbs/${c.art}.webp" alt="${esc(c.alt)}" width="480" height="600" loading="lazy" onerror="this.closest('.sty').classList.add('miss')">
+    <span>${esc(c.name)}</span>
+  </button>`;
+}
+function renderPortraitStrip() {
+  const list = CHARACTERS.filter(c => state.cat === 'all' || c.cat === state.cat);
+  $('#pvStrip').innerHTML = list.map(stripHTML).join('');
+}
+
+function gridHTML(c) {
+  return `<button type="button" data-char="${c.id}" aria-pressed="${c.id === state.char}">
+    <img src="assets/thumbs/${c.art}.webp" alt="${esc(c.alt)}" width="480" height="600" loading="lazy" onerror="this.closest('button').classList.add('miss')">
+    <span><b>${esc(c.name)}</b>${esc(c.ko)}</span>
+  </button>`;
+}
+function renderStudioGrid() {
+  const list = charactersFor(state.age, state.cat);
+  if (!list.length) { state.cat = 'all'; renderFilters(); return renderStudioGrid(); }
+  $('#stGrid').innerHTML = list.map(gridHTML).join('');
+  const c = currentChar();
+  el.charIntro.textContent = state.age === 'child'
+    ? `${list.length} figures painted for children — crown prince, royal princess, young scholar, first birthday. Each is painted around your own child’s face.`
+    : `${charactersForAge(state.age).length} figures for this age — ${['men','women','couple','dog','cat'].map(k => {
+        const n = charactersForAge(state.age).filter(x => x.cat === k).length;
+        return n ? `${n} ${({men:'men',women:'women',couple:'couples & families',dog:'pets',cat:'cats'})[k]}` : '';
+      }).filter(Boolean).join(' · ')}. Each is painted around your own face.`;
+}
+
+function fontHTML(b) {
+  return `<button type="button" class="fnt" data-brush="${b.id}" aria-pressed="${b.id === state.script}">
+    <span style="font-family:${b.font}">${esc(state.ko || '이름')}</span><em>${esc(b.name)}</em>
+  </button>`;
+}
+function sealHTML(s) {
+  return `<button type="button" class="fnt sealopt" data-seal="${s.id}" aria-pressed="${s.id === state.seal}" title="${esc(s.name)} · ${esc(s.ko)}">
+    <span class="sealdemo"><img src="${sealSrc(s.id)}" alt="" width="48" height="48" loading="lazy"></span><em>${esc(s.name)}</em>
+  </button>`;
+}
+function bgHTML(b) {
+  return `<button type="button" class="sty" data-bg="${b.id}" aria-pressed="${b.id === state.bg}">
+    <img src="assets/bg/${b.img}.webp" alt="${esc(b.name)} ground" width="480" height="600" loading="lazy"><span>${esc(b.name)}</span>
+  </button>`;
+}
+function renderPickers() {
+  const fonts = BRUSHES.map(fontHTML).join('');
+  const seals = SEALS.map(sealHTML).join('');
+  const bgs = BACKGROUNDS.map(bgHTML).join('');
+  $('#pvFonts').innerHTML = fonts;
+  $('#stFonts').innerHTML = fonts;
+  $('#pvSeals').innerHTML = seals;
+  $('#stSeals').innerHTML = seals;
+  $('#pvBgs').innerHTML = bgs;
+  $('#stBgs').innerHTML = bgs;
+}
+
+function toneHTML(t) {
+  return `<button type="button" class="tone" data-ctone="${t.id}" aria-pressed="${t.id === state.ctone}" title="${esc(t.name)} · ${esc(t.ko)}">
+    <span class="sw" style="background:${t.sw || 'linear-gradient(140deg,#f2e2bd,#c79a56 60%,#8e6a30)'}"></span>
+    <span class="tn">${esc(t.name)}</span>
+  </button>`;
+}
+/* TONES 엔 swatch 가 없으므로 보기용으로 계산 */
+function toneSwatch(t) {
+  if (t.id === 'gold') return 'linear-gradient(140deg,#f2e2bd,#c79a56 60%,#8e6a30)';
+  return t.over || '#ddd';
+}
+function renderTones() {
+  const html = TONES.map(t => toneHTML({ ...t, sw: toneSwatch(t) })).join('');
+  ['toneGrid','toneGrid2'].forEach(id => { const n = document.getElementById(id); if (n) n.innerHTML = html; });
+}
+function renderPBgs() {
+  $('#pbgGrid').innerHTML = PORTRAIT_BGS.map(b =>
+    `<button type="button" class="tone" data-pbg="${b.id}" aria-pressed="${b.id === state.pbg}">
+      <span class="sw" style="background:${b.sw}"></span><span class="tn">${esc(b.name)}</span>
+    </button>`).join('');
+}
+function renderNameStyle() {
+  const sizeHTML = SIZES.map(s => `<button type="button" class="chip" data-size="${s.id}" aria-pressed="${s.id === state.nameSize}">${s.name}</button>`).join('');
+  ['sizeChipsPortrait','sizeChipsCalli'].forEach(id => { const n = document.getElementById(id); if (n) n.innerHTML = sizeHTML; });
+  [['portrait','placeChipsPortrait'],['calligraphy','placeChipsCalli']].forEach(([tab, id]) => {
+    const box = document.getElementById(id); if (!box) return;
+    box.innerHTML = PLACEMENTS[tab].map(p => `<button type="button" class="chip" data-place="${p.id}" data-place-tab="${tab}" aria-pressed="${p.id === state.place[tab]}">${p.name}</button>`).join('');
   });
-  document.title = `${BRAND.name} — Korean Heritage Portrait & Hangul Calligraphy Atelier`;
-  const og = $('meta[property="og:title"]');
-  if (og) og.setAttribute('content', `${BRAND.name} — Your name in ink. Your portrait in history.`);
 }
-
-/* ───────────── 6. RENDERERS ───────────── */
-function renderCharacters() {
-  /* 고른 갤러리에 이 나이대 그림이 없으면 All 로 돌아간다(빈 화면 방지). */
-  if (state.charCat !== 'all' && gridCharsFor(state.age, state.charCat).length === 0) state.charCat = 'all';
-  const list = gridCharsFor();
-  el.charGrid.innerHTML = list.map(c => {
-    const [en, ko] = c.labels[state.age];
-    return `<button type="button" class="char-card${c.id === state.char ? ' is-active' : ''}${c.cat === 'modern' ? ' char-card--modern' : ''}" data-char="${c.id}" role="radio" aria-checked="${c.id === state.char}">
-      <img src="assets/thumbs/${ART_FOR(c, state.age)}.webp" alt="${esc(en)} portrait" loading="lazy" width="480" height="720">
-      ${c.badge ? `<span class="char-badge">${esc(c.badge)}</span>` : ''}
-      <span class="char-meta"><b>${esc(en)}</b><em>${esc(ko)}</em></span>
-    </button>`;
-  }).join('');
-  if (el.charFilter) {
-    $$('[data-char-cat]', el.charFilter).forEach(b => {
-      const on = b.dataset.charCat === state.charCat;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-checked', String(on));
-      const n = gridCharsFor(state.age, b.dataset.charCat).length;   /* 나이대에 맞는 실제 개수 */
-      const small = $('small', b);
-      if (small) small.textContent = String(n);
-      if (b.dataset.charCat !== 'all') b.hidden = n === 0;          /* 그림이 없는 갤러리는 감춘다 */
-    });
-  }
-  if (el.charIntro) {
-    const n = charsForAge(state.age).length;
-    const part = [];
-    CHAR_CATS.forEach(cat => {
-      if (cat.id === 'all') return;
-      const k = gridCharsFor(state.age, cat.id).length;
-      if (k) part.push(`${k} ${cat.short || cat.name.toLowerCase()}`);
-    });
-    el.charIntro.textContent = state.age === 'child'
-      ? `${n} figures painted for children — Crown Prince · Royal Princess · Young Scholar · Modern Kid. Each is painted around your own child's face.`
-      : `${n} figures — ${part.join(' · ')}. Each is painted around your own face.`;
-  }
-  if (el.charAgeNote) {
-    const hidden = CHARACTERS.filter(c => !charAllowed(c, state.age));
-    let note = '';
-    if (state.age === 'child') {
-      const grown = charsForAge('adult').length;
-      note = `Child · Baby shows only the four figures painted with a child costume. Switch to Adult or Youth · Teen for the other ${grown} — including couples, families and pets.`;
-    } else if (hidden.some(c => !(c.ageOnly && c.ageOnly.join(',') === 'child'))) {
-      const other = hidden.filter(c => !(c.ageOnly && c.ageOnly.join(',') === 'child'));
-      note = `${other.map(c => c.labels.adult[0]).join(' · ')} ${other.length > 1 ? 'are' : 'is'} adult-only and hidden for ${AGE_NAME[state.age]}.`;
-    }
-    el.charAgeNote.hidden = !note;
-    el.charAgeNote.textContent = note;
-  }
-}
-
 function renderPackages() {
   const build = (list, tab) => list.map(p => `
     <label class="pkg">
@@ -701,358 +609,641 @@ function renderPackages() {
         <span class="pkg-price">${money(p.price)}</span>
       </span>
     </label>`).join('');
-  el.portraitPkgs.innerHTML = build(PACKAGES.portrait, 'portrait');
-  el.calliPkgs.innerHTML = build(PACKAGES.calligraphy, 'calligraphy');
+  $('#portraitPkgs').innerHTML = build(PACKAGES.portrait, 'portrait');
+  $('#calliPkgs').innerHTML = build(PACKAGES.calligraphy, 'calligraphy');
 }
 
-function renderScripts() {
-  el.scriptGrid.innerHTML = SCRIPTS.map(s => `
-    <button type="button" class="opt${state.script === s.id ? ' is-active' : ''}" data-script="${s.id}" role="radio" aria-checked="${state.script === s.id}">
-      <span class="opt-sample" style="font-family:${s.font}">${esc(state.ko || '이름')}</span>
-      <span class="opt-name">${s.name}</span>
-    </button>`).join('');
+function setHangulText() {
+  [el.hangulOut, el.hangulOut2].forEach(node => { if (node) node.textContent = state.ko || '—'; });
+  $$('.fnt[data-brush] span').forEach(s => { s.textContent = state.ko || '이름'; });
 }
 
-function renderSeals() {
-  el.sealGrid.innerHTML = SEAL_PATTERNS.map(s => `
-    <button type="button" class="opt${state.seal === s.id ? ' is-active' : ''}" data-seal="${s.id}" role="radio" aria-checked="${state.seal === s.id}" title="${esc(s.name)} · ${esc(s.ko)}">
-      <span class="seal-demo">${sealSVG(s.id)}</span>
-      <span class="opt-name">${s.name}<em>${esc(s.ko)}</em></span>
-    </button>`).join('');
-}
+/* 선택 상태를 모든 목록에 반영한다. */
+function syncSelections() {
+  $$('[data-char]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.char === state.char)));
+  $$('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === state.cat)));
+  $$('[data-age]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.age === state.age)));
+  $$('[data-brush]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.brush === state.script)));
+  $$('[data-seal]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.seal === state.seal)));
+  $$('[data-bg]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bg === state.bg)));
+  $$('[data-ctone]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ctone === state.ctone)));
+  $$('[data-pbg]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pbg === state.pbg)));
+  $$('[data-size]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.size === state.nameSize)));
+  $$('[data-place]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.place === state.place[b.dataset.placeTab])));
 
-function renderBackgrounds() {
-  el.bgGrid.innerHTML = BACKGROUNDS.map(b => `
-    <button type="button" class="bg-card${state.bg === b.id ? ' is-active' : ''}" data-bg="${b.id}" role="radio" aria-checked="${state.bg === b.id}">
-      <img src="assets/bg/${b.img}.webp" alt="" loading="lazy">
-      <span>${esc(b.name)}</span>
-    </button>`).join('');
-}
+  /* tabs */
+  $$('.tab').forEach(t => {
+    const on = t.dataset.tab === state.tab;
+    t.classList.toggle('is-active', on);
+    t.setAttribute('aria-selected', String(on));
+  });
+  const pp = $('#panel-portrait'), pc = $('#panel-calligraphy');
+  if (pp) pp.hidden = state.tab !== 'portrait';
+  if (pc) pc.hidden = state.tab !== 'calligraphy';
 
-function frameStyle() {
-  if (state.tab === 'calligraphy') return state.pkg.calligraphy === 'framed' ? 'walnut' : 'digital';
-  const id = state.pkg.portrait;
-  return id === 'digital' ? 'digital' : id === 'museum18' ? 'museum' : 'walnut';
-}
+  /* consent */
+  const child = state.age === 'child';
+  $$('[data-consent-box]').forEach(box => {
+    box.hidden = !child;
+    const chk = $('[data-consent]', box);
+    if (chk) chk.checked = state.consent;
+    const warn = $('[data-consent-warn]', box);
+    if (warn && state.consent) warn.hidden = true;
+  });
 
-function portraitStage() {
+  /* picked labels */
   const c = currentChar();
-  const [en, ko] = currentLabel();
-  const tone = (state.pbg === 'indigo' || currentTone().dark) ? 'light' : c.tone;
+  if (el.pvPicked) el.pvPicked.innerHTML = `Selected: <b>${esc(c.name)}</b> · ${esc(c.ko)}. Choose a format below.`;
+  if (el.namePicked) {
+    const b = currentBrush(), s = currentSeal(), g = currentBg();
+    el.namePicked.innerHTML = `Selected: <b>${esc(b.name)}</b> brush · <b>${esc(s.name)}</b> seal · <b>${esc(g.name)}</b> ground.`;
+  }
+
+  /* studio name fields */
+  if (el.enName && el.enName.value !== state.name) el.enName.value = state.name;
+  if (el.enName2 && el.enName2.value !== state.name) el.enName2.value = state.name;
+  setHangulText();
+
+  renderStage();
+  renderSummary();
+  paintPosters();
+  refreshOptionLinks();
+  syncMbar();
+  queueUrl();
+}
+
+/* ───────────── 6. LIVE STAGE ───────────── */
+function frameStyle() {
+  const id = state.pkg[state.tab];
+  if (id === 'digital') return 'digital';
+  if (id === 'print8') return 'print';       /* 액자 없이 종이만 */
+  if (id === 'framed8') return 'walnut';     /* 월넛 8×10 */
+  return 'museum';                            /* 검정 갤러리 프레임 11×14 */
+}
+
+function posterInner() {
+  const bg = currentBg(), tone = currentTone(), seal = currentSeal(), brush = currentBrush();
+  const toneHTML = tone.over ? `<div class="poster-tone" aria-hidden="true" style="background:${tone.over};mix-blend-mode:${tone.blend};opacity:${tone.op}"></div>` : '';
+  return `${toneHTML}
+    <small>${esc(state.name || 'Your name')}</small>
+    <strong style="font-family:${brush.font}">${esc(state.ko || '이름')}</strong>
+    <i class="seal"><img src="${sealSrc(seal.id)}" alt="" width="48" height="48"></i>
+    ${state.gift ? `<span class="po-gift">${esc(state.gift)}</span>` : ''}
+    ${state.from ? `<span class="po-from">From ${esc(state.from)}</span>` : ''}`;
+}
+function posterHTML(frame) {
+  const bg = currentBg();
+  const corner = state.place.calligraphy === 'corner';
+  const poster = `<div class="poster${corner ? ' corner' : ''}" data-tone="${bg.tone}" style="background-image:url('assets/bg/${bg.img}.webp')">${posterInner()}</div>`;
+  if (frame === 'print') return `<div class="poster-print">${poster}</div>`;
+  if (frame === 'digital') return poster;
+  return `<div class="poster-framed" data-frame="${frame}">${poster}</div>`;
+}
+function paintPosters() {
+  const node = el.pvPoster;
+  if (!node) return;
+  const bg = currentBg();
+  node.dataset.tone = bg.tone;
+  node.style.backgroundImage = `url('assets/bg/${bg.img}.webp')`;
+  node.classList.toggle('corner', state.place.calligraphy === 'corner');
+  node.innerHTML = posterInner();
+  requestAnimationFrame(() => fitStage(null, node));
+}
+
+function portraitHTML() {
+  const c = currentChar(), tone = currentTone();
+  const toneLayer = tone.over ? `<div class="art-tone" aria-hidden="true" style="background:${tone.over};mix-blend-mode:${tone.blend};opacity:${tone.op}"></div>` : '';
+  const imgFilter = tone.img && tone.img !== 'none' ? ` style="filter:${tone.img}"` : '';
   return `<div class="art-frame" data-frame="${frameStyle()}">
-    <div class="art-mat"><div class="art-inner" data-pbg="${state.pbg}" data-ctone="${state.ctone}">
-      <img src="assets/art/${currentArt()}.webp" alt="${esc(en)} portrait of ${esc(state.name || 'you')}"${toneImgStyle()}>
+    <div class="art-mat"><div class="art-inner" data-pbg="${state.pbg}">
+      <img src="assets/art/${c.art}.webp" alt="${esc(c.name)} portrait of ${esc(state.name || 'you')}"${imgFilter}>
       <div class="art-tint" aria-hidden="true"></div>
-      ${toneLayer()}
-      <div class="name-mark" data-tone="${tone}" data-place="${state.place.portrait}">
+      ${toneLayer}
+      <div class="name-mark" data-tone="${c.tone}" data-place="${state.place.portrait}">
         <span class="name-kr">${esc(state.ko || '이름')}</span>
-        ${sealMarkup(state.seal)}
+        <i class="seal"><img src="${sealSrc(state.seal)}" alt="" width="48" height="48"></i>
       </div>
-      <span class="stage-tag">${esc(en)} · ${esc(ko)}</span>
-      ${state.photo ? `<div class="ref-photo"><img src="${state.photo}" alt=""><span>${esc(state.photoName || 'Photo')}</span></div>` : ''}
+      <span class="stage-tag">${esc(c.name)} · ${esc(c.ko)}</span>
+      ${state.photo ? `<div class="ref-photo"><img src="${state.photo}" alt=""><span>${esc(state.photoName || 'photo')}</span></div>` : ''}
     </div></div>
   </div>
-  ${(state.gift || state.from) ? `<div class="stage-gift"><span>Gift card</span><em>${state.gift ? `\u201C${esc(state.gift)}\u201D` : ''}</em>${state.from ? `<b>\u2014 ${esc(state.from)}</b>` : ''}</div>` : ''}`;
+  ${(state.gift || state.from) ? `<div class="stage-gift">${state.gift ? `“${esc(state.gift)}”` : ''}${state.from ? `<b>— ${esc(state.from)}</b>` : ''}</div>` : ''}`;
 }
 
-function calligraphyStage() {
-  const bg = BACKGROUNDS.find(b => b.id === state.bg) || BACKGROUNDS[0];
-  const script = SCRIPTS.find(s => s.id === state.script) || SCRIPTS[0];
-  const sealHTML = sealMarkup(state.seal, 'po-seal');
-  const krHTML = `<span class="po-kr" style="font-family:${script.font}">${esc(state.ko || '이름')}</span>`;
-  const corner = state.place.calligraphy === 'tr';
-  /* 가운데 배치 — 시안과 같은 구도:
-     위쪽에 자간 넓은 영문 대문자, 가운데 가로 붓글씨, 그 오른쪽 아래에 작은 낙관. */
-  const poster = `<div class="poster" data-tone="${bg.tone}" data-ctone="${state.ctone}" data-bg="${bg.id}" style="background-image:url('assets/bg/${bg.img}.webp')">
-    ${toneLayer('poster-tone')}
-    <div class="poster-inner">
-      ${corner ? '' : `<span class="po-en">${esc(state.name || 'Your name')}</span>`}
-      ${corner ? '' : `<div class="po-name">${krHTML}${sealHTML}</div>`}
-      ${state.gift ? `<span class="po-gift">${esc(state.gift)}</span>` : ''}
-      ${state.from ? `<span class="po-from">From ${esc(state.from)}</span>` : ''}
-      ${corner ? `<div class="po-mark"><span class="po-en po-en--mark">${esc(state.name || 'Your name')}</span>${krHTML}${sealHTML}</div>` : ''}
-    </div>
-  </div>`;
-  if (state.pkg.calligraphy === 'framed') {
-    return `<div class="art-frame" data-frame="walnut"><div class="art-mat">${poster}</div></div>`;
-  }
-  return poster;
-}
+function stageHTML() { return state.tab === 'portrait' ? portraitHTML() : posterHTML(frameStyle()); }
 
-function stageHTML() {
-  return state.tab === 'portrait' ? portraitStage() : calligraphyStage();
-}
-
-function fitType(host) {
-  if (!host) return;
-  const art = host.querySelector('.art-inner') || host.querySelector('.poster') || host;
-  const w = art.clientWidth;
-  const h = art.clientHeight;
-  if (!w) return;
-  const v = host.querySelector('.name-kr');
-  if (v) {
-    const len = Math.max(1, v.textContent.replace(/\s/g, '').length);
-    const k = nameSizeK();
-    const mark = host.querySelector('.name-mark');
-    // Top left 는 머리·어깨와 만나기 쉬워 상단 여백을 더 크게 잡는다(최소 침범).
-    const tl = mark && mark.dataset.place === 'tl';
-    const fitH = tl ? 0.60 : 0.74;
-    const base = Math.min(w * 0.132, (h * (tl ? 0.42 : 0.50)) / (len * 1.12));
-    const cap = Math.min(w * 0.175, Math.max(13, (h * fitH - 16) / (len * 1.06 + 1.7)));
-    const size = Math.max(13, Math.min(base * k, cap));
-    v.style.fontSize = size + 'px';
-    const seal = host.querySelector('.name-mark .seal');
-    if (seal) {
-      const ss = Math.max(20, Math.min(w * 0.100, size * 0.86));
-      seal.style.width = ss + 'px';
-      seal.style.height = ss + 'px';
-    }
-  }
-  const p = host.querySelector('.po-kr');
-  if (p) {
-    const k = nameSizeK();
-    const corner = !!host.querySelector('.po-mark');
-    let size;
-    if (corner) {
-      const len = Math.max(1, p.textContent.replace(/\s/g, '').length);
-      const base = Math.min(w * 0.58 / len, h * 0.24);
-      const cap = Math.min(w * 0.22, (h * 0.62 - 16) / (len * 1.04 + 1.45));
-      size = Math.max(18, Math.min(base * 0.82 * k, cap));
-      p.style.fontSize = size + 'px';
-    } else {
-      /* 가운데 배치 — 글자 폭을 실제로 재어 포스터 폭의 72%에 맞춘다(폰트마다 글자 폭이 달라서). */
-      p.style.fontSize = '100px';
-      const at100 = p.getBoundingClientRect().width || 100 * Math.max(1, p.textContent.replace(/\s/g, '').length);
-      size = Math.min(100 * (w * 0.72) / Math.max(1, at100) * k, h * 0.30);
-      size = Math.max(16, size);
-      p.style.fontSize = size + 'px';
-    }
-    const seal = host.querySelector('.po-seal');
-    if (seal) {
-      const ss = corner
-        ? Math.max(18, Math.min(w * 0.068, size * 0.55))
-        : Math.max(15, Math.min(w * 0.046, size * 0.30));     /* 이름 오른쪽 아래 작은 낙관 */
-      seal.style.width = ss + 'px';
-      seal.style.height = ss + 'px';
-    }
-  }
-  /* 영문 이름 — 넓게 자간을 띄운 세리프 대문자 */
-  const en = host.querySelector('.po-en');
-  if (en) en.style.fontSize = Math.max(9, Math.round(w * 0.028)) + 'px';
-}
-
-function renderPreview() {
+function renderStage() {
+  if (!el.stageMain) return;
   const html = stageHTML();
   el.stageMain.innerHTML = html;
-  if (el.modal.classList.contains('is-open') && el.stageModal) el.stageModal.innerHTML = html;
+  const open = el.reviewModal && el.reviewModal.classList.contains('is-open');
+  if (open && el.stageModal) el.stageModal.innerHTML = html;
   requestAnimationFrame(() => {
-    fitType(el.stageMain);
-    if (el.stageModal) fitType(el.stageModal);
+    fitStage(el.stageMain);
+    if (open && el.stageModal) fitStage(el.stageModal);
   });
   const pkg = currentPkg();
-  el.previewPrice.textContent = money(pkg.price);
-  el.previewAge.textContent = state.tab === 'portrait' ? AGE_NAME[state.age] : 'Name art';
-  el.previewAge.style.display = 'inline-block';
-
-  const [en, ko] = currentLabel();
-  if (state.tab === 'portrait') {
-    const ageNote = state.age === 'child'
-      ? 'Kid-face transformation applied from your uploaded photo — rounder cheeks, smaller features and a child-sized hanbok. Switch character to see another child costume.'
-      : state.age === 'youth'
-        ? 'Painted as a teenager — the costume, hair and bearing are adjusted to the age in your photo.'
-        : 'The final painting follows the face, hair and build in your photograph.';
-    const photoNote = state.photo
-      ? `<b>Photo uploaded.</b> <span class="fname">${esc(state.photoName || 'your photo')}</span> — we paint from this reference: same pose, same features, new dynasty.`
-      : '<b>No photo yet.</b> Drop one in step 01 — the preview and your order follow it straight away. You can also add it when you review.';
-    el.previewNote.innerHTML = `${photoNote}<br>${ageNote}`;
-  } else {
-    el.previewNote.innerHTML = '<b>Brushed by hand.</b> The proof shows the composition; the final piece is painted on ' +
-      (state.bg === 'navy' ? 'navy stock with gold leaf' : 'hanji paper') + ' and sealed in cinnabar.';
+  if (el.previewPrice) el.previewPrice.textContent = money(pkg.price);
+  if (el.previewTag) el.previewTag.textContent = state.tab === 'portrait' ? AGE_LABEL[state.age] : 'Name art';
+  if (el.previewNote) {
+    if (state.tab === 'portrait') {
+      const c = currentChar();
+      const photoNote = state.photo
+        ? `<b>Photo uploaded.</b> <span class="fname">${esc(state.photoName || 'your photo')}</span> — we paint from this reference: same features, new dynasty.`
+        : '<b>No photo yet.</b> Drop one in step 01 — the preview and your order follow it.';
+      const ageNote = state.age === 'child'
+        ? 'Kid-face transformation from your photo — rounder cheeks, smaller features, a child-sized hanbok.'
+        : state.age === 'youth'
+          ? 'Painted as a teenager — costume, hair and bearing follow the age in your photo.'
+          : 'The final painting follows the face, hair and build in your photograph.';
+      el.previewNote.innerHTML = `${photoNote}<br>${ageNote}`;
+    } else {
+      el.previewNote.innerHTML = '<b>Brushed by hand.</b> The proof shows the composition; the final piece is painted on ' +
+        (state.bg === 'navy' ? 'navy stock with gold leaf' : 'hanji paper') + ' and sealed in cinnabar.';
+    }
   }
-
-  /* sticky mobile bar */
-  el.mbarThumb.src = state.tab === 'portrait'
-    ? `assets/thumbs/${currentArt()}.webp`
-    : `assets/bg/${(BACKGROUNDS.find(b => b.id === state.bg) || BACKGROUNDS[1]).img}.webp`;
-  el.mbarTitle.textContent = state.tab === 'portrait' ? en : 'Hangul calligraphy';
-  el.mbarSub.textContent = `${state.ko || '이름'} · ${pkg.name}`;
-  el.mbarPrice.textContent = money(pkg.price);
-
-  renderSummary();
 }
 
+function fitStage(host, standalone) {
+  if (!host && !standalone) return;
+  const poster = standalone || (host && host.querySelector('.poster'));
+  const art = host ? host.querySelector('.art-inner') : null;
+  const box = art || poster;
+  if (!box) return;
+  const w = box.clientWidth, h = box.clientHeight;
+  if (!w) return;
+  const k = sizeK();
+  const kr = host ? host.querySelector('.name-kr') : null;
+  if (kr) {
+    const len = Math.max(1, kr.textContent.replace(/\s/g, '').length);
+    const mark = host.querySelector('.name-mark');
+    const tl = mark && mark.dataset.place === 'tl';
+    const base = Math.min(w * 0.132, (h * (tl ? 0.42 : 0.50)) / (len * 1.12));
+    const cap = Math.min(w * 0.175, Math.max(13, (h * (tl ? 0.60 : 0.74) - 16) / (len * 1.06 + 1.7)));
+    const size = Math.max(13, Math.min(base * k, cap));
+    kr.style.fontSize = size + 'px';
+    const seal = host.querySelector('.name-mark .seal');
+    if (seal) { const ss = Math.max(20, Math.min(w * 0.10, size * 0.86)); seal.style.width = ss + 'px'; seal.style.height = ss + 'px'; }
+  }
+  const strong = (host ? host.querySelector('.poster strong') : null) || (standalone && standalone.matches('.poster') ? standalone.querySelector('strong') : null);
+  if (strong) {
+    strong.style.fontSize = '100px';
+    const at100 = strong.getBoundingClientRect().width || 100 * Math.max(1, strong.textContent.replace(/\s/g, '').length);
+    const pw = (standalone && standalone.matches('.poster') ? standalone.clientWidth : (poster ? poster.clientWidth : w)) || w;
+    let size = Math.min(100 * (pw * 0.62 * k) / Math.max(1, at100), pw * 0.34);
+    size = Math.max(16, size);
+    strong.style.fontSize = size + 'px';
+    const seal = (standalone && standalone.matches('.poster') ? standalone : poster)?.querySelector('.seal');
+    if (seal) { const ss = Math.max(16, Math.min(pw * 0.09, size * 0.34)); seal.style.width = ss + 'px'; seal.style.height = ss + 'px'; }
+  }
+}
+
+/* ───────────── 7. SUMMARY / REVIEW ───────────── */
 function renderSummary() {
+  if (!el.summaryList) return;
   const pkg = currentPkg();
-  const [en, ko] = currentLabel();
   const rows = [];
-  rows.push(['Commission', state.tab === 'portrait' ? 'Joseon portrait' : 'Hangul calligraphy']);
   if (state.tab === 'portrait') {
-    rows.push(['Character', `${esc(en)} <em>${esc(ko)}</em>`]);
-    rows.push(['Subject age', AGE_NAME[state.age]]);
-    rows.push(['Background', portraitBgName()]);
-    rows.push(['Color tone', `${esc(currentTone().name)} <em>${esc(currentTone().ko)}</em>`]);
+    const c = currentChar();
+    rows.push(['Commission', 'Joseon portrait']);
+    rows.push(['Character', `${esc(c.name)} <em>${esc(c.ko)}</em>`]);
+    rows.push(['Subject', AGE_LABEL[state.age]]);
+    rows.push(['Background', esc((PORTRAIT_BGS.find(b => b.id === state.pbg) || PORTRAIT_BGS[0]).name)]);
     rows.push(['Photo', state.photo
       ? `<span class="sum-photo"><img src="${state.photo}" alt=""><span><span class="fn">${esc(state.photoName || 'photo')}</span><span class="fs">${esc(state.photoMeta || '')}</span></span></span>`
       : 'Not uploaded yet <em>Add it in step 01</em>']);
   } else {
-    const s = SCRIPTS.find(x => x.id === state.script);
-    const b = BACKGROUNDS.find(x => x.id === state.bg);
-    rows.push(['Brush style', s ? s.name : 'Brush']);
-    rows.push(['Ground', b ? b.name : 'Hanji']);
-    rows.push(['Color tone', `${esc(currentTone().name)} <em>${esc(currentTone().ko)}</em>`]);
-    rows.push(['Seal motif', `${esc((SEAL_PATTERNS.find(x => x.id === state.seal) || SEAL_PATTERNS[0]).name)} <em>${esc((SEAL_PATTERNS.find(x => x.id === state.seal) || SEAL_PATTERNS[0]).ko)}</em>`]);
+    rows.push(['Commission', 'Hangul calligraphy']);
+    rows.push(['Brush', esc(currentBrush().name)]);
+    rows.push(['Ground', esc(currentBg().name)]);
+    rows.push(['Seal', `${esc(currentSeal().name)} <em>${esc(currentSeal().ko)}</em>`]);
   }
   rows.push(['Name', `${esc(state.name || '—')} <em>${esc(state.ko || '—')}</em>`]);
-  rows.push(['Name size', (NAME_SIZES.find(s => s.id === state.nameSize) || NAME_SIZES[1]).name]);
-  rows.push(['Placement', placeName(state.tab, state.place[state.tab])]);
+  rows.push(['Name size', (SIZES.find(s => s.id === state.nameSize) || SIZES[1]).name]);
+  rows.push(['Placement', (PLACEMENTS[state.tab].find(p => p.id === state.place[state.tab]) || PLACEMENTS[state.tab][0]).name]);
+  rows.push(['Colour tone', `${esc(currentTone().name)} <em>${esc(currentTone().ko)}</em>`]);
   rows.push(['Gift note', state.gift ? `${esc(state.gift)}${state.from ? ` <em>— ${esc(state.from)}</em>` : ''}` : 'None']);
   if (state.giftTo.on) {
     const g = state.giftTo;
     const where = [g.addr, g.city, g.zip, g.country].filter(Boolean).join(', ') || 'Address to follow by email';
-    rows.push(['Gift delivery',
-      `<b>${esc(g.name || 'Recipient to confirm')}</b>` +
-      `<em>${esc(where)}</em>` +
-      (g.email ? `<span class="sum-sub">${esc(g.email)}</span>` : '') +
-      `<span class="sum-sub">${g.hide ? 'Price hidden on the packing slip' : 'Packing slip shows the price'}</span>`]);
+    rows.push(['Gift delivery', `<b>${esc(g.name || 'Recipient to confirm')}</b><em>${esc(where)}</em>${g.email ? `<span class="sum-sub">${esc(g.email)}</span>` : ''}<span class="sum-sub">${g.hide ? 'Price hidden on the packing slip' : 'Packing slip shows the price'}</span>`]);
   }
   rows.push(['Format', `${esc(pkg.name)} <em>${money(pkg.price)}</em>`]);
   rows.push(['Shipping', pkg.ship]);
-  el.summary.innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  el.summaryList.innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   el.modalTotal.textContent = money(pkg.price);
-  el.modalDelivery.textContent = state.tab === 'portrait' && !state.photo
+  let delivery = state.tab === 'portrait' && !state.photo
     ? 'Add your photo in step 01 to start the commission. Digital proofs take 48 hours; framed pieces print in 3–5 days.'
     : pkg.delivery;
   if (state.giftTo.on) {
-    const g = state.giftTo;
-    const who = g.name ? g.name : 'your recipient';
-    const digital = pkg.id === 'digital';
-    el.modalDelivery.textContent += digital
+    const g = state.giftTo, who = g.name || 'your recipient', digital = pkg.id === 'digital';
+    delivery += digital
       ? ` Sent as a gift to ${who}` + (g.email ? ` — files and gift card to ${g.email}.` : '.')
-      : ` Ships as a gift to ${who}` + (g.hide ? ' — no price on the packing slip.' : '.') +
-        (g.email ? ` Tracking to ${g.email}.` : '');
+      : ` Ships as a gift to ${who}` + (g.hide ? ' — no price on the packing slip.' : '.') + (g.email ? ` Tracking to ${g.email}.` : '');
   }
-  if (el.giftNote) {
-    el.giftNote.innerHTML = state.giftTo.on
-      ? 'The parcel travels to the recipient with your note tucked behind the mat.'
-      : '';
-  }
+  el.modalDelivery.textContent = delivery;
+
+  /* payment */
+  const url = gumroadURL();
+  el.payBtn.textContent = url ? 'Continue to payment' : 'Email this selection';
+  el.payNote.innerHTML = url
+    ? `Payment is handled by Gumroad. Your order number arrives by email, and you can follow it under <button type="button" class="link" data-track>Track order</button>. Your photo is not sent with this preview — we email a secure upload link after checkout.`
+    : `Ordering opens soon. Send us this selection and we will take it from here — <a href="${mailtoHref()}">${esc(CONFIG.brand.email)}</a>. Nothing is charged.`;
 }
 
-/* ───────────── 7. UPDATE HELPERS ───────────── */
-function setHangul(ko) {
-  state.ko = ko;
-  const text = ko || '—';
-  [el.hangulOut, el.hangulOut2].forEach(node => {
-    if (!node) return;
-    node.textContent = text;
-    const wrap = node.closest('.name-out');
-    if (wrap) wrap.classList.toggle('is-empty', !ko);
-    const len = (ko || '').length;
-    node.style.fontSize = len > 5 ? '17px' : len > 4 ? '19px' : len > 3 ? '22px' : '26px';
+function summaryText() {
+  const pkg = currentPkg();
+  const lines = [`${state.tab === 'portrait' ? 'Joseon portrait' : 'Hangul calligraphy'} — ${pkg.name} (${money(pkg.price)})`];
+  if (state.tab === 'portrait') {
+    const c = currentChar();
+    lines.push(`Character: ${c.name} (${c.ko}) · ${AGE_LABEL[state.age]}`);
+    lines.push(`Background: ${(PORTRAIT_BGS.find(b => b.id === state.pbg) || PORTRAIT_BGS[0]).name}`);
+  } else {
+    lines.push(`Brush: ${currentBrush().name} · Ground: ${currentBg().name} · Seal: ${currentSeal().name}`);
+  }
+  lines.push(`Name: ${state.name || '—'} (${state.ko || '—'}) · ${state.nameSize} · ${(PLACEMENTS[state.tab].find(p => p.id === state.place[state.tab]) || {}).name || ''}`);
+  if (state.gift) lines.push(`Gift note: ${state.gift}${state.from ? ` — ${state.from}` : ''}`);
+  return lines.join('\n');
+}
+function mailtoHref() {
+  return `mailto:${CONFIG.brand.email}?subject=${encodeURIComponent('SOO & SEAL order — ' + (state.name || 'my piece'))}&body=${encodeURIComponent(summaryText())}`;
+}
+function pkgCode(id) {
+  return ({ digital:'digital-300dpi', print8:'8x10-print', framed8:'8x10-framed', framed11:'11x14-framed' })[id] || id;
+}
+function gumroadURL() {
+  const raw = CONFIG.payment.gumroad[state.tab] && CONFIG.payment.gumroad[state.tab][state.pkg[state.tab]];
+  if (!raw) return '';
+  try {
+    const u = new URL(raw);
+    u.searchParams.set('name', state.name || '');
+    u.searchParams.set('ko', state.ko || '');
+    u.searchParams.set('format', pkgCode(currentPkg().id));
+    if (state.tab === 'portrait') {
+      u.searchParams.set('character', currentChar().name);
+      u.searchParams.set('age', AGE_LABEL[state.age]);
+    } else {
+      u.searchParams.set('brush', currentBrush().name);
+      u.searchParams.set('ground', currentBg().name);
+      u.searchParams.set('seal', currentSeal().name);
+    }
+    return u.toString();
+  } catch (e) { return raw; }
+}
+
+/* ───────────── 8. OPTION LINKS / URL / VIEWS ───────────── */
+function optionQuery(tab) {
+  const q = new URLSearchParams();
+  q.set('tab', tab);
+  q.set('pkg', state.pkg[tab]);
+  if (tab === 'portrait') { q.set('age', state.age); q.set('char', state.char); q.set('pbg', state.pbg); }
+  else { q.set('brush', state.script); q.set('seal', state.seal); q.set('bg', state.bg); }
+  q.set('tone', state.ctone);
+  return '?' + q.toString();
+}
+function refreshOptionLinks() {
+  $$('.opts[data-tab]').forEach(group => {
+    const tab = group.dataset.tab;
+    $$('a.opt', group).forEach(a => {
+      a.href = location.pathname + (() => {
+        const q = new URLSearchParams();
+        q.set('tab', tab);
+        q.set('pkg', a.dataset.pkg);
+        if (tab === 'portrait') { q.set('age', state.age); q.set('char', state.char); q.set('pbg', state.pbg); }
+        else { q.set('brush', state.script); q.set('seal', state.seal); q.set('bg', state.bg); }
+        q.set('tone', state.ctone);
+        if (state.name && state.name !== 'Sophia') q.set('name', state.name);
+        return '?' + q.toString();
+      })() + '#studio';
+    });
   });
-  $$('.opt-sample', el.scriptGrid).forEach(s => { s.textContent = ko || '이름'; });
-  renderSeals();
+}
+let urlTimer;
+function queueUrl() {
+  clearTimeout(urlTimer);
+  urlTimer = setTimeout(writeUrl, 220);
+}
+function writeUrl() {
+  const q = new URLSearchParams();
+  q.set('tab', state.tab);
+  q.set('pkg', state.pkg[state.tab]);
+  if (state.tab === 'portrait') { q.set('age', state.age); q.set('char', state.char); q.set('pbg', state.pbg); }
+  else { q.set('brush', state.script); q.set('seal', state.seal); q.set('bg', state.bg); }
+  q.set('tone', state.ctone);
+  if (state.name && state.name !== 'Sophia') q.set('name', state.name);
+  const next = location.pathname + '?' + q.toString() + (location.hash || '#portrait');
+  if (next !== location.pathname + location.search + location.hash) history.replaceState(null, '', next);
 }
 
-function updateFromName(source) {
-  state.name = source.value;
-  if (source !== el.enName) el.enName.value = state.name;
-  if (source !== el.enName2) el.enName2.value = state.name;
-  clearTimeout(updateFromName._t);
-  updateFromName._t = setTimeout(() => {
-    setHangul(transliterate(state.name));
-    renderPreview();
-  }, 90);
+const VIEWS = ['portrait','name','saju','studio','faq','privacy'];
+function showView(v) {
+  if (!VIEWS.includes(v)) v = 'portrait';
+  $$('.view').forEach(s => s.classList.toggle('on', s.id === v));
+  $$('header nav a').forEach(a => {
+    const href = a.getAttribute('href') || '';
+    if (!href.startsWith('#') || a.hasAttribute('data-track')) return;
+    if (href.slice(1) === v) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+  document.body.dataset.view = v;
+  window.scrollTo(0, 0);
+  syncMbar();
+  if (v === 'studio' || v === 'name') {
+    requestAnimationFrame(() => {
+      fitStage(el.stageMain);
+      if (el.pvPoster) fitStage(null, el.pvPoster);
+    });
+  }
+}
+function syncMbar() {
+  const bar = document.getElementById('mbar');
+  if (!bar) return;
+  bar.classList.toggle('is-on', document.body.dataset.view === 'studio');
+  if (!bar.classList.contains('is-on')) return;
+  const pkg = currentPkg();
+  const img = state.tab === 'portrait' ? `assets/thumbs/${currentChar().art}.webp` : `assets/bg/${currentBg().img}.webp`;
+  bar.querySelector('img').src = img;
+  bar.querySelector('.mbar-meta b').textContent = state.tab === 'portrait' ? currentChar().name : 'Hangul calligraphy';
+  bar.querySelector('.mbar-meta span').textContent = `${state.ko || '이름'} · ${pkg.name}`;
+  bar.querySelector('.mbar-right b').textContent = money(pkg.price);
+}
+
+function readParams() {
+  const q = new URLSearchParams(location.search);
+  const tab = q.get('tab');
+  if (tab === 'calligraphy' || tab === 'name') state.tab = 'calligraphy';
+  else if (tab === 'portrait') state.tab = 'portrait';
+  const pkg = q.get('pkg');
+  if (pkg && PACKAGES[state.tab].some(p => p.id === pkg)) state.pkg[state.tab] = pkg;
+  const age = q.get('age');
+  if (['adult','youth','child'].includes(age)) state.age = age;
+  const ch = q.get('char');
+  if (ch && byId(ch)) { state.char = ch; if (isChildCat(byId(ch))) state.age = 'child'; }
+  const brush = q.get('brush') || q.get('script');
+  if (brush && BRUSHES.some(b => b.id === brush)) state.script = brush;
+  const seal = q.get('seal');
+  if (seal && SEALS.some(s => s.id === seal)) state.seal = seal;
+  const bg = q.get('bg');
+  if (bg && BACKGROUNDS.some(b => b.id === bg)) state.bg = bg;
+  const tone = q.get('tone') || q.get('ctone');
+  if (tone && TONES.some(t => t.id === tone)) state.ctone = tone;
+  const pbg = q.get('pbg');
+  if (pbg && PORTRAIT_BGS.some(b => b.id === pbg)) state.pbg = pbg;
+  const name = q.get('name');
+  if (name) { state.name = name; state.ko = transliterate(name); }
+  /* 나이와 캐릭터가 어긋나면 캐릭터 쪽에 맞춘다. */
+  const c = byId(state.char);
+  if (c) state.age = isChildCat(c) ? 'child' : (state.age === 'child' ? 'adult' : state.age);
+  if (state.age === 'child' && (!c || !isChildCat(c))) {
+    const firstChild = CHARACTERS.find(x => isChildCat(x));
+    if (firstChild) state.char = firstChild.id;
+  }
+  if (state.cat !== 'all' && !charactersFor(state.age, state.cat).length) state.cat = 'all';
+}
+
+/* ───────────── 9. EVENTS ───────────── */
+function toast(msg) {
+  if (!el.toast) return;
+  el.toast.textContent = msg;
+  el.toast.classList.add('is-on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.toast.classList.remove('is-on'), 3400);
+}
+
+function selectChar(id) {
+  const c = byId(id);
+  if (!c) return;
+  state.char = id;
+  if (isChildCat(c)) { state.age = 'child'; }
+  else if (state.age === 'child') { state.age = 'adult'; }
+  renderStudioGrid(); renderFilters(); syncSelections();
 }
 
 function setAge(age) {
+  if (!['adult','youth','child'].includes(age)) return;
   state.age = age;
-  $$('.chip', el.ageChips).forEach(chip => {
-    const on = chip.dataset.age === age;
-    chip.classList.toggle('is-active', on);
-    chip.setAttribute('aria-checked', String(on));
+  const cur = currentChar();
+  if (age === 'child' && !isChildCat(cur)) state.char = 'royal-prince';
+  if (age !== 'child' && isChildCat(cur)) state.char = 'queen';
+  if (state.cat !== 'all' && !charactersForAge(age).some(c => c.cat === state.cat)) state.cat = 'all';
+  renderStudioGrid(); renderFilters(); syncSelections();
+}
+
+function setFilter(cat) {
+  state.cat = cat;
+  if (cat === 'boys' || cat === 'girls') state.age = 'child';
+  else if (['men','women','couple','dog','cat'].includes(cat) && state.age === 'child') state.age = 'adult';
+  const allowed = charactersFor(state.age, state.cat);
+  if (allowed.length && !allowed.some(c => c.id === state.char)) state.char = allowed[0].id;
+  renderFilters(); renderStudioGrid(); renderPortraitStrip(); syncSelections();
+}
+
+function setBrush(id) { state.script = id; syncSelections(); }
+function setSeal(id) { state.seal = id; syncSelections(); }
+function setBg(id) { state.bg = id; syncSelections(); }
+function setTone(id) { state.ctone = id; syncSelections(); }
+function setPbg(id) { state.pbg = id; syncSelections(); }
+function setSize(id) { state.nameSize = id; syncSelections(); }
+function setPlace(id, tab) { state.place[tab || state.tab] = id; syncSelections(); }
+
+function blockConsent() {
+  const box = $$('[data-consent-box]').find(b => !b.hidden) || $$('[data-consent-box]')[0];
+  toast('Please confirm you are the parent or guardian to continue.');
+  if (!box) return;
+  const warn = $('[data-consent-warn]', box);
+  if (warn) warn.hidden = false;
+  box.classList.add('is-alert');
+  box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  setTimeout(() => box.classList.remove('is-alert'), 1800);
+}
+
+function openReview() {
+  if (state.tab === 'portrait' && state.age === 'child' && !state.consent) { blockConsent(); return; }
+  el.reviewModal.classList.add('is-open');
+  el.reviewModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  renderStage(); renderSummary();
+  const close = $('.modal-close', el.reviewModal);
+  if (close) close.focus();
+}
+function closeReview() {
+  el.reviewModal.classList.remove('is-open');
+  el.reviewModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+function openTrack(prefill) {
+  if (el.reviewModal && el.reviewModal.classList.contains('is-open')) closeReview();
+  el.trackModal.classList.add('is-open');
+  el.trackModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  if (prefill && !el.trackOrder.value) el.trackOrder.value = prefill;
+  setTimeout(() => el.trackOrder.focus(), 40);
+}
+function closeTrack() {
+  el.trackModal.classList.remove('is-open');
+  el.trackModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+function bind() {
+  /* hash router */
+  window.addEventListener('hashchange', () => showView(location.hash.slice(1)));
+
+  /* tabs */
+  $$('.tab').forEach(t => t.addEventListener('click', () => { state.tab = t.dataset.tab; syncSelections(); }));
+
+  /* global delegated clicks */
+  document.addEventListener('click', e => {
+    const opt = e.target.closest('.opts a.opt');
+    if (opt) {
+      e.preventDefault();
+      const tab = opt.closest('.opts').dataset.tab;
+      if (tab === 'portrait' && state.age === 'child' && !state.consent) { blockConsent(); return; }
+      state.tab = tab;
+      state.pkg[tab] = opt.dataset.pkg;
+      syncSelections();
+      if (location.hash === '#studio') showView('studio'); else location.hash = '#studio';
+      return;
+    }
+    if (e.target.closest('[data-track]')) { e.preventDefault(); openTrack(); return; }
+    if (e.target.closest('[data-privacy]')) { e.preventDefault(); location.hash = 'privacy'; return; }
+
+    const ch = e.target.closest('[data-char]'); if (ch) { selectChar(ch.dataset.char); return; }
+    const fl = e.target.closest('[data-filter]'); if (fl) { setFilter(fl.dataset.filter); return; }
+    const ag = e.target.closest('[data-age]'); if (ag) { setAge(ag.dataset.age); return; }
+    const br = e.target.closest('[data-brush]'); if (br) { setBrush(br.dataset.brush); return; }
+    const sl = e.target.closest('[data-seal]'); if (sl) { setSeal(sl.dataset.seal); return; }
+    const bg = e.target.closest('[data-bg]'); if (bg) { setBg(bg.dataset.bg); return; }
+    const tn = e.target.closest('[data-ctone]'); if (tn) { setTone(tn.dataset.ctone); return; }
+    const pb = e.target.closest('[data-pbg]'); if (pb) { setPbg(pb.dataset.pbg); return; }
+    const sz = e.target.closest('[data-size]'); if (sz) { setSize(sz.dataset.size); return; }
+    const pl = e.target.closest('[data-place]'); if (pl) { setPlace(pl.dataset.place, pl.dataset.placeTab); return; }
+
+    const arr = e.target.closest('.arr');
+    if (arr) {
+      const strip = arr.parentNode.querySelector('.strip');
+      if (strip) strip.scrollBy({ left: Number(arr.dataset.dir) * strip.clientWidth * 0.8, behavior: 'smooth' });
+      return;
+    }
+    const closeR = e.target.closest('[data-close-review]'); if (closeR) { closeReview(); return; }
+    const closeT = e.target.closest('[data-close-track]'); if (closeT) { closeTrack(); return; }
   });
-  /* 지금 보고 있던 캐릭터가 이 나이대에 없으면 첫 허용 캐릭터로 바꾼다. */
-  const cur = CHARACTERS.find(c => c.id === state.char);
-  if (!cur || !charAllowed(cur, age)) {
-    const first = gridCharsFor(age, state.charCat)[0] || charsForAge(age)[0];
-    if (first) state.char = first.id;
-  }
-  renderCharacters();
-  renderPreview();
-}
 
-function renderPortraitBgs() {
-  if (!el.pbgGrid) return;
-  el.pbgGrid.innerHTML = PORTRAIT_BGS.map(b => `
-    <button type="button" class="opt pbg-opt${state.pbg === b.id ? ' is-active' : ''}" data-pbg="${b.id}" role="radio" aria-checked="${state.pbg === b.id}">
-      <span class="pbg-swatch" style="background:${b.sw}"></span>
-      <span class="opt-name">${b.name}<em>${b.ko}</em></span>
-    </button>`).join('');
-}
+  /* consent checkboxes */
+  document.addEventListener('change', e => {
+    const box = e.target.closest('[data-consent]');
+    if (box) {
+      state.consent = box.checked;
+      const warn = $('[data-consent-warn]', box.closest('[data-consent-box]'));
+      if (warn) warn.hidden = box.checked;
+      $$('[data-consent]').forEach(c => { c.checked = box.checked; });
+    }
+  });
 
-function renderTones() {
-  const html = COLOR_TONES.map(t => `
-    <button type="button" class="opt tone-opt${state.ctone === t.id ? ' is-active' : ''}" data-ctone="${t.id}" role="radio" aria-checked="${state.ctone === t.id}" title="${esc(t.name)} · ${esc(t.ko)}">
-      <span class="tone-swatch" style="background:${t.sw}"></span>
-      <span class="opt-name">${esc(t.name)}<em>${esc(t.ko)}</em></span>
-    </button>`).join('');
-  [el.toneGrid, el.toneGrid2].forEach(box => { if (box) box.innerHTML = html; });
-}
+  /* age chips use aria-pressed buttons — handled above */
 
-function setTone(id) {
-  if (!COLOR_TONES.some(t => t.id === id)) return;
-  state.ctone = id;
-  [el.toneGrid, el.toneGrid2].forEach(box => {
-    if (!box) return;
-    $$('[data-ctone]', box).forEach(o => {
-      const on = o.dataset.ctone === id;
-      o.classList.toggle('is-active', on);
-      o.setAttribute('aria-checked', String(on));
+  /* name inputs */
+  [el.enName, el.enName2].forEach(input => {
+    if (!input) return;
+    input.addEventListener('input', () => {
+      state.name = input.value;
+      const other = input === el.enName ? el.enName2 : el.enName;
+      if (other && other.value !== input.value) other.value = input.value;
+      clearTimeout(input._t);
+      input._t = setTimeout(() => { state.ko = transliterate(state.name); syncSelections(); }, 100);
     });
   });
-  renderPreview();
-}
 
-function renderNameStyle() {
-  const sizeHTML = NAME_SIZES.map(s =>
-    `<button type="button" class="chip${state.nameSize === s.id ? ' is-active' : ''}" data-size="${s.id}" role="radio" aria-checked="${state.nameSize === s.id}" title="${s.name} name">${s.name}</button>`
-  ).join('');
-  [el.sizeChipsPortrait, el.sizeChipsCalli].forEach(box => { if (box) box.innerHTML = sizeHTML; });
-  [['portrait', el.placeChipsPortrait], ['calligraphy', el.placeChipsCalli]].forEach(([tab, box]) => {
-    if (!box) return;
-    const cur = state.place[tab];
-    box.innerHTML = PLACEMENTS[tab].map(p =>
-      `<button type="button" class="chip${cur === p.id ? ' is-active' : ''}" data-place="${p.id}" role="radio" aria-checked="${cur === p.id}">${p.name}</button>`
-    ).join('');
+  /* gift note */
+  const setGift = (val, src) => {
+    state.gift = val;
+    [el.giftMsg, el.giftMsg2].forEach(t => { if (t && t !== src) t.value = val; });
+    [el.giftCount, el.giftCount2].forEach(c => { if (c) c.textContent = `${val.length} / 120`; });
+    clearTimeout(setGift._t); setGift._t = setTimeout(syncSelections, 150);
+  };
+  [el.giftMsg, el.giftMsg2].forEach(t => { if (t) t.addEventListener('input', () => setGift(t.value, t)); });
+  const setFrom = (val, src) => {
+    state.from = val;
+    [el.giftFrom, el.giftFrom2].forEach(t => { if (t && t !== src) t.value = val; });
+    clearTimeout(setFrom._t); setFrom._t = setTimeout(syncSelections, 150);
+  };
+  [el.giftFrom, el.giftFrom2].forEach(t => { if (t) t.addEventListener('input', () => setFrom(t.value, t)); });
+
+  /* photo */
+  const openFile = () => el.photoInput.click();
+  const browse = $('#browseBtn'); if (browse) browse.addEventListener('click', openFile);
+  const replace = $('#photoReplace'); if (replace) replace.addEventListener('click', openFile);
+  const remove = $('#photoRemove'); if (remove) remove.addEventListener('click', removePhoto);
+  if (el.photoInput) el.photoInput.addEventListener('change', e => handlePhoto(e.target.files[0]));
+  if (el.dropZone) {
+    ['dragenter','dragover'].forEach(ev => el.dropZone.addEventListener(ev, e => { e.preventDefault(); el.dropZone.classList.add('is-drag'); }));
+    ['dragleave','drop'].forEach(ev => el.dropZone.addEventListener(ev, e => { e.preventDefault(); el.dropZone.classList.remove('is-drag'); }));
+    el.dropZone.addEventListener('drop', e => handlePhoto(e.dataTransfer.files[0]));
+    el.dropZone.addEventListener('click', e => { if (!e.target.closest('.photo-added') && !e.target.closest('.link')) openFile(); });
+  }
+
+  /* packages */
+  ['portraitPkgs','calliPkgs'].forEach(id => {
+    const box = document.getElementById(id); if (!box) return;
+    box.addEventListener('change', e => {
+      if (!e.target.matches('input[type="radio"]')) return;
+      state.pkg[id === 'portraitPkgs' ? 'portrait' : 'calligraphy'] = e.target.value;
+      syncSelections();
+    });
   });
-}
 
-function setPlacement(place) {
-  state.place[state.tab] = place;
-  renderNameStyle();
-  renderPreview();
-}
-
-function setTab(tab) {
-  state.tab = tab;
-  $$('.tab').forEach(t => {
-    const on = t.dataset.tab === tab;
-    t.classList.toggle('is-active', on);
-    t.setAttribute('aria-selected', String(on));
+  /* review modal */
+  if (el.reviewBtn) el.reviewBtn.addEventListener('click', openReview);
+  const mbarBtn = document.getElementById('mbarBtn'); if (mbarBtn) mbarBtn.addEventListener('click', openReview);
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (el.reviewModal && el.reviewModal.classList.contains('is-open')) closeReview();
+    if (el.trackModal && el.trackModal.classList.contains('is-open')) closeTrack();
   });
-  $('#panel-portrait').hidden = tab !== 'portrait';
-  $('#panel-calligraphy').hidden = tab !== 'calligraphy';
-  renderPreview();
+
+  /* gift delivery */
+  if (el.giftToggle) {
+    const syncGift = () => {
+      state.giftTo.on = el.giftToggle.checked;
+      el.giftPanel.hidden = !state.giftTo.on;
+      el.giftToggle.closest('.gift-toggle').classList.toggle('is-on', state.giftTo.on);
+      renderSummary();
+    };
+    el.giftToggle.addEventListener('change', syncGift);
+    [[el.giftName,'name'],[el.giftEmail,'email'],[el.giftAddr,'addr'],[el.giftCity,'city'],[el.giftZip,'zip'],[el.giftCountry,'country'],[el.giftHide,'hide']]
+      .forEach(([node, key]) => {
+        if (!node) return;
+        const upd = () => { state.giftTo[key] = node.type === 'checkbox' ? node.checked : node.value; renderSummary(); };
+        node.addEventListener('input', upd);
+        node.addEventListener('change', upd);
+      });
+  }
+
+  /* pay */
+  if (el.payBtn) el.payBtn.addEventListener('click', () => {
+    const url = gumroadURL();
+    if (url) { window.open(url, '_blank', 'noopener'); return; }
+    window.location.href = mailtoHref();
+  });
+
+  /* track */
+  if (el.trackForm) el.trackForm.addEventListener('submit', submitTrack);
+
+  /* resize */
+  let rz;
+  window.addEventListener('resize', () => {
+    clearTimeout(rz);
+    rz = setTimeout(() => { fitStage(el.stageMain); if (el.stageModal) fitStage(el.stageModal); const p = el.pvPoster; if (p) fitStage(null, p); }, 140);
+  });
+
 }
 
-/* ───────────── 8. PHOTO ───────────── */
 function fileSizeText(bytes) {
   if (!bytes) return '';
   if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + ' KB';
   return (bytes / 1024 / 1024).toFixed(1) + ' MB';
 }
-
 function handlePhoto(file) {
   if (!file) return;
   if (!/^image\//.test(file.type)) { toast('Please choose an image file (JPG or PNG).'); return; }
@@ -1067,366 +1258,326 @@ function handlePhoto(file) {
     el.photoSize.textContent = state.photoMeta;
     el.uploadEmpty.hidden = true;
     el.uploadFilled.hidden = false;
-    renderPreview();
-    toast('Photo added — your preview now follows this reference.');
+    syncSelections();
+    toast('Photo added — the preview now follows this reference.');
   };
   reader.readAsDataURL(file);
 }
-
 function removePhoto() {
-  state.photo = null;
-  state.photoName = '';
-  state.photoMeta = '';
+  state.photo = null; state.photoName = ''; state.photoMeta = '';
   el.photoInput.value = '';
-  el.uploadFilled.hidden = true;
-  el.uploadEmpty.hidden = false;
-  renderPreview();
+  el.uploadFilled.hidden = true; el.uploadEmpty.hidden = false;
+  syncSelections();
 }
 
-/* ───────────── 9. MODAL / TOAST / UI ───────────── */
-let lastFocus = null;
-function openModal() {
-  if (!state.name.trim()) {
-    toast('Type a name first — it becomes the seal.');
-    (state.tab === 'portrait' ? el.enName : el.enName2).focus();
+/* ───────────── 9. SAJU ───────────── */
+const STEMS = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const SROM  = ['Jiǎ','Yǐ','Bǐng','Dīng','Wù','Jǐ','Gēng','Xīn','Rén','Guǐ'];
+const SE = [0,0,1,1,2,2,3,3,4,4];
+const BR = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const BROM = ['Zǐ','Chǒu','Yín','Mǎo','Chén','Sì','Wǔ','Wèi','Shēn','Yǒu','Xū','Hài'];
+const BE = [4,2,0,0,2,1,1,2,3,3,2,4];
+const EN = ['Wood','Fire','Earth','Metal','Water'];
+const EK = ['wood','fire','earth','metal','water'];
+const MO = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DM = [
+  'Yang Wood is the tall tree: one direction, no bending, and shade for whoever stands under it. You are built to begin things and to be the trunk other people lean on.',
+  'Yin Wood is the vine and the grass: soft enough to move with the wind, stubborn enough to come back. You find the way around what will not open.',
+  'Yang Fire is the sun: open, warm and impossible to miss. You light a room quickly and say the thing everyone else was thinking.',
+  'Yin Fire is the candle and the hearth: small, steady, and warmer the closer someone stands. You read people in the dark and keep them company there.',
+  'Yang Earth is the mountain: slow, composed and hard to move. People hand you weight without asking, and you carry it quietly, sometimes longer than you should.',
+  'Yin Earth is garden soil: patient, detailed and quietly productive. You make things grow without needing to be seen doing it.',
+  'Yang Metal is the blade: direct, decisive and clear about its edges. You cut through confusion faster than most and prefer a plain answer to a polite one.',
+  'Yin Metal is the jewel: precise, refined and quick to notice quality. You have a sharp eye for what is well made, and a strong sense of your own worth.',
+  'Yang Water is the river: wide, moving and hard to hold. You gather ideas and people as you go, and you need room to change course.',
+  'Yin Water is rain and mist: quiet, intuitive and quietly penetrating. You take in what is not said and arrive at answers by a route you cannot always explain.'
+];
+const REC = [
+  { bg:['bamboo','Bamboo','assets/bg/bg-bamboo.webp','Green ink and a growing thing'], seal:['bamboo','Bamboo','assets/img/seal-bamboo.png','Cut in an upright wood stroke'], f:['emerald-queen','Emerald queen','assets/thumbs/art-39-emerald-queen.webp','Green silk, a wood palette'], m:['bamboo-scholar','Bamboo scholar','assets/thumbs/art-42-bamboo-scholar.webp','A scholar standing in bamboo'], n:['bamboo-scholar','Bamboo scholar','assets/thumbs/art-42-bamboo-scholar.webp','A scholar standing in bamboo'] },
+  { bg:['plum','Ink plum','assets/bg/bg-plum.webp','Blossom drawn in vermilion'], seal:['dragon','Dragon','assets/img/seal-dragon.png','A dragon in seal red'], f:['queen','Queen','assets/thumbs/art-02-queen.webp','Red silk and gold'], m:['king','King','assets/thumbs/art-01-king.webp','A crimson dragon robe'], n:['queen','Queen','assets/thumbs/art-02-queen.webp','Red silk and gold'] },
+  { bg:['hanji','Hanji paper','assets/bg/bg-hanji.webp','Warm paper, an earth ground'], seal:['taeguk','Taeguk','assets/img/seal-taeguk.png','The still centre'], f:['noble-lady','Noble lady','assets/thumbs/art-06-noble-lady.webp','A pale hanbok, earth tones'], m:['artist-scholar','Artist scholar','assets/thumbs/art-53-artist-scholar.webp','An orchid painted on paper'], n:['noble-lady','Noble lady','assets/thumbs/art-06-noble-lady.webp','A pale hanbok, earth tones'] },
+  { bg:['navy','Navy & gold','assets/bg/bg-navy.webp','Gold leaf on deep navy'], seal:['crane','Crane','assets/img/seal-crane.png','A white crane, clean lines'], f:['sunglasses-queen','Sunglasses queen','assets/thumbs/art-45-sunglasses-queen.webp','A modern metal sheen'], m:['royal-guard','Royal guard','assets/thumbs/art-52-royal-guard.webp','Black lacquer and a blade'], n:['royal-guard','Royal guard','assets/thumbs/art-52-royal-guard.webp','Black lacquer and a blade'] },
+  { bg:['moon','Moonlight','assets/bg/bg-moon.webp','Moonlight on still water'], seal:['clouds','Clouds','assets/img/seal-clouds.png','Rain, drawn in one curve'], f:['reading-queen','Reading queen','assets/thumbs/art-26-reading-queen.webp','Ink and deep shadow'], m:['subway-scholar','Subway scholar','assets/thumbs/art-25-subway-scholar.webp','A traveller in the current'], n:['reading-queen','Reading queen','assets/thumbs/art-26-reading-queen.webp','Ink and deep shadow'] }
+];
+const RAD = Math.PI / 180;
+const TERMS = [[285,1,6,1],[315,2,4,2],[345,3,6,3],[15,4,5,4],[45,5,6,5],[75,6,6,6],[105,7,7,7],[135,8,8,8],[165,9,8,9],[195,10,8,10],[225,11,7,11],[255,12,7,0]];
+
+function jdn(y,m,d){ const a=Math.floor((14-m)/12), y2=y+4800-a, m2=m+12*a-3;
+  return d+Math.floor((153*m2+2)/5)+365*y2+Math.floor(y2/4)-Math.floor(y2/100)+Math.floor(y2/400)-32045; }
+function sunLong(jd){ const T=(jd-2451545)/36525,
+  L0=280.46646+36000.76983*T+0.0003032*T*T,
+  M=357.52911+35999.05029*T-0.0001537*T*T,
+  C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(M*RAD)+(0.019993-0.000101*T)*Math.sin(2*M*RAD)+0.000289*Math.sin(3*M*RAD),
+  om=125.04-1934.136*T;
+  return ((L0+C-0.00569-0.00478*Math.sin(om*RAD))%360+360)%360; }
+function diffJ(jd,t){ let x=(sunLong(jd)-t+540)%360; if (x<0) x+=360; return x-180; }
+function termJD(y,m,d,t){ let lo=jdn(y,m,d)-8.5, hi=jdn(y,m,d)+7.5, mid;
+  for (let i=0;i<48;i++){ mid=(lo+hi)/2; if (diffJ(mid,t)<0) lo=mid; else hi=mid; } return (lo+hi)/2; }
+
+function computeSaju(y,m,d,hb,unknown){
+  const hh = unknown ? 0 : hb*2;
+  const birthJD = Date.UTC(y,m-1,d,hh-9,0,0)/86400000 + 2440587.5;
+  const ip = termJD(y,2,4,315), syear = birthJD>=ip?y:y-1, yi = ((syear-4)%60+60)%60;
+  const bounds = [];
+  for (let yy=y-1; yy<=y+1; yy++) for (let i=0;i<12;i++){ const t=TERMS[i]; bounds.push([termJD(yy,t[1],t[2],t[0]), t[3]]); }
+  bounds.sort((a,b)=>a[0]-b[0]);
+  let last=null; for (const b of bounds) if (b[0]<=birthJD) last=b;
+  const mb = last[1], ord = ((mb-2)+12)%12, ms = (yi%10*2+2+ord)%10;
+  const dj = jdn(y,m,d), dayIdx = ((dj+49)%60+60)%60, ds = dayIdx%10;
+  const hour = unknown ? null : { stem:(ds*2+hb)%10, branch:hb };
+  const P = { year:{stem:yi%10,branch:yi%12}, month:{stem:ms,branch:mb}, day:{stem:ds,branch:dayIdx%12}, hour };
+  const cnt=[0,0,0,0,0];
+  Object.values(P).forEach(p => { if (!p) return; cnt[SE[p.stem]]++; cnt[BE[p.branch]]++; });
+  return { pillars:P, counts:cnt };
+}
+const pad2 = n => (n<10?'0':'')+n;
+const hourRange = b => { const s=(b*2+23)%24, e=(b*2+1)%24; return pad2(s)+':00–'+pad2(e)+':00'; };
+const listEN = a => a.length<2 ? (a[0]||'') : a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const enName = k => EN[k];
+
+function balanceOf(c){
+  let total=0, max=0, min=99;
+  const strong=[], thin=[], zero=[];
+  c.forEach(v => { total+=v; if (v>max) max=v; if (v<min) min=v; });
+  c.forEach((v,i) => { if (v===max) strong.push(i); if (v===0) zero.push(i); });
+  c.forEach((v,i) => { if (v===min && v>0) thin.push(i); });
+  const weak = zero.length ? zero : thin;
+  let text = (strong.length===1 ? EN[strong[0]]+' carries the most weight here' : listEN(strong.map(enName))+' carry the most weight here') + '. ';
+  if (zero.length) text += (zero.length===1 ? EN[zero[0]]+' never appears at all' : listEN(zero.map(enName))+' never appear at all') + '. ';
+  else text += (thin.length===1 ? 'The thinnest thread is '+EN[thin[0]] : 'The thinnest threads are '+listEN(thin.map(enName))) + '. ';
+  text += 'Saju does not remove the loudest element; it feeds the quietest one, so the whole chart can move.';
+  return { strong, weak, weakIdx:weak[0], text };
+}
+
+function pilHTML(label, p, note){
+  if (!p) return '';
+  const a=SE[p.stem], b=BE[p.branch];
+  return `<div class="pil"><span class="cap">${label}</span>
+    <div class="ch"><b style="color:var(--el-${EK[a]})">${STEMS[p.stem]}</b><span>${SROM[p.stem]}<em style="color:var(--el-${EK[a]})">${EN[a]}</em></span></div>
+    <div class="ch"><b style="color:var(--el-${EK[b]})">${BR[p.branch]}</b><span>${BROM[p.branch]}<em style="color:var(--el-${EK[b]})">${EN[b]}</em></span></div>
+    <small>${note}</small></div>`;
+}
+function recBtn(kind, d, tab, isSeal){
+  return `<button type="button" class="rec" data-pick-kind="${kind}" data-pick="${d[0]}" data-pick-tab="${tab}">
+    <span class="thumb${isSeal?' sq':''}"><img src="${d[2]}" alt="" loading="lazy"></span>
+    <span class="rc"><small>${kind}</small><b>${d[1]}</b><em>${d[3]}</em></span><span class="go" aria-hidden="true">→</span></button>`;
+}
+function tagHTML(label, idx){ return `<span class="tag"><i style="background:var(--el-${EK[idx]})"></i><b>${label}</b> ${EN[idx]}</span>`; }
+
+function renderSaju(r, y, m, d, hb, gender, unknown){
+  const P=r.pillars, c=r.counts, bal=balanceOf(c);
+  const out = document.getElementById('sajuOut');
+  const meta = `${d} ${MO[m-1]} ${y} · ${unknown?'hour unknown':BR[hb]+' hour, '+hourRange(hb)}` + (gender==='Prefer not to say'?'':` · ${gender}`);
+  const wi = bal.weakIdx, R = REC[wi], pick = gender==='Male' ? 'm' : (gender==='Female' ? 'f' : 'n');
+  const pl = [STEMS[P.year.stem]+BR[P.year.branch], STEMS[P.month.stem]+BR[P.month.branch], STEMS[P.day.stem]+BR[P.day.branch], P.hour?STEMS[P.hour.stem]+BR[P.hour.branch]:'—'].join(' · ');
+
+  let h = `<p class="meta">${meta}</p>`;
+  h += '<div><h3>Four pillars</h3><p class="sub">One stem over one branch in each pillar. Read left to right: ancestry, parents and work, the self, later life.</p><div class="pilots">';
+  h += pilHTML('Year', P.year, 'Ancestry · early life');
+  h += pilHTML('Month', P.month, 'Parents · working life');
+  h += pilHTML('Day', P.day, 'Self · partnership');
+  h += P.hour ? pilHTML('Hour', P.hour, 'Children · later years')
+    : '<div class="pil unknown"><span class="cap">Hour</span><div class="ch"><b>—</b><span>Unknown<em>hour pillar open</em></span></div><small>Six characters read</small></div>';
+  h += '</div>';
+  if (!P.hour) h += '<p class="note">No birth time, so the hour pillar stays open and the reading is drawn from six characters instead of eight.</p>';
+  h += '</div>';
+
+  let total=0; c.forEach(v => total+=v);
+  let bars='', tags='';
+  for (let i=0;i<5;i++){
+    const pct = Math.round(c[i]/total*100), w = c[i] ? Math.max(4,pct) : 0;
+    bars += `<div class="el"><span>${EN[i]}</span><div class="track"><i style="width:${w}%;background:var(--el-${EK[i]})"></i></div><span class="num">${c[i]} · ${pct}%</span></div>`;
+  }
+  bal.strong.forEach(i => tags += tagHTML('Strongest', i));
+  bal.weak.forEach(i => tags += tagHTML('Needs support', i));
+  h += `<div><h3>Five elements</h3><p class="sub">Counted across the ${unknown?'six':'eight'} characters, one for each stem and branch.</p><div class="els">${bars}</div><div class="tags">${tags}</div></div>`;
+
+  h += `<div class="read"><div><p class="dm"><span>Day master</span> · ${STEMS[P.day.stem]} ${SROM[P.day.stem]}, ${EN[SE[P.day.stem]]}</p><p>${DM[P.day.stem]}</p></div>
+    <div><p class="dm"><span>Balance</span></p><p>${bal.text}</p></div></div>`;
+
+  const wk = bal.weak.map(enName);
+  const intro = wk.length>1 ? listEN(wk)+' are what your chart needs; these pieces begin with '+EN[wi]
+    : EN[wi]+' is what your chart needs, so these pieces are drawn in it';
+  h += `<div><h3>Your element, in the studio</h3><p class="sub">${intro}. Tap one and the studio opens with it chosen.</p><div class="recs">`;
+  h += recBtn('Background', R.bg, 'calligraphy', false);
+  h += recBtn('Seal', R.seal, 'calligraphy', true);
+  h += recBtn('Portrait', R[pick], 'portrait', false);
+  h += '</div><p class="note">Nothing is charged. You can change any of these in the studio.</p></div>';
+
+  h += '<div><h3>Take your reading further</h3><p class="sub">A written reading of your four pillars, made to sit beside your name or your portrait.</p><div class="opts duo">';
+  h += sajuOpt('Digital Saju Reading + Custom Hangul Print', '$19', 'Your four pillars, element balance and a personal reading, with your name set in Hangul as a print-ready file.', true, y, m, d, hb, gender, unknown, pl);
+  h += sajuOpt('Framed Saju & Name Keepsake', '$69', 'Your reading, your name in Hangul and a hand-finished seal, framed in walnut and shipped to you.', false, y, m, d, hb, gender, unknown, pl);
+  h += '</div></div>';
+  out.innerHTML = h;
+}
+function sajuOpt(title, price, desc, lead, y, m, d, hb, gender, unknown, pl){
+  const dv = `${y}-${pad2(m)}-${pad2(d)}`;
+  const sub = 'Saju reading — ' + title;
+  const body = `Birth date: ${dv}\nBirth time: ${unknown?'Unknown':BR[hb]+' ('+hourRange(hb)+')'}\nGender: ${gender}\nFour pillars: ${pl}\n\nI would like: ${title} (${price}).`;
+  return `<a class="opt" href="mailto:${CONFIG.brand.email}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}"><div><b>${title}${lead?' <small>Most chosen</small>':''}</b><span>${desc}</span></div><p><em>${price}</em><u>Enquire</u></p></a>`;
+}
+function analyzeSaju(){
+  const inp = document.getElementById('sbDate'), out = document.getElementById('sajuOut');
+  const dv = inp.value, p = dv ? dv.split('-') : [];
+  const y=+p[0], m=+p[1], d=+p[2];
+  const tv = document.getElementById('sbTime').value, unknown = tv==='u', hb = unknown?0:+tv;
+  const gEl = document.querySelector('input[name="sbGender"]:checked'), gender = gEl ? gEl.value : 'Prefer not to say';
+  if (!dv || !y || !m || !d || y<1920 || y>2026) { out.innerHTML = '<p class="err">Please enter a birth date between 1920 and 2026.</p>'; return; }
+  renderSaju(computeSaju(y,m,d,hb,unknown), y, m, d, hb, gender, unknown);
+}
+
+/* 사주 추천 → 스튜디오 선택 */
+function applyPick(kind, value, tab){
+  if (kind === 'Background') { state.bg = value; state.tab = 'calligraphy'; }
+  else if (kind === 'Seal') { state.seal = value; state.tab = 'calligraphy'; }
+  else if (kind === 'Portrait') {
+    const c = byId(value);
+    if (c) { state.char = value; state.age = isChildCat(c) ? 'child' : 'adult'; state.tab = 'portrait'; }
+  }
+  if (tab === 'portrait' || tab === 'calligraphy') state.tab = tab;
+  syncSelections();
+  if (location.hash === '#studio') showView('studio'); else location.hash = '#studio';
+}
+
+/* ───────────── 10. TRACK ORDER ───────────── */
+function stageIndex(stage, label){
+  const s = ((stage || '') + ' ' + (label || '')).toLowerCase();
+  if (/deliver|도착|배송\s*완료|completed/.test(s)) return 4;
+  if (/ship|transit|배송\s*중|출고|dispatch|on the way|in transit/.test(s)) return 3;
+  if (/produc|printful|제작|print|framing/.test(s)) return 2;
+  if (/proof|시안|review|검수|design|artwork|approval/.test(s)) return 1;
+  if (/paid|payment|결제|received|접수|new|confirmed|submitted|주문/.test(s)) return 0;
+  return -1;
+}
+function fmtWhen(v){
+  if (!v) return '';
+  const d = new Date(v);
+  if (isNaN(d.getTime())) return String(v);
+  return d.toLocaleString('en-GB', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+}
+function trackState(html, bad){
+  el.trackOut.innerHTML = `<div class="tstate${bad ? ' bad' : ''}">${html}</div>`;
+}
+async function submitTrack(e){
+  e.preventDefault();
+  const order = (el.trackOrder.value || '').trim();
+  const email = (el.trackEmail.value || '').trim();
+  if (!order || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    trackState('<h4>Check the two fields</h4><p>Enter the order number and the email address you used at checkout.</p>', true);
     return;
   }
-  lastFocus = document.activeElement;
-  el.modal.classList.add('is-open');
-  el.modal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-  renderPreview();
-  const close = $('.modal-close', el.modal);
-  if (close) close.focus();
-}
-function closeModal() {
-  el.modal.classList.remove('is-open');
-  el.modal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-  if (lastFocus && lastFocus.focus) lastFocus.focus();
-}
-let toastTimer;
-function toast(msg) {
-  el.toast.textContent = msg;
-  el.toast.classList.add('is-on');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.toast.classList.remove('is-on'), 3200);
-}
-
-/* ───────────── 10. EVENTS ───────────── */
-function bind() {
-  /* tabs */
-  $$('.tab').forEach(t => t.addEventListener('click', () => setTab(t.dataset.tab)));
-  $$('[data-jump-tab]').forEach(a => a.addEventListener('click', () => setTab(a.dataset.jumpTab)));
-
-  /* age */
-  el.ageChips.addEventListener('click', e => {
-    const chip = e.target.closest('.chip');
-    if (chip) setAge(chip.dataset.age);
-  });
-
-  /* name size / placement */
-  [el.sizeChipsPortrait, el.sizeChipsCalli].forEach(box => {
-    if (!box) return;
-    box.addEventListener('click', e => {
-      const chip = e.target.closest('[data-size]');
-      if (!chip) return;
-      state.nameSize = chip.dataset.size;
-      renderNameStyle();
-      renderPreview();
-    });
-  });
-  [el.placeChipsPortrait, el.placeChipsCalli].forEach(box => {
-    if (!box) return;
-    box.addEventListener('click', e => {
-      const chip = e.target.closest('[data-place]');
-      if (!chip) return;
-      setPlacement(chip.dataset.place);
-    });
-  });
-
-  /* character */
-  if (el.charFilter) {
-    el.charFilter.addEventListener('click', e => {
-      const b = e.target.closest('[data-char-cat]');
-      if (!b) return;
-      state.charCat = b.dataset.charCat;
-      renderCharacters();
-      if (!gridCharsFor().some(c => c.id === state.char)) {
-        const first = gridCharsFor()[0];
-        if (first) { state.char = first.id; renderCharacters(); renderPreview(); }
-      }
-    });
-  }
-  el.charGrid.addEventListener('click', e => {
-    const card = e.target.closest('.char-card');
-    if (!card) return;
-    state.char = card.dataset.char;
-    $$('.char-card', el.charGrid).forEach(c => {
-      const on = c.dataset.char === state.char;
-      c.classList.toggle('is-active', on);
-      c.setAttribute('aria-checked', String(on));
-    });
-    renderPreview();
-  });
-
-  /* photo */
-  $('#browseBtn').addEventListener('click', () => el.photoInput.click());
-  $('#photoReplace').addEventListener('click', () => el.photoInput.click());
-  $('#photoRemove').addEventListener('click', removePhoto);
-  el.photoInput.addEventListener('change', e => handlePhoto(e.target.files[0]));
-  ['dragenter', 'dragover'].forEach(ev => el.upload.addEventListener(ev, e => {
-    e.preventDefault(); el.upload.classList.add('is-drag');
-  }));
-  ['dragleave', 'drop'].forEach(ev => el.upload.addEventListener(ev, e => {
-    e.preventDefault(); el.upload.classList.remove('is-drag');
-  }));
-  el.upload.addEventListener('drop', e => handlePhoto(e.dataTransfer.files[0]));
-
-  /* name */
-  [el.enName, el.enName2].forEach(input => input.addEventListener('input', () => updateFromName(input)));
-
-  /* gift */
-  const setGift = (val, source) => {
-    state.gift = val;
-    if (source !== el.giftMsg) el.giftMsg.value = val;
-    if (source !== el.giftMsg2) el.giftMsg2.value = val;
-    [el.giftCount, el.giftCount2].forEach(c => c.textContent = `${val.length} / 120`);
-    clearTimeout(setGift._t);
-    setGift._t = setTimeout(renderPreview, 120);
-  };
-  [el.giftMsg, el.giftMsg2].forEach(t => t.addEventListener('input', () => setGift(t.value, t)));
-  const setFrom = (val, source) => {
-    state.from = val;
-    if (source !== el.giftFrom) el.giftFrom.value = val;
-    if (source !== el.giftFrom2) el.giftFrom2.value = val;
-    clearTimeout(setFrom._t);
-    setFrom._t = setTimeout(renderPreview, 120);
-  };
-  [el.giftFrom, el.giftFrom2].forEach(i => i.addEventListener('input', () => setFrom(i.value, i)));
-
-  /* gift delivery — 다른 주소로 선물 */
-  if (el.giftToggle) {
-    const syncGift = () => {
-      const g = state.giftTo;
-      g.on = el.giftToggle.checked;
-      el.giftPanel.hidden = !g.on;
-      el.giftToggle.closest('.gift-toggle').classList.toggle('is-on', g.on);
-      renderPreview();
-    };
-    el.giftToggle.addEventListener('change', syncGift);
-    const fields = [
-      [el.giftName, 'name'], [el.giftEmail, 'email'], [el.giftAddr, 'addr'],
-      [el.giftCity, 'city'], [el.giftZip, 'zip'], [el.giftCountry, 'country'], [el.giftHide, 'hide']
-    ];
-    fields.forEach(([node, key]) => {
-      if (!node) return;
-      node.addEventListener('input', () => {
-        state.giftTo[key] = node.type === 'checkbox' ? node.checked : node.value;
-        clearTimeout(syncGift._t);
-        syncGift._t = setTimeout(renderPreview, 140);
-      });
-      node.addEventListener('change', () => {
-        if (node.type === 'checkbox') state.giftTo[key] = node.checked;
-        renderPreview();
-      });
-    });
-  }
-
-  /* packages */
-  const onPkg = (tab) => e => {
-    if (!e.target.matches('input[type="radio"]')) return;
-    state.pkg[tab] = e.target.value;
-    renderPreview();
-  };
-  el.portraitPkgs.addEventListener('change', onPkg('portrait'));
-  el.calliPkgs.addEventListener('change', onPkg('calligraphy'));
-
-  /* calligraphy options */
-  el.scriptGrid.addEventListener('click', e => {
-    const opt = e.target.closest('[data-script]');
-    if (!opt) return;
-    state.script = opt.dataset.script;
-    $$('[data-script]', el.scriptGrid).forEach(o => {
-      const on = o.dataset.script === state.script;
-      o.classList.toggle('is-active', on);
-      o.setAttribute('aria-checked', String(on));
-    });
-    renderPreview();
-  });
-  el.sealGrid.addEventListener('click', e => {
-    const opt = e.target.closest('[data-seal]');
-    if (!opt) return;
-    state.seal = opt.dataset.seal;
-    $$('[data-seal]', el.sealGrid).forEach(o => {
-      const on = o.dataset.seal === state.seal;
-      o.classList.toggle('is-active', on);
-      o.setAttribute('aria-checked', String(on));
-    });
-    renderPreview();
-  });
-  if (el.pbgGrid) el.pbgGrid.addEventListener('click', e => {
-    const opt = e.target.closest('[data-pbg]');
-    if (!opt) return;
-    state.pbg = opt.dataset.pbg;
-    $$('[data-pbg]', el.pbgGrid).forEach(o => {
-      const on = o.dataset.pbg === state.pbg;
-      o.classList.toggle('is-active', on);
-      o.setAttribute('aria-checked', String(on));
-    });
-    renderPreview();
-  });
-  [el.toneGrid, el.toneGrid2].forEach(box => {
-    if (!box) return;
-    box.addEventListener('click', e => {
-      const opt = e.target.closest('[data-ctone]');
-      if (opt) setTone(opt.dataset.ctone);
-    });
-  });
-  el.bgGrid.addEventListener('click', e => {
-    const card = e.target.closest('[data-bg]');
-    if (!card) return;
-    state.bg = card.dataset.bg;
-    $$('[data-bg]', el.bgGrid).forEach(o => {
-      const on = o.dataset.bg === state.bg;
-      o.classList.toggle('is-active', on);
-      o.setAttribute('aria-checked', String(on));
-    });
-    renderPreview();
-  });
-
-  /* modal */
-  el.reviewBtn.addEventListener('click', openModal);
-  el.mbarBtn.addEventListener('click', openModal);
-  $$('[data-close]', el.modal).forEach(n => n.addEventListener('click', closeModal));
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && el.modal.classList.contains('is-open')) closeModal();
-    if (e.key === 'Tab' && el.modal.classList.contains('is-open')) {
-      const focusable = $$('a[href],button:not([disabled]),input,textarea,[tabindex]:not([tabindex="-1"])', el.modal);
-      if (!focusable.length) return;
-      const first = focusable[0], last = focusable[focusable.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  el.trackBtn.disabled = true;
+  const old = el.trackBtn.textContent;
+  el.trackBtn.textContent = 'Checking…';
+  el.trackOut.innerHTML = '<p class="tones">Looking up your order…</p>';
+  try {
+    const u = new URL(CONFIG.tracking.endpoint);
+    u.searchParams.set('order_id', order);
+    u.searchParams.set('email', email);
+    const res = await fetch(u.toString(), { headers: { Accept: 'application/json' }, cache: 'no-store' });
+    let data = null;
+    try { data = await res.json(); } catch (_) { data = null; }
+    if (!res.ok || !data || data.ok === false) {
+      const raw = (data && typeof data.error === 'string') ? data.error.trim() : '';
+      /* 'not found' 같은 짧은 코드는 그대로 보여 주지 않는다. */
+      const msg = raw && raw.length > 16 ? raw : '';
+      trackState(`<h4>We couldn’t find that order</h4>
+        <p>${msg ? esc(msg) : `No order matches <b>${esc(order)}</b> with that email. Check the order number in your confirmation email — it usually starts with GUM-.`}</p>
+        <p>Placed it in the last hour? The status can take a few minutes to appear. Or write to <a href="mailto:${CONFIG.brand.email}">${CONFIG.brand.email}</a> with your order number.</p>`, true);
+      return;
     }
-  });
+    renderTrack(data);
+  } catch (err) {
+    trackState(`<h4>We couldn’t reach the tracking service</h4>
+      <p>Please check your connection and try again in a moment. If it keeps failing, email <a href="mailto:${CONFIG.brand.email}?subject=${encodeURIComponent('Order status — ' + order)}">${CONFIG.brand.email}</a> with your order number and we will answer with the current stage.</p>`, true);
+  } finally {
+    el.trackBtn.disabled = false;
+    el.trackBtn.textContent = old;
+  }
+}
+function renderTrack(d){
+  const idx = stageIndex(d.stage, d.stage_label);
+  const current = (d.stage_label || '').trim() || (idx >= 0 ? STAGES[idx].en : '');
+  let html = `<div class="tstate">
+    <span class="tt">Order ${esc(d.order_id || '')}</span>
+    <h4>${esc(current || 'Status is being updated')}</h4>
+    ${d.product_name ? `<p>${esc(d.product_name)}</p>` : ''}
+  </div>`;
 
-  /* header / nav */
-  const onScroll = () => el.header.classList.toggle('is-stuck', window.scrollY > 8);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-  el.navToggle.addEventListener('click', () => {
-    const open = el.nav.classList.toggle('is-open');
-    el.navToggle.setAttribute('aria-expanded', String(open));
-  });
-  $$('#siteNav a').forEach(a => a.addEventListener('click', () => {
-    el.nav.classList.remove('is-open');
-    el.navToggle.setAttribute('aria-expanded', 'false');
-  }));
-
-  /* resize */
-  let rz;
-  window.addEventListener('resize', () => {
-    clearTimeout(rz);
-    rz = setTimeout(() => { fitType(el.stageMain); fitType(el.stageModal); }, 120);
-  });
-
-  /* sticky bar visibility */
-  if ('IntersectionObserver' in window) {
-    const studio = $('#studio');
-    new IntersectionObserver(entries => {
-      entries.forEach(en => el.mbar.classList.toggle('is-visible', en.isIntersecting));
-    }, { threshold: 0.02 }).observe(studio);
+  if (idx >= 0) {
+    html += '<div class="tprog">';
+    STAGES.forEach((s, i) => {
+      const cls = i < idx ? 'done' : (i === idx ? 'current' : '');
+      html += `<div class="tstep ${cls}"><span class="tdot">${i < idx ? '✓' : i + 1}</span><div><b>${s.en}</b><span>${s.ko}${i === idx ? ' · ' + esc(s.note) : ''}</span></div></div>`;
+    });
+    html += '</div>';
+  } else if (!current) {
+    html += '<p class="tones">We found your order. The stage is not published yet — check again shortly or email us.</p>';
   }
 
-  /* reveal on scroll */
-  const revealTargets = $$('.hero-copy,.hero-visual,.section-head,.craft-intro,.craft-steps li,.gallery-grid figure,.gift-copy,.gift-img,.faq-intro,.faq-list,.closing-inner');
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    revealTargets.forEach(t => t.classList.add('reveal'));
-    const io = new IntersectionObserver((entries, obs) => {
-      entries.forEach(en => {
-        if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-    revealTargets.forEach(t => io.observe(t));
+  const rows = [];
+  if (d.carrier) rows.push(['Carrier', esc(d.carrier)]);
+  if (d.tracking_number) rows.push(['Tracking number', `<b>${esc(d.tracking_number)}</b>`]);
+  if (d.updated_at) rows.push(['Last update', esc(fmtWhen(d.updated_at))]);
+  if (rows.length) {
+    html += '<dl class="tmeta">' + rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('') + '</dl>';
   }
+  if (d.tracking_url) {
+    html += `<a class="btn track-ship" href="${esc(d.tracking_url)}" target="_blank" rel="noopener">Track the parcel →</a>`;
+  }
+  if (idx === 4) html += '<p class="tones" style="margin-top:12px">Delivered. If anything is not right, write to us and we will make it good.</p>';
+  el.trackOut.innerHTML = html;
 }
 
 /* ───────────── 11. INIT ───────────── */
-function applyAgeSwitches() {
-  $$('.chip[data-age="child"]', el.ageChips).forEach(chip => {
-    chip.hidden = !CHILD_AGE_ENABLED;                       /* false → Child · Baby 버튼 숨김 */
-    chip.setAttribute('aria-hidden', String(!CHILD_AGE_ENABLED));
-    chip.tabIndex = CHILD_AGE_ENABLED ? 0 : -1;
-  });
-  if (!CHILD_AGE_ENABLED && state.age === 'child') { state.age = 'adult'; state.char = 'king'; }
-}
+function init(){
+  grab();
 
-function init() {
-  applyBrand();
-  hydrateSeals();
-  applyAgeSwitches();
-  renderCharacters();
-  renderPackages();
-  renderScripts();
-  renderSeals();
-  renderPortraitBgs();
-  renderBackgrounds();
+  /* brand contact links */
+  $$('a[href^="mailto:hello@sooandseal.com"]').forEach(a => {
+    a.setAttribute('href', 'mailto:' + CONFIG.brand.email);
+    if (/hello@sooandseal\.com/.test(a.textContent)) a.textContent = CONFIG.brand.email;
+  });
+
+  readParams();
+
+  renderFilters();
+  renderPortraitStrip();
+  renderStudioGrid();
+  renderPickers();
   renderTones();
+  renderPBgs();
   renderNameStyle();
-  setHangul(transliterate(state.name));
-  renderPreview();
+  renderPackages();
+
+  if (el.enName) el.enName.value = state.name;
+  if (el.enName2) el.enName2.value = state.name;
+  state.ko = state.ko || transliterate(state.name);
+
   bind();
+
+  /* 모바일 하단 바 */
+  if (!document.getElementById('mbar')) {
+    const bar = document.createElement('div');
+    bar.className = 'mbar';
+    bar.id = 'mbar';
+    bar.innerHTML = `<img src="assets/thumbs/art-02-queen.webp" alt=""><div class="mbar-meta"><b>Queen</b><span>소피아 · 11 × 14 framed</span></div><div class="mbar-right"><b>$99</b><button class="btn main" id="mbarBtn" type="button">Review</button></div>`;
+    document.body.appendChild(bar);
+    bar.querySelector('#mbarBtn').addEventListener('click', openReview);
+  }
+
+  syncSelections();
+  showView(location.hash ? location.hash.slice(1) : 'portrait');
+  if (document.getElementById('sajuForm')) {
+    document.getElementById('sajuForm').addEventListener('submit', e => { e.preventDefault(); analyzeSaju(); });
+    document.getElementById('sajuOut').addEventListener('click', e => {
+      const b = e.target.closest('.rec');
+      if (!b) return;
+      applyPick(b.dataset.pickKind, b.dataset.pick, b.dataset.pickTab);
+    });
+    analyzeSaju();
+  }
 }
 
 document.addEventListener('DOMContentLoaded', init);
-
-/* exposed for checking the transliteration engine */
-window.SS = { transliterate, phonemize, tokensToHangul };
-
-/* ───────────── 13. PRIVACY POLICY & GUARDIAN CONSENT ───────────── */
-(function () {
-  const dlg = document.getElementById('privacyDlg');
-  if (dlg) {
-    document.querySelectorAll('[data-privacy]').forEach(b => b.addEventListener('click', e => {
-      e.preventDefault();
-      if (typeof dlg.showModal === 'function') dlg.showModal();
-      else dlg.setAttribute('open', '');
-    }));
-    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  }
-
-  const chips = document.getElementById('ageChips');
-  const wrap = document.getElementById('guardianConsent');
-  const tick = document.getElementById('guardianCheck');
-  if (!chips || !wrap) return;
-
-  const isChild = () => {
-    const on = chips.querySelector('.chip.is-active');
-    return !!on && on.dataset.age === 'child';
-  };
-  const sync = () => {
-    const child = isChild();
-    wrap.hidden = !child;
-    if (!child && tick) tick.checked = false;
-  };
-  /* setAge() 가 먼저 상태를 바꾸고, 이벤트가 올라온 뒤에 맞춘다. */
-  chips.addEventListener('click', () => setTimeout(sync, 0));
-  document.addEventListener('DOMContentLoaded', sync);
-  sync();
-
-  /* 아이 초상화는 보호자 확인 없이는 주문 검토로 넘어가지 않는다. */
-  const review = document.getElementById('reviewBtn');
-  const mbar = document.getElementById('mbarBtn');
-  const guard = e => {
-    if (state.tab === 'portrait' && state.age === 'child' && tick && !tick.checked) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      sync();
-      wrap.scrollIntoView({block: 'center', behavior: 'smooth'});
-      wrap.classList.add('is-alert');
-      setTimeout(() => wrap.classList.remove('is-alert'), 1600);
-      toast('Please confirm you are the parent or guardian before continuing.');
-    }
-  };
-  [review, mbar].forEach(b => { if (b) b.addEventListener('click', guard, true); });
-})();
+window.SS = { transliterate, computeSaju, state };
