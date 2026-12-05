@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOO &amp; SEAL — Joseon portraits and your name in Hangul (preview v2)</title>
+<meta name="description" content="Design preview v2 of the SOO &amp; SEAL homepage. Two ways to see yourself in Korean art: a Joseon portrait from your photo, or your name in Hangul calligraphy.">
+<meta property="og:title" content="SOO &amp; SEAL — Portrait or name, in Korean art">
+<meta property="og:image" content="assets/art/art-02-queen.webp">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#18203a;--muted:#5b6275;--line:#e3e5ea;--soft:#f5f6f8;--seal:#b8302a;--bg:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font:17px/1.65 "Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Noto Serif KR",Georgia,serif;font-weight:700;line-height:1.25;margin:0}
+h1{font-size:clamp(30px,5.5vw,48px)}
+h2{font-size:clamp(26px,4vw,34px);margin-bottom:8px}
+p{margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.lead{color:var(--muted);max-width:56ch}
+.btn{display:inline-block;padding:14px 24px;border-radius:8px;font-weight:500;text-decoration:none;border:1.5px solid var(--ink);min-height:48px}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{opacity:.88}
+:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.notice{background:var(--soft);font-size:14px;text-align:center;padding:8px 20px;color:var(--muted)}
+.notice b{color:var(--seal);font-weight:500}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-family:"Noto Serif KR",serif;font-weight:700;font-size:19px;text-decoration:none;letter-spacing:.02em;white-space:nowrap}
+.logo i{display:inline-block;width:10px;height:10px;background:var(--seal);margin-right:8px}
+nav{display:flex;gap:6px}
+nav a{padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:500;font-size:16px}
+nav a:hover{background:var(--soft)}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+.js .view{display:none}
+.js .view.on{display:block}
+.hero{padding:40px 0 48px;text-align:center}
+.hero .lead{margin:14px auto 0;font-size:18px}
+.pick{display:grid;gap:16px;margin-top:32px;text-align:left}
+.tile{display:block;text-decoration:none;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--bg)}
+.tile:hover{border-color:var(--seal)}
+.tile img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:center 22%;background:var(--soft)}
+.tile div{padding:18px 20px 22px}
+.tile h2{font-size:24px;margin:0 0 4px}
+.tile p{color:var(--muted)}
+.tile b{display:block;margin-top:10px;font-weight:500}
+h3{font-size:22px;margin:40px 0 6px}
+.opts{display:grid;gap:12px;margin-top:16px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 18px;border:1.5px solid var(--line);border-radius:12px;text-decoration:none;background:var(--bg)}
+.opt:hover{border-color:var(--seal)}
+.opt b{display:block;font-weight:500;font-size:18px}
+.opt small{font-size:13px;font-weight:500;color:var(--seal);margin-left:6px}
+.opt span{display:block;color:var(--muted);font-size:15px;line-height:1.5}
+.opt p{text-align:right;white-space:nowrap}
+.opt em{display:block;font-style:normal;font-family:"Noto Serif KR",serif;font-weight:700;font-size:22px}
+.opt u{text-decoration:none;color:var(--seal);font-weight:500;font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{font:inherit;font-size:15px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.strip-wrap{position:relative;margin-top:16px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}
+.sty{flex:0 0 150px;scroll-snap-align:start;border:2px solid transparent;border-radius:12px;background:none;padding:0 0 8px;cursor:pointer;font:inherit;color:inherit;text-align:center}
+.sty[hidden],.sty.miss{display:none}
+.sty img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;border-radius:10px;background:var(--soft)}
+.sty span{display:block;margin-top:8px;font-size:15px;font-weight:500}
+.sty[aria-pressed="true"]{border-color:var(--seal)}
+.arr{display:none;position:absolute;top:38%;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;z-index:2}
+.arr[data-dir="-1"]{left:-12px}.arr[data-dir="1"]{right:-12px}
+.picked{margin-top:4px;font-size:15px;color:var(--muted)}
+.picked b{color:var(--ink)}
+@font-face{font-family:"K-Brush";src:url(assets/fonts/k-brush.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"K-Black";src:url(assets/fonts/k-black.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"K-Myeongjo";src:url(assets/fonts/k-myeongjo.woff2) format("woff2");font-display:swap}
+:root{--kbrush:"K-Brush","Noto Serif KR",serif;--kblack:"K-Black","Noto Sans KR",sans-serif;--kmyeongjo:"K-Myeongjo","Noto Serif KR",serif}
+.poster{position:relative;aspect-ratio:4/5;width:100%;max-width:300px;margin:22px auto 8px;border-radius:6px;background:#f3e6c6 center/cover no-repeat;box-shadow:0 8px 28px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#1b1b1b;transition:color .2s}
+.poster[data-tone="dark"]{color:#f0d890}
+.poster small{font-family:"Noto Serif KR",serif;letter-spacing:.24em;font-size:13px;opacity:.75;text-transform:uppercase}
+.poster strong{font-size:60px;line-height:1.15;font-weight:400;font-family:var(--kbrush)}
+.poster .seal{position:absolute;right:12%;bottom:10%;width:46px;height:46px;display:block}
+.poster .seal img,.sealdemo img,.poster .seal svg,.sealdemo svg{display:block;width:100%;height:100%;object-fit:contain}
+.poster[data-tone="dark"] .seal img,.poster[data-tone="dark"] .seal svg{filter:brightness(1.4) saturate(1.1)}
+.sealdemo{display:block;width:48px;height:48px;margin:0 auto 4px}
+.seals{grid-template-columns:repeat(3,1fr)!important}
+.fonts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px;max-width:520px}
+.fnt{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 8px;cursor:pointer;display:grid;gap:2px;text-align:center}
+.fnt span{font-size:30px;line-height:1.2}
+.fnt em{font-style:normal;font-size:14px;color:var(--muted)}
+.fnt[aria-pressed="true"]{border-color:var(--seal)}
+.exs{gap:14px}
+.ex{flex:0 0 240px;margin:0;scroll-snap-align:start}
+.ex img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.14);background:var(--soft)}
+.ex figcaption{margin-top:8px;font-size:15px;color:var(--muted);text-align:center}
+.alt-bg{background:var(--soft)}
+.steps{display:grid;gap:18px;margin-top:24px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding-left:54px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--seal);color:#fff;display:grid;place-items:center;font-weight:500}
+.steps b{display:block;font-weight:500}
+.steps span{color:var(--muted)}
+.price{list-style:none;margin:24px 0;padding:0;max-width:440px}
+.price li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.price li span:last-child{font-weight:500;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
+.grid.wide{grid-template-columns:1fr}
+.grid figure{margin:0}
+.grid img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;background:var(--soft)}
+.grid.wide img{aspect-ratio:3/2}
+.grid figcaption{font-size:15px;color:var(--muted);margin-top:6px}
+.how{border-left:4px solid var(--seal);padding:4px 0 4px 20px;margin-top:20px;max-width:62ch}
+.how p+p{margin-top:10px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin-top:10px;color:var(--muted);max-width:62ch}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(min-width:760px){
+.ex{flex-basis:280px}
+.fonts{grid-template-columns:repeat(4,1fr);max-width:none}
+.seals{grid-template-columns:repeat(6,1fr)!important}
+.pick{grid-template-columns:1fr 1fr}
+.steps{grid-template-columns:repeat(3,1fr)}
+.grid{grid-template-columns:repeat(4,1fr)}
+.sty{flex-basis:180px}.arr{display:block}
+.opts{grid-template-columns:repeat(3,1fr)}
+.opt{flex-direction:column;align-items:stretch;justify-content:space-between;gap:14px}
+.opt p{text-align:left;display:flex;justify-content:space-between;align-items:baseline}
+.grid.wide{grid-template-columns:1fr 1fr}
+section{padding:76px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>document.documentElement.className="js"</script>
+</head>
+<body>
+<div class="notice"><b>Preview v2</b> · Ordering opens soon. You can try the studio now. Nothing is charged.</div>
+<header>
+<div class="wrap">
+<a class="logo" href="#portrait"><i></i>SOO &amp; SEAL</a>
+<nav aria-label="Main">
+<a href="#portrait">Portrait</a>
+<a href="#name">Name</a>
+<a href="#faq">FAQ</a>
+</nav>
+</div>
+</header>
+
+<main id="top">
+<section class="view" id="portrait">
+<div class="wrap">
+<h2>Portrait</h2>
+<p class="lead">Turn one photo into a Joseon portrait. You approve the proof before anything is printed.</p>
+<ol class="steps">
+<li><b>Upload a photo</b><span>A clear, front-facing photo in daylight.</span></li>
+<li><b>Choose a character</b><span>King, queen, modern hanbok, couples, families, pets, and a separate set for children.</span></li>
+<li><b>Approve your proof</b><span>Two rounds of changes are included.</span></li>
+</ol>
+<h3>Choose a character</h3>
+<p class="lead">Swipe sideways to see them all, then tap one. Twelve portraits: eight grown-up, four for children.</p>
+<div class="chips" role="group" aria-label="Filter styles"><button type="button" class="chip" data-f="all" aria-pressed="true">All</button><button type="button" class="chip" data-f="classic" aria-pressed="false">Classic</button><button type="button" class="chip" data-f="modern" aria-pressed="false">Modern</button><button type="button" class="chip" data-f="couple" aria-pressed="false">Couple &amp; family</button><button type="button" class="chip" data-f="dog" aria-pressed="false">Dogs</button><button type="button" class="chip" data-f="cat" aria-pressed="false">Cats</button><button type="button" class="chip" data-f="girl" aria-pressed="false">Girls</button><button type="button" class="chip" data-f="boy" aria-pressed="false">Boys</button></div>
+<div class="strip-wrap"><button type="button" class="arr" data-dir="-1" aria-label="Scroll left">‹</button><div class="strip" data-tab="portrait" data-key="style" tabindex="0" role="group" aria-label="Choose a character">
+<button type="button" class="sty" data-q="age=adult&amp;char=king" data-cat="classic" aria-pressed="false"><img src="assets/thumbs/art-01-king.webp" alt="King portrait" width="480" height="720" onerror="this.closest('.sty').classList.add('miss')"><span>King</span></button>
+<button type="button" class="sty" data-q="age=adult&amp;char=queen" data-cat="classic" aria-pressed="false"><img src="assets/thumbs/art-02-queen.webp" alt="Queen portrait" width="480" height="720" onerror="this.closest('.sty').classList.add('miss')"><span>Queen</span></button>
+<button type="button" class="sty" data-q="age=adult&amp;char=noble-lady" data-cat="classic" aria-pressed="false"><img src="assets/thumbs/art-06-noble-lady.webp" alt="Noble lady portrait" width="480" height="720" onerror="this.closest('.sty').classList.add('miss')"><span>Noble lady</span></button>
+<button type="button" class="sty" data-q="age=adult&amp;char=headset" data-cat="modern" aria-pressed="false"><img src="assets/thumbs/art-14-headset.webp" alt="Modern hanbok portrait" width="480" height="720" onerror="this.closest('.sty').classList.add('miss')"><span>Modern hanbok</span></button>
+<button type="button" class="sty" data-q="age=adult&amp;char=royal-couple" data-cat="couple" aria-pressed="false"><img src="assets/thumbs/art-21-royal-couple.webp" alt="Royal couple portrait" width="480" height="720" onerror="this.closest('.sty').classList.add('miss')"><span>Royal couple</span></button>
+<button type="button" class="sty" data-q="age=adult&amp;char=royal-family" data-cat="couple" aria-pressed="false"><img src="assets/thumbs/art-22-royal-family.webp" alt="Royal family portrait" width="480" height="720" onerror="this.closest('.sty').classList.add('miss')"><span>Royal family</span></button>
+<button type="button" class="sty" data-q="age=adult&amp;char=pet-dog" data-cat="dog" aria-pressed="false"><img src="assets/thumbs/art-23-pet-dog.webp" alt="Royal pup portrait" width="480" height="720" onerror="this.closest('.sty').classList.add('miss')"><span>Royal pup</span></button>
+<button type="button" class="sty" data-q="age=adult&amp;char=pet-cat" data-cat="cat" aria-pressed="false"><img src="assets/thumbs/art-24-pet-cat.webp" alt="Noble cat portrait" width="480" height="720" onerror="this.closest('.sty').classList.add('miss')"><span>Noble cat</span></button>
+<button type="button" class="sty" data-q="age=child&amp;char=queen" data-cat="girl" aria-pressed="false"><img src="assets/thumbs/art-child-princess.webp" alt="Royal princess portrait" width="480" height="720" onerror="this.closest('.sty').classList.add('miss')"><span>Royal princess</span></button>
+<button type="button" class="sty" data-q="age=child&amp;char=king" data-cat="boy" aria-pressed="false"><img src="assets/thumbs/art-child-prince.webp" alt="Crown prince portrait" width="480" height="720" onerror="this.closest('.sty').classList.add('miss')"><span>Crown prince</span></button>
+<button type="button" class="sty" data-q="age=child&amp;char=scholar" data-cat="classic boy" aria-pressed="false"><img src="assets/thumbs/art-child-scholar.webp" alt="Young scholar portrait" width="480" height="720" onerror="this.closest('.sty').classList.add('miss')"><span>Young scholar</span></button>
+<button type="button" class="sty" data-q="age=child&amp;char=headset" data-cat="modern boy" aria-pressed="false"><img src="assets/thumbs/art-child-modern.webp" alt="Modern kid portrait" width="480" height="720" onerror="this.closest('.sty').classList.add('miss')"><span>Modern kid</span></button>
+</div><button type="button" class="arr" data-dir="1" aria-label="Scroll right">›</button></div>
+<p class="picked" data-for="portrait" aria-live="polite">No character picked yet. You can also choose in the studio.</p>
+<h3>Choose your option</h3>
+<p class="lead">Pick a format. Next, you upload your photo and see a live preview. Nothing is charged until you approve.</p>
+<div class="opts" data-tab="portrait">
+<a class="opt" href="index.html?tab=portrait&amp;pkg=digital#studio"><div><b>Digital portrait</b><span>300 dpi print-ready file, 4:5 and 2:3 crops</span></div><p><em>$49</em><u>Choose</u></p></a>
+<a class="opt" href="index.html?tab=portrait&amp;pkg=framed11#studio"><div><b>11 × 14 framed <small>Most gifted</small></b><span>Walnut frame, gold slip, cream mat, ready to hang</span></div><p><em>$89</em><u>Choose</u></p></a>
+<a class="opt" href="index.html?tab=portrait&amp;pkg=museum18#studio"><div><b>18 × 24 museum frame</b><span>Black oak gallery frame, wide mat, museum glazing</span></div><p><em>$109</em><u>Choose</u></p></a>
+</div>
+</div>
+</section>
+
+<section class="view" id="name">
+<div class="wrap">
+<h2>Name</h2>
+<p class="lead">This is an example. Pick a font and a background below and watch it change. You type your own name in the studio.</p>
+<div class="poster" id="poster" data-tone="light"><small>Sophia</small><strong id="pname">소피아</strong><i class="seal" id="pseal"></i></div>
+<h3>Choose a font</h3>
+<div class="fonts" data-tab="calligraphy" data-key="script" role="group" aria-label="Choose a font"><button type="button" class="fnt" data-q="script=brush" data-n="Brush" data-font="var(--kbrush)" aria-pressed="false"><span style="font-family:var(--kbrush)">소피아</span><em>Brush</em></button><button type="button" class="fnt" data-q="script=modern" data-n="Modern" data-font="var(--kblack)" aria-pressed="false"><span style="font-family:var(--kblack)">소피아</span><em>Modern</em></button><button type="button" class="fnt" data-q="script=serif" data-n="Serif" data-font="&quot;Noto Serif KR&quot;,serif" aria-pressed="false"><span style="font-family:&quot;Noto Serif KR&quot;,serif">소피아</span><em>Serif</em></button><button type="button" class="fnt" data-q="script=classic" data-n="Classic" data-font="var(--kmyeongjo)" aria-pressed="false"><span style="font-family:var(--kmyeongjo)">소피아</span><em>Classic</em></button></div>
+<h3>Choose a seal</h3>
+<div class="fonts seals" data-tab="calligraphy" data-key="seal" role="group" aria-label="Choose a seal"><button type="button" class="fnt sealopt" data-q="seal=dragon" data-n="Royal Crest" data-seal="dragon" aria-pressed="false"><span class="sealdemo"></span><em>Royal Crest</em></button><button type="button" class="fnt sealopt" data-q="seal=lotus" data-n="Lotus" data-seal="lotus" aria-pressed="false"><span class="sealdemo"></span><em>Lotus</em></button><button type="button" class="fnt sealopt" data-q="seal=plum" data-n="Plum Blossom" data-seal="plum" aria-pressed="false"><span class="sealdemo"></span><em>Plum Blossom</em></button><button type="button" class="fnt sealopt" data-q="seal=taeguk" data-n="Taeguk" data-seal="taeguk" aria-pressed="false"><span class="sealdemo"></span><em>Taeguk</em></button><button type="button" class="fnt sealopt" data-q="seal=crane" data-n="Crane" data-seal="crane" aria-pressed="false"><span class="sealdemo"></span><em>Crane</em></button><button type="button" class="fnt sealopt" data-q="seal=cloud" data-n="Cloud Scroll" data-seal="cloud" aria-pressed="false"><span class="sealdemo"></span><em>Cloud Scroll</em></button></div>
+<h3>Choose a background</h3>
+<p class="lead">Swipe sideways, then tap one. The example above changes.</p>
+<div class="strip-wrap"><button type="button" class="arr" data-dir="-1" aria-label="Scroll left">‹</button><div class="strip" data-tab="calligraphy" data-key="bg" tabindex="0" role="group" aria-label="Choose a background">
+<button type="button" class="sty" data-q="bg=moonsumuk" data-cat="" aria-pressed="false"><img src="assets/bg/bg-moon-sumuk.webp" alt="Moon and sumuk mountains ground" width="480" height="720"><span>Moon &amp; sumuk</span></button>
+<button type="button" class="sty" data-q="bg=hanji" data-cat="" aria-pressed="false"><img src="assets/bg/bg-hanji.webp" alt="Hanji paper ground" width="480" height="720"><span>Hanji paper</span></button>
+<button type="button" class="sty" data-q="bg=plum" data-cat="" aria-pressed="false"><img src="assets/bg/bg-plum.webp" alt="Ink plum ground" width="480" height="720"><span>Ink plum</span></button>
+<button type="button" class="sty" data-q="bg=moonjar" data-cat="" aria-pressed="false"><img src="assets/bg/bg-moonjar.webp" alt="Moon jar ground" width="480" height="720"><span>Moon jar</span></button>
+<button type="button" class="sty" data-q="bg=palace" data-cat="" aria-pressed="false"><img src="assets/bg/bg-palace.webp" alt="Palace ground" width="480" height="720"><span>Palace</span></button>
+<button type="button" class="sty" data-q="bg=navy" data-tone="dark" data-cat="" aria-pressed="false"><img src="assets/bg/bg-navy.webp" alt="Navy and gold ground" width="480" height="720"><span>Navy &amp; gold</span></button>
+<button type="button" class="sty" data-q="bg=pine" data-cat="" aria-pressed="false"><img src="assets/bg/bg-pine.webp" alt="Pine and crane ground" width="480" height="720"><span>Pine &amp; crane</span></button>
+<button type="button" class="sty" data-q="bg=bamboo" data-cat="" aria-pressed="false"><img src="assets/bg/bg-bamboo.webp" alt="Bamboo ground" width="480" height="720"><span>Bamboo</span></button>
+<button type="button" class="sty" data-q="bg=moon" data-cat="" aria-pressed="false"><img src="assets/bg/bg-moon.webp" alt="Moonlight ground" width="480" height="720"><span>Moonlight</span></button>
+</div><button type="button" class="arr" data-dir="1" aria-label="Scroll right">›</button></div>
+<p class="picked" data-for="calligraphy" aria-live="polite">No style picked yet. You can also choose in the studio.</p>
+<h3>Choose your option</h3>
+<p class="lead">Pick a format. Next, you type your name and see a live preview. Nothing is charged until you approve.</p>
+<div class="opts" data-tab="calligraphy">
+<a class="opt" href="index.html?tab=calligraphy&amp;pkg=digital#studio"><div><b>Digital pack</b><span>PNG and SVG, tattoo stencil and a practice sheet</span></div><p><em>$9.9</em><u>Choose</u></p></a>
+<a class="opt" href="index.html?tab=calligraphy&amp;pkg=poster#studio"><div><b>Art print</b><span>Fine-art matte paper, 12 × 16 in, rolled in a tube</span></div><p><em>$24</em><u>Choose</u></p></a>
+<a class="opt" href="index.html?tab=calligraphy&amp;pkg=framed#studio"><div><b>11 × 14 framed</b><span>Walnut frame, cream mat, ready to hang</span></div><p><em>$69</em><u>Choose</u></p></a>
+</div>
+<h3>Finished examples</h3>
+<p class="lead">Print mockups with the name Sophia. Swipe sideways.</p>
+<div class="strip-wrap"><button type="button" class="arr" data-dir="-1" aria-label="Scroll left">‹</button><div class="strip exs" tabindex="0" role="group" aria-label="Finished examples">
+<figure class="ex"><img src="assets/img/example-hanji.webp" alt="Example: the name Sophia brushed in Hangul on hanji paper, in a black frame with a cream mat" width="1200" height="800" loading="lazy"><figcaption>Hanji · brush</figcaption></figure>
+<figure class="ex"><img src="assets/img/example-plum.webp" alt="Example: the name Sophia in Hangul under an ink plum branch, black frame" width="1200" height="800" loading="lazy"><figcaption>Ink plum</figcaption></figure>
+<figure class="ex"><img src="assets/img/example-moonjar.webp" alt="Example: the name Sophia in Hangul beside a moon jar on hanji, walnut frame" width="1200" height="960" loading="lazy"><figcaption>Moon jar</figcaption></figure>
+<figure class="ex"><img src="assets/img/example-palace.webp" alt="Example: the name Sophia in Hangul with a Joseon palace painted below, walnut frame" width="1200" height="800" loading="lazy"><figcaption>Palace</figcaption></figure>
+<figure class="ex"><img src="assets/img/example-navy.webp" alt="Example: the name Sophia in white Hangul on navy with a gold frame, gift inscription" width="1200" height="960" loading="lazy"><figcaption>Navy &amp; gold</figcaption></figure>
+<figure class="ex"><img src="assets/img/example-gift-card.webp" alt="Example: a digital gift card with Sophia in Hangul on navy" width="1200" height="750" loading="lazy"><figcaption>Gift card</figcaption></figure>
+</div><button type="button" class="arr" data-dir="1" aria-label="Scroll right">›</button></div>
+</div>
+</section>
+
+<section class="view" id="faq">
+<div class="wrap">
+<h2>FAQ</h2>
+<details><summary>How is my artwork made?</summary><p>Portraits are generated with AI from your photo and the character you choose. They are not hand-painted. Prints and frames are produced by our printing partner and shipped to you with tracking.</p></details>
+<details><summary>Will the portrait look like me?</summary><p>The face and hair come from your photo, so a sharp, front-facing photo works best. You can ask for changes on your proof before anything is printed.</p></details>
+<details><summary>How long does it take?</summary><p>Your digital proof arrives within 48 hours of your order. Prints and frames are made after you approve, then shipped with tracking. Delivery time depends on your country.</p></details>
+<details><summary>What happens to my photo?</summary><p>Your photo is used only to make your artwork. For children, please upload only with a parent or guardian's consent. To delete your photo, email hello@sooandseal.com.</p></details>
+<details><summary>Can I get a refund?</summary><p>Each piece is made just for you, so orders are final once you approve the proof. If a print arrives damaged, we remake it.</p></details>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 SOO &amp; SEAL</span>
+<a href="mailto:hello@sooandseal.com">hello@sooandseal.com</a>
+</div>
+</footer>
+<script>
+(function(){var v=["portrait","name","faq"];
+function show(){var h=location.hash.slice(1);if(v.indexOf(h)<0)h="portrait";
+v.forEach(function(n){document.getElementById(n).classList.toggle("on",n===h);
+var a=document.querySelector('nav a[href="#'+n+'"]');if(n===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+window.scrollTo(0,0);}
+window.addEventListener("hashchange",show);show();})();
+</script>
+<script>
+(function(){
+/* ── 낙관 6종 — 라이브 스튜디오(app.js)와 같은 인라인 SVG 문양 ── */
+var INK="#9E2B22",PAPER="#FBF5EC";
+var MOTIF={
+taeguk:function(c,bg){return '<circle cx="50" cy="50" r="31" fill="'+c+'"/>'+
+'<path d="M50 19A31 31 0 0 1 50 81Z" fill="'+bg+'"/>'+
+'<circle cx="50" cy="65.5" r="15.5" fill="'+bg+'"/>'+
+'<circle cx="50" cy="34.5" r="15.5" fill="'+c+'"/>'+
+'<circle cx="50" cy="34.5" r="5.4" fill="'+bg+'"/>'+
+'<circle cx="50" cy="65.5" r="5.4" fill="'+c+'"/>';},
+lotus:function(c){return '<g fill="none" stroke="'+c+'" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">'+
+'<path d="M50 82C45 68 45 45 50 22c5 23 5 46 0 60z"/>'+
+'<path d="M50 82C43 75 33 62 30 45 41 53 47 67 50 82z"/>'+
+'<path d="M50 82c7-7 17-20 20-37C59 53 53 67 50 82z"/>'+
+'<path d="M31 86c8 4.4 30 4.4 38 0"/>'+
+'</g>';},
+plum:function(c){var petals=[[50,30.5],[67.6,43.3],[60.9,64],[39.1,64],[32.4,43.3]];
+var st=[0,72,144,216,288].map(function(a){var t=a*Math.PI/180;
+var x1=50+Math.cos(t)*4.6,y1=49+Math.sin(t)*4.6,x2=50+Math.cos(t)*8.4,y2=49+Math.sin(t)*8.4;
+return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+c+'" stroke-width="2.2" stroke-linecap="round"/>';}).join("");
+return '<g fill="'+c+'">'+petals.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9.8"/>';}).join("")+'</g>'+
+'<circle cx="50" cy="49" r="3.4" fill="'+c+'"/>'+st;},
+crane:function(c){return '<g fill="'+c+'">'+
+'<ellipse cx="60" cy="62" rx="16.5" ry="10.5" transform="rotate(-8 60 62)"/>'+
+'<circle cx="30.5" cy="26" r="4.9"/>'+
+'<path d="M25.6 24.6 13 21.4l12.6 8z"/>'+
+'</g>'+
+'<path d="M47 58C40 50 34.6 40 31 29" fill="none" stroke="'+c+'" stroke-width="5.6" stroke-linecap="round"/>'+
+'<g fill="none" stroke="'+c+'" stroke-width="2.6" stroke-linecap="round">'+
+'<path d="M56 71 54 84"/><path d="M64 71 65 84"/>'+
+'<path d="M75 58c6-2 11-7 13-13"/>'+
+'</g>';},
+cloud:function(c){return '<g fill="none" stroke="'+c+'" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round">'+
+'<path d="M22 64c0-10 10-16 19-11 2-10 17-13 22-3 10-4 18 4 16 14"/>'+
+'<path d="M22 64h56"/>'+
+'<path d="M33 64c0-6 8-6 8 0"/><path d="M57 64c0-6 8-6 8 0"/>'+
+'</g>';},
+dragon:function(c){return '<g fill="none" stroke="'+c+'" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round">'+
+'<path d="M34 41c0-8 7-14 16-14s16 6 16 14c0 6-3 10-8 13l-8 9.5-8-9.5c-5-3-8-7-8-13z"/>'+
+'<path d="M38 31c-4-3-6.5-8-6.5-14M62 31c4-3 6.5-8 6.5-14"/>'+
+'<path d="M46 52h8"/>'+
+'<path d="M32 48c-6 3-9 9-9 16M68 48c6 3 9 9 9 16"/>'+
+'</g>'+
+'<ellipse cx="43" cy="41" rx="3.6" ry="2.6" fill="'+c+'"/>'+
+'<ellipse cx="57" cy="41" rx="3.6" ry="2.6" fill="'+c+'"/>';}
+};
+function sealSVG(id){var art=MOTIF[id]||MOTIF.lotus;
+return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'+
+'<rect width="100" height="100" fill="'+INK+'"/>'+art(PAPER,INK)+'</svg>';}
+document.querySelectorAll(".sealopt").forEach(function(b){b.querySelector(".sealdemo").innerHTML=sealSVG(b.dataset.seal)});
+document.querySelectorAll(".opts a.opt").forEach(function(a){a.dataset.h=a.getAttribute("href").split("#")[0]});
+var sel={portrait:{},calligraphy:{}},nm={portrait:{},calligraphy:{}},poster=document.getElementById("poster");
+function upd(tab){var q=Object.keys(sel[tab]).map(function(k){return sel[tab][k]}).join("&");
+document.querySelectorAll('.opts[data-tab="'+tab+'"] a.opt').forEach(function(a){a.href=a.dataset.h+(q?"&"+q:"")+"#studio"});
+var n=Object.keys(nm[tab]).map(function(k){return nm[tab][k]}).join(" · "),p=document.querySelector('.picked[data-for="'+tab+'"]');
+if(p&&n)p.innerHTML="Selected: <b>"+n+"</b>. Choose a format below."}
+function pick(c){var g=c.closest("[data-key]");if(!g)return;var tab=g.dataset.tab,key=g.dataset.key;
+g.querySelectorAll(".sty,.fnt").forEach(function(x){x.setAttribute("aria-pressed",x===c?"true":"false")});
+sel[tab][key]=c.dataset.q;nm[tab][key]=c.dataset.n||c.querySelector("span").textContent;
+if(c.dataset.font&&poster)poster.querySelector("strong").style.fontFamily=c.dataset.font.replace(/&quot;/g,'"');
+if(key==="bg"&&poster){var im=c.querySelector("img");if(im)poster.style.backgroundImage='url("'+im.src+'")';poster.dataset.tone=c.dataset.tone||"light"}
+if(c.dataset.seal){var ps=document.getElementById("pseal");if(ps)ps.innerHTML=sealSVG(c.dataset.seal)}
+upd(tab)}
+document.addEventListener("click",function(e){var c=e.target.closest(".sty,.fnt");if(c)pick(c)});
+document.querySelectorAll(".arr").forEach(function(b){b.addEventListener("click",function(){var st=b.parentNode.querySelector(".strip");st.scrollBy({left:b.dataset.dir*st.clientWidth*.8,behavior:"smooth"})})});
+document.querySelectorAll(".chips").forEach(function(g){g.addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;
+g.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+var f=b.dataset.f,st=g.parentNode.querySelector(".strip");
+st.querySelectorAll(".sty").forEach(function(c){c.hidden=!(f==="all"||(" "+c.dataset.cat+" ").indexOf(" "+f+" ")>-1)});st.scrollLeft=0})});
+var d1=document.querySelector('.fnt[data-q="script=brush"]'),d2=document.querySelector('.sty[data-q="bg=hanji"]');
+var d3=document.querySelector('.sealopt[data-seal="lotus"]');
+if(d1)pick(d1);if(d2)pick(d2);if(d3)pick(d3);
+})();
+</script>
+</body>
+</html>
