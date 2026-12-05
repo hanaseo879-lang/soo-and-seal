@@ -177,12 +177,12 @@ const PORTRAIT_BGS = [
 /* 형식 4종 — 초상화와 이름 모두 같은 구성·가격을 쓴다. */
 const FORMATS = [
   { id:'digital',  name:'Digital 300 dpi',      price:39, desc:'300 dpi print-ready file, 4:5 and 2:3 crops', tag:'',
-    delivery:'High-resolution files by email within 48 hours of your approval.', ship:'Digital delivery · included' },
+    delivery:'High-resolution files by email within 3–5 business days.', ship:'Digital delivery · included' },
   { id:'print8',   name:'8 × 10 fine art print', price:59, desc:'Archival matte museum paper, unframed, free worldwide shipping', tag:'',
     delivery:'Printed on archival matte paper in 3–5 business days, then free tracked shipping (5–10 days worldwide).', ship:'Free worldwide shipping' },
-  { id:'framed8',  name:'8 × 10 framed',         price:79, desc:'Walnut or black solid wood frame, ready to hang, free proof & shipping', tag:'',
+  { id:'framed8',  name:'8 × 10 framed',         price:79, desc:'Walnut or black solid wood frame, ready to hang, free worldwide shipping', tag:'',
     delivery:'Printed, framed and checked in 3–5 business days, then free tracked shipping (5–10 days worldwide).', ship:'Free worldwide shipping' },
-  { id:'framed11', name:'11 × 14 framed',        price:99, desc:'Walnut or black gallery frame, ready to hang, free proof & shipping', tag:'Most gifted',
+  { id:'framed11', name:'11 × 14 framed',        price:99, desc:'Walnut or black gallery frame, ready to hang, free worldwide shipping', tag:'Most gifted',
     delivery:'Printed, framed and checked in 3–5 business days, then free tracked shipping (5–10 days worldwide).', ship:'Free worldwide shipping' },
   { id:'case',     name:'iPhone Tough Case',     price:49, desc:'Dual-layer glossy/matte protective case · Select your iPhone model below', tag:'',
     delivery:'Printed and sealed in 3–5 business days, then free tracked shipping (5–10 days worldwide).', ship:'Free worldwide shipping' }
@@ -198,8 +198,8 @@ const PLACEMENTS = {
 const AGE_LABEL = { adult:'Adult', youth:'Youth · Teen', child:'Child · Baby' };
 const STAGES = [
   { id:'paid',       en:'Order received',    ko:'결제 접수',        note:'Your order is in and in our queue.' },
-  { id:'proof',      en:'Proof in progress', ko:'시안 제작·검수 중', note:'We are making the first proof and checking it.' },
-  { id:'production', en:'In production',     ko:'Printful 제작 중',  note:'Approved — printing and framing with our partner.' },
+  { id:'proof',      en:'In the atelier',        ko:'시안 제작·검수 중', note:'We are finishing your artwork and checking it before printing.' },
+  { id:'production', en:'In production',     ko:'Printful 제작 중',  note:'Quality checked — printing and framing with our partner.' },
   { id:'shipped',    en:'On the way',        ko:'배송 중',          note:'Packed and handed to the carrier.' },
   { id:'delivered',  en:'Delivered',         ko:'배송 완료',        note:'Delivered to the address on your order.' }
 ];
@@ -841,7 +841,7 @@ function renderStage() {
           : 'The final painting follows the face, hair and build in your photograph.';
       el.previewNote.innerHTML = `${photoNote}<br>${ageNote}`;
     } else {
-      el.previewNote.innerHTML = '<b>Brushed by hand.</b> The proof shows the composition; the final piece is painted on ' +
+      el.previewNote.innerHTML = '<b>Brushed by hand.</b> The preview shows the composition; the final piece is painted on ' +
         (state.bg === 'navy' ? 'navy stock with gold leaf' : 'hanji paper') + ' and sealed in cinnabar.';
     }
   }
@@ -917,7 +917,7 @@ function renderSummary() {
   el.summaryList.innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   el.modalTotal.textContent = money(pkg.price);
   let delivery = state.tab === 'portrait' && !state.photo
-    ? 'Add your photo in step 01 to start the commission. Digital proofs take 48 hours; framed pieces print in 3–5 days.'
+    ? 'Add your photo in step 01 to start the commission. Each piece is hand-finished and printed in 3–5 business days.'
     : pkg.delivery;
   if (state.giftTo.on) {
     const g = state.giftTo, who = g.name || 'your recipient', digital = pkg.id === 'digital';
