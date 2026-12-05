@@ -188,7 +188,7 @@ const FORMATS = [
     delivery:'Printed and sealed in 3–5 business days, then free tracked shipping (5–10 days worldwide).', ship:'Free worldwide shipping' }
 ];
 const PACKAGES = { portrait: FORMATS, calligraphy: FORMATS };
-const CASE_MODELS = ['iPhone 16 Pro Max','iPhone 16 Pro','iPhone 16','iPhone 15 Pro Max','iPhone 15 Pro','iPhone 15'];
+const CASE_MODELS = ['iPhone 18 Pro Max','iPhone 18 Pro','iPhone 17 Pro Max','iPhone 17 Pro','iPhone 17 Air','iPhone 17','iPhone 16 Pro Max','iPhone 16 Pro','iPhone 16','iPhone 15 Pro Max','iPhone 15 Pro','iPhone 15'];
 
 const SIZES = [ { id:'sm', name:'Small', k:.8 }, { id:'md', name:'Medium', k:1 }, { id:'lg', name:'Large', k:1.3 } ];
 const PLACEMENTS = {
