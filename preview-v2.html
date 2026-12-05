@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOO &amp; SEAL — Joseon portraits and your name in Hangul (preview v2)</title>
-<meta name="description" content="Design preview v2 of the SOO &amp; SEAL homepage. Two ways to see yourself in Korean art: a Joseon portrait from your photo, or your name in Hangul calligraphy.">
+<meta name="description" content="Design preview v2 of the SOO &amp; SEAL homepage. A Joseon portrait from your photo, your name in Hangul calligraphy, and a saju reading of the moment you were born.">
 <meta property="og:title" content="SOO &amp; SEAL — Portrait or name, in Korean art">
 <meta property="og:image" content="assets/art/art-02-queen.webp">
 <meta name="robots" content="noindex">
@@ -148,6 +148,81 @@ nav{gap:2px}
 nav a{padding:6px 8px;font-size:14px}
 .poster strong{font-size:52px}
 }
+/* Saju */
+:root{--el-wood:#4e7a56;--el-fire:#b8302a;--el-earth:#a3813c;--el-metal:#79818f;--el-water:#33556f}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.sf{margin-top:26px;border:1.5px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:18px}
+.sf-fields{display:grid;gap:16px}
+.fld{display:grid;gap:7px;border:0;padding:0;margin:0;min-width:0}
+.fld>label,.fld>legend{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:0}
+.fld input[type=date],.fld select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:50px;width:100%;-webkit-appearance:none;appearance:none}
+.fld select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 23px,calc(100% - 14px) 23px;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:40px}
+.fld input[type=date]:focus,.fld select:focus{border-color:var(--ink);outline:none}
+.fld em{font-style:normal;font-size:13px;color:var(--muted);line-height:1.4}
+.segbtns{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.segbtns label{flex:1;display:flex;border-left:1px solid var(--line);cursor:pointer;position:relative}
+.segbtns label:first-child{border-left:0}
+.segbtns input{position:absolute;opacity:0;width:0;height:0}
+.segbtns span{flex:1;display:grid;place-items:center;text-align:center;font-size:14px;line-height:1.3;padding:8px 6px;min-height:48px}
+.segbtns input:checked+span{background:var(--ink);color:var(--bg)}
+.segbtns input:focus-visible+span{outline:3px solid var(--seal);outline-offset:-3px}
+.sf .btn{justify-self:start}
+.res{margin-top:36px;display:grid;gap:34px}
+.res h3{margin:0 0 4px;font-size:21px}
+.res .sub{font-size:14.5px;color:var(--muted);max-width:62ch}
+.meta{font-size:14px;color:var(--muted);margin:0}
+.pilots{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-top:16px}
+.pil{background:var(--bg);padding:16px 14px}
+.pil .cap{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ch b{font-family:"Noto Serif KR",serif;font-size:32px;line-height:1.05;font-weight:700;min-width:34px}
+.ch span{display:grid;font-size:13px;color:var(--muted);line-height:1.35}
+.ch em{font-style:normal;font-size:12px;font-weight:500}
+.pil small{display:block;margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.4}
+.pil.unknown .ch b{color:var(--line)}
+.els{display:grid;gap:12px;margin-top:18px;max-width:620px}
+.el{display:grid;grid-template-columns:58px 1fr 64px;align-items:center;gap:12px}
+.el>span:first-child{font-size:15px;font-weight:500}
+.el .track{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.el .track i{display:block;height:100%;border-radius:99px}
+.el .num{text-align:right;font-size:13px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+.tag i{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+.tag b{font-weight:500}
+.read{display:grid;gap:20px}
+.read .dm{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.read p{line-height:1.7}
+.read p+p{margin-top:10px}
+.recs{display:grid;gap:12px;margin-top:16px}
+.rec{position:relative;display:flex;align-items:center;gap:14px;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 40px 12px 12px;cursor:pointer;min-height:96px}
+.rec:hover,.rec:focus-visible{border-color:var(--seal)}
+.rec .thumb{flex:0 0 62px;width:62px;height:78px;border-radius:8px;overflow:hidden;background:var(--soft)}
+.rec .thumb img{width:100%;height:100%;object-fit:cover}
+.rec .rc{min-width:0}
+.rec small{display:block;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.rec b{display:block;font-weight:500;font-size:17px;margin-top:3px}
+.rec em{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:3px;line-height:1.45}
+.rec .go{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--seal);font-size:18px}
+.note{font-size:13px;color:var(--muted);margin-top:14px;max-width:62ch}
+.err{color:var(--seal);font-size:15px;font-weight:500}
+@media(min-width:760px){
+.sf{padding:22px 24px}
+.sf-fields{grid-template-columns:1fr 1fr 1.25fr}
+.pilots{grid-template-columns:repeat(4,1fr)}
+.pil{padding:20px 18px}
+.recs{grid-template-columns:repeat(3,1fr)}
+.read{grid-template-columns:1.02fr .98fr;gap:34px}
+.opts.duo{grid-template-columns:repeat(2,1fr)}
+.res{gap:40px}
+}
+@media(max-width:400px){
+header .wrap{gap:6px;padding:0 10px}
+.logo{font-size:14px}
+.logo i{width:7px;height:7px;margin-right:5px}
+nav a{padding:6px 5px;font-size:13px}
+.segbtns span{font-size:12.5px;padding:8px 3px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script>document.documentElement.className="js"</script>
@@ -160,6 +235,7 @@ nav a{padding:6px 8px;font-size:14px}
 <nav aria-label="Main">
 <a href="#portrait">Portrait</a>
 <a href="#name">Name</a>
+<a href="#saju">Saju</a>
 <a href="#faq">FAQ</a>
 </nav>
 </div>
@@ -203,7 +279,7 @@ nav a{padding:6px 8px;font-size:14px}
 <button type="button" class="sty" data-q="age=adult&amp;char=bike-scholar" data-cat="modern men" aria-pressed="false"><img src="assets/thumbs/art-30-bike-scholar.webp" alt="Scholar riding a bicycle" width="480" height="600" loading="lazy" onerror="this.closest('.sty').classList.add('miss')"><span>Bike scholar</span></button>
 <button type="button" class="sty" data-q="age=adult&amp;char=royal-couple" data-cat="couple" aria-pressed="false"><img src="assets/thumbs/art-21-royal-couple.webp" alt="Royal couple portrait" width="480" height="720" loading="lazy" onerror="this.closest('.sty').classList.add('miss')"><span>Royal couple</span></button>
 <button type="button" class="sty" data-q="age=adult&amp;char=royal-family" data-cat="couple" aria-pressed="false"><img src="assets/thumbs/art-22-royal-family.webp" alt="Royal family portrait" width="480" height="720" loading="lazy" onerror="this.closest('.sty').classList.add('miss')"><span>Royal family</span></button>
-<button type="button" class="sty" data-q="age=adult&amp;char=royal-siblings" data-cat="couple girl boy" aria-pressed="false"><img src="assets/thumbs/art-36-royal-siblings.webp" alt="Crown prince and princess together" width="480" height="600" loading="lazy" onerror="this.closest('.sty').classList.add('miss')"><span>Royal siblings</span></button>
+<button type="button" class="sty" data-q="age=adult&amp;char=royal-siblings" data-cat="couple" aria-pressed="false"><img src="assets/thumbs/art-36-royal-siblings.webp" alt="Crown prince and princess together" width="480" height="600" loading="lazy" onerror="this.closest('.sty').classList.add('miss')"><span>Royal siblings</span></button>
 <button type="button" class="sty" data-q="age=adult&amp;char=pet-dog" data-cat="dog" aria-pressed="false"><img src="assets/thumbs/art-23-pet-dog.webp" alt="Royal pup portrait" width="480" height="720" loading="lazy" onerror="this.closest('.sty').classList.add('miss')"><span>Royal pup</span></button>
 <button type="button" class="sty" data-q="age=adult&amp;char=pet-shiba" data-cat="dog" aria-pressed="false"><img src="assets/thumbs/art-41-scholar-shiba.webp" alt="Shiba inu in a scholar's robe with a fan" width="480" height="600" loading="lazy" onerror="this.closest('.sty').classList.add('miss')"><span>Scholar shiba</span></button>
 <button type="button" class="sty" data-q="age=adult&amp;char=pet-retriever" data-cat="dog" aria-pressed="false"><img src="assets/thumbs/art-27-golden-king.webp" alt="Golden retriever in royal dragon robes" width="480" height="600" loading="lazy" onerror="this.closest('.sty').classList.add('miss')"><span>Golden king</span></button>
@@ -275,6 +351,55 @@ nav a{padding:6px 8px;font-size:14px}
 </div>
 </section>
 
+<section class="view" id="saju">
+<div class="wrap">
+<p class="eyebrow">Korean astrology</p>
+<h2>Saju</h2>
+<p class="lead">Saju (사주) reads the four pillars of your birth — year, month, day and hour, two characters each. It is the Korean way of describing a temperament, and the oldest portrait we make.</p>
+
+<form class="sf" id="sajuForm" novalidate>
+<div class="sf-fields">
+<div class="fld">
+<label for="sbDate">Birth date</label>
+<input id="sbDate" type="date" value="1990-05-15" min="1920-01-01" max="2026-12-31" required>
+<em>Solar calendar, 1920–2026</em>
+</div>
+<div class="fld">
+<label for="sbTime">Birth time</label>
+<select id="sbTime">
+<option value="u">I don't know / Unknown</option>
+<option value="0">子 Zǐ · Rat, 23:00–01:00</option>
+<option value="1">丑 Chǒu · Ox, 01:00–03:00</option>
+<option value="2">寅 Yín · Tiger, 03:00–05:00</option>
+<option value="3">卯 Mǎo · Rabbit, 05:00–07:00</option>
+<option value="4">辰 Chén · Dragon, 07:00–09:00</option>
+<option value="5">巳 Sì · Snake, 09:00–11:00</option>
+<option value="6" selected>午 Wǔ · Horse, 11:00–13:00</option>
+<option value="7">未 Wèi · Goat, 13:00–15:00</option>
+<option value="8">申 Shēn · Monkey, 15:00–17:00</option>
+<option value="9">酉 Yǒu · Rooster, 17:00–19:00</option>
+<option value="10">戌 Xū · Dog, 19:00–21:00</option>
+<option value="11">亥 Hài · Pig, 21:00–23:00</option>
+</select>
+<em>Two hours to a pillar</em>
+</div>
+<fieldset class="fld">
+<legend>Gender</legend>
+<div class="segbtns">
+<label><input type="radio" name="sbGender" value="Female" checked><span>Female</span></label>
+<label><input type="radio" name="sbGender" value="Male"><span>Male</span></label>
+<label><input type="radio" name="sbGender" value="Prefer not to say"><span>Prefer not to say</span></label>
+</div>
+<em>For the portrait suggestion</em>
+</fieldset>
+</div>
+<button type="submit" class="btn main">Analyze my Saju</button>
+</form>
+
+<div class="res" id="sajuOut" aria-live="polite"></div>
+</div>
+</section>
+
 <section class="view" id="faq">
 <div class="wrap">
 <h2>FAQ</h2>
@@ -294,7 +419,7 @@ nav a{padding:6px 8px;font-size:14px}
 </div>
 </footer>
 <script>
-(function(){var v=["portrait","name","faq"];
+(function(){var v=["portrait","name","saju","faq"];
 function show(){var h=location.hash.slice(1);if(v.indexOf(h)<0)h="portrait";
 v.forEach(function(n){document.getElementById(n).classList.toggle("on",n===h);
 var a=document.querySelector('nav a[href="#'+n+'"]');if(n===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
@@ -326,6 +451,173 @@ st.querySelectorAll(".sty").forEach(function(c){c.hidden=!(f==="all"||(" "+c.dat
 var d1=document.querySelector('.fnt[data-q="script=brush"]'),d2=document.querySelector('.sty[data-q="bg=hanji"]');
 var d3=document.querySelector('.sealopt[data-seal="lotus"]');
 if(d1)pick(d1);if(d2)pick(d2);if(d3)pick(d3);
+})();
+</script>
+<script>
+/* Saju: four pillars and five elements, calculated in this browser from the birth date. */
+(function(){
+var STEMS=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'],
+SROM=['Jiǎ','Yǐ','Bǐng','Dīng','Wù','Jǐ','Gēng','Xīn','Rén','Guǐ'],
+SE=[0,0,1,1,2,2,3,3,4,4],
+BR=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'],
+BROM=['Zǐ','Chǒu','Yín','Mǎo','Chén','Sì','Wǔ','Wèi','Shēn','Yǒu','Xū','Hài'],
+BE=[4,2,0,0,2,1,1,2,3,3,2,4],
+EN=['Wood','Fire','Earth','Metal','Water'],
+EK=['wood','fire','earth','metal','water'],
+MO=['January','February','March','April','May','June','July','August','September','October','November','December'],
+DM=[
+'Yang Wood is the tall tree: one direction, no bending, and shade for whoever stands under it. You are built to begin things and to be the trunk other people lean on.',
+'Yin Wood is the vine and the grass: soft enough to move with the wind, stubborn enough to come back. You find the way around what will not open.',
+'Yang Fire is the sun: open, warm and impossible to miss. You light a room quickly and say the thing everyone else was thinking.',
+'Yin Fire is the candle and the hearth: small, steady, and warmer the closer someone stands. You read people in the dark and keep them company there.',
+'Yang Earth is the mountain: slow, composed and hard to move. People hand you weight without asking, and you carry it quietly, sometimes longer than you should.',
+'Yin Earth is garden soil: patient, detailed and quietly productive. You make things grow without needing to be seen doing it.',
+'Yang Metal is the blade: direct, decisive and clear about its edges. You cut through confusion faster than most and prefer a plain answer to a polite one.',
+'Yin Metal is the jewel: precise, refined and quick to notice quality. You have a sharp eye for what is well made, and a strong sense of your own worth.',
+'Yang Water is the river: wide, moving and hard to hold. You gather ideas and people as you go, and you need room to change course.',
+'Yin Water is rain and mist: quiet, intuitive and quietly penetrating. You take in what is not said and arrive at answers by a route you cannot always explain.'
+],
+REC=[
+{bg:['bg=bamboo','Bamboo','assets/bg/bg-bamboo.webp','Green ink and a growing thing'],seal:['seal=bamboo','Bamboo','assets/img/seal-bamboo.png','Cut in an upright wood stroke'],f:['age=adult&char=emerald-queen','Emerald queen','assets/thumbs/art-39-emerald-queen.webp','Green silk, a wood palette'],m:['age=adult&char=bamboo-scholar','Bamboo scholar','assets/thumbs/art-42-bamboo-scholar.webp','A scholar standing in bamboo'],n:['age=adult&char=bamboo-scholar','Bamboo scholar','assets/thumbs/art-42-bamboo-scholar.webp','A scholar standing in bamboo']},
+{bg:['bg=plum','Ink plum','assets/bg/bg-plum.webp','Blossom drawn in vermilion'],seal:['seal=dragon','Dragon','assets/img/seal-dragon.png','A dragon in seal red'],f:['age=adult&char=queen','Queen','assets/thumbs/art-02-queen.webp','Red silk and gold'],m:['age=adult&char=king','King','assets/thumbs/art-01-king.webp','A crimson dragon robe'],n:['age=adult&char=queen','Queen','assets/thumbs/art-02-queen.webp','Red silk and gold']},
+{bg:['bg=hanji','Hanji paper','assets/bg/bg-hanji.webp','Warm paper, an earth ground'],seal:['seal=taeguk','Taeguk','assets/img/seal-taeguk.png','The still centre'],f:['age=adult&char=noble-lady','Noble lady','assets/thumbs/art-06-noble-lady.webp','A pale hanbok, earth tones'],m:['age=adult&char=artist-scholar','Artist scholar','assets/thumbs/art-53-artist-scholar.webp','An orchid painted on paper'],n:['age=adult&char=noble-lady','Noble lady','assets/thumbs/art-06-noble-lady.webp','A pale hanbok, earth tones']},
+{bg:['bg=navy','Navy & gold','assets/bg/bg-navy.webp','Gold leaf on deep navy'],seal:['seal=crane','Crane','assets/img/seal-crane.png','A white crane, clean lines'],f:['age=adult&char=sunglasses-queen','Sunglasses queen','assets/thumbs/art-45-sunglasses-queen.webp','A modern metal sheen'],m:['age=adult&char=royal-guard','Royal guard','assets/thumbs/art-52-royal-guard.webp','Black lacquer and a blade'],n:['age=adult&char=royal-guard','Royal guard','assets/thumbs/art-52-royal-guard.webp','Black lacquer and a blade']},
+{bg:['bg=moon','Moonlight','assets/bg/bg-moon.webp','Moonlight on still water'],seal:['seal=clouds','Clouds','assets/img/seal-clouds.png','Rain, drawn in one curve'],f:['age=adult&char=reading-queen','Reading queen','assets/thumbs/art-26-reading-queen.webp','Ink and deep shadow'],m:['age=adult&char=subway-scholar','Subway scholar','assets/thumbs/art-25-subway-scholar.webp','A traveller in the current'],n:['age=adult&char=reading-queen','Reading queen','assets/thumbs/art-26-reading-queen.webp','Ink and deep shadow']}
+],
+RAD=Math.PI/180,
+TERMS=[[285,1,6,1],[315,2,4,2],[345,3,6,3],[15,4,5,4],[45,5,6,5],[75,6,6,6],[105,7,7,7],[135,8,8,8],[165,9,8,9],[195,10,8,10],[225,11,7,11],[255,12,7,0]];
+
+function jdn(y,m,d){var a=Math.floor((14-m)/12),y2=y+4800-a,m2=m+12*a-3;
+return d+Math.floor((153*m2+2)/5)+365*y2+Math.floor(y2/4)-Math.floor(y2/100)+Math.floor(y2/400)-32045;}
+function sunLong(jd){var T=(jd-2451545)/36525,
+L0=280.46646+36000.76983*T+0.0003032*T*T,
+M=357.52911+35999.05029*T-0.0001537*T*T,
+C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(M*RAD)+(0.019993-0.000101*T)*Math.sin(2*M*RAD)+0.000289*Math.sin(3*M*RAD),
+om=125.04-1934.136*T;
+return ((L0+C-0.00569-0.00478*Math.sin(om*RAD))%360+360)%360;}
+function diffJ(jd,t){var x=(sunLong(jd)-t+540)%360;if(x<0)x+=360;return x-180;}
+function termJD(y,m,d,t){var lo=jdn(y,m,d)-8.5,hi=jdn(y,m,d)+7.5,mid,i;
+for(i=0;i<48;i++){mid=(lo+hi)/2;if(diffJ(mid,t)<0)lo=mid;else hi=mid;}return (lo+hi)/2;}
+
+function compute(y,m,d,hb,unknown){
+var hh=unknown?0:hb*2,birthJD=Date.UTC(y,m-1,d,hh-9,0,0)/86400000+2440587.5,
+ip=termJD(y,2,4,315),syear=birthJD>=ip?y:y-1,yi=((syear-4)%60+60)%60,
+bounds=[],yy,i,t,last=null;
+for(yy=y-1;yy<=y+1;yy++)for(i=0;i<12;i++){t=TERMS[i];bounds.push([termJD(yy,t[1],t[2],t[0]),t[3]]);}
+bounds.sort(function(a,b){return a[0]-b[0];});
+for(i=0;i<bounds.length;i++)if(bounds[i][0]<=birthJD)last=bounds[i];
+var mb=last[1],ord=((mb-2)+12)%12,ms=(yi%10*2+2+ord)%10,
+dj=jdn(y,m,d),dayIdx=((dj+49)%60+60)%60,ds=dayIdx%10,hour=null;
+if(!unknown)hour={stem:(ds*2+hb)%10,branch:hb};
+var P={year:{stem:yi%10,branch:yi%12},month:{stem:ms,branch:mb},day:{stem:ds,branch:dayIdx%12},hour:hour},
+cnt=[0,0,0,0,0],k,p;
+for(k in P){p=P[k];if(!p)continue;cnt[SE[p.stem]]++;cnt[BE[p.branch]]++;}
+return {pillars:P,counts:cnt,syear:syear};
+}
+
+function pad(n){return (n<10?'0':'')+n;}
+function range(b){var s=(b*2+23)%24,e=(b*2+1)%24;return pad(s)+':00–'+pad(e)+':00';}
+function list(a){return a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];}
+function en(k){return EN[k];}
+
+function balance(c){
+var i,total=0,max=0,min=99,strong=[],thin=[],zero=[];
+for(i=0;i<5;i++){total+=c[i];if(c[i]>max)max=c[i];if(c[i]<min)min=c[i];}
+for(i=0;i<5;i++){if(c[i]===max)strong.push(i);if(c[i]===0)zero.push(i);}
+for(i=0;i<5;i++)if(c[i]===min&&c[i]>0)thin.push(i);
+var weak=zero.length?zero:thin,text='';
+text+=(strong.length===1?EN[strong[0]]+' carries the most weight here':list(strong.map(en))+' carry the most weight here')+'. ';
+if(zero.length){text+=(zero.length===1?EN[zero[0]]+' never appears at all':list(zero.map(en))+' never appear at all')+'. ';}
+else{text+=(thin.length===1?'The thinnest thread is '+EN[thin[0]]:'The thinnest threads are '+list(thin.map(en)))+'. ';}
+text+='Saju does not remove the loudest element; it feeds the quietest one, so the whole chart can move.';
+return {strong:strong,weak:weak,weakIdx:weak[0],text:text};
+}
+
+function pil(label,p,note){
+if(!p)return '';
+var a=SE[p.stem],b=BE[p.branch];
+return '<div class="pil"><span class="cap">'+label+'</span>'+
+'<div class="ch"><b style="color:var(--el-'+EK[a]+')">'+STEMS[p.stem]+'</b><span>'+SROM[p.stem]+'<em style="color:var(--el-'+EK[a]+')">'+EN[a]+'</em></span></div>'+
+'<div class="ch"><b style="color:var(--el-'+EK[b]+')">'+BR[p.branch]+'</b><span>'+BROM[p.branch]+'<em style="color:var(--el-'+EK[b]+')">'+EN[b]+'</em></span></div>'+
+'<small>'+note+'</small></div>';
+}
+function recBtn(kind,d,view){
+return '<button type="button" class="rec" data-pick="'+d[0]+'" data-view="'+view+'"><span class="thumb"><img src="'+d[2]+'" alt="" loading="lazy"></span><span class="rc"><small>'+kind+'</small><b>'+d[1]+'</b><em>'+d[3]+'</em></span><span class="go" aria-hidden="true">→</span></button>';
+}
+function tag(label,idx){
+return '<span class="tag"><i style="background:var(--el-'+EK[idx]+')"></i><b>'+label+'</b> '+EN[idx]+'</span>';
+}
+
+function render(r,y,m,d,hb,gender,unknown){
+var P=r.pillars,c=r.counts,i,total=0,bars='',tags='',bal=balance(c),
+out=document.getElementById('sajuOut'),
+meta=d+' '+MO[m-1]+' '+y+' · '+(unknown?'hour unknown':BR[hb]+' hour, '+range(hb))+(gender==='Prefer not to say'?'':' · '+gender),
+wi=bal.weakIdx,R=REC[wi],pick=gender==='Male'?'m':(gender==='Female'?'f':'n'),
+pl=[STEMS[P.year.stem]+BR[P.year.branch],STEMS[P.month.stem]+BR[P.month.branch],STEMS[P.day.stem]+BR[P.day.branch],P.hour?STEMS[P.hour.stem]+BR[P.hour.branch]:'—'].join(' · '),
+dv=dv0(y,m,d);
+
+var h='<p class="meta">'+meta+'</p>';
+h+='<div><h3>Four pillars</h3><p class="sub">One stem over one branch in each pillar. Read left to right: ancestry, parents and work, the self, later life.</p><div class="pilots">';
+h+=pil('Year',P.year,'Ancestry · early life');
+h+=pil('Month',P.month,'Parents · working life');
+h+=pil('Day',P.day,'Self · partnership');
+h+=P.hour?pil('Hour',P.hour,'Children · later years'):'<div class="pil unknown"><span class="cap">Hour</span><div class="ch"><b>—</b><span>Unknown<em>hour pillar open</em></span></div><small>Six characters read</small></div>';
+h+='</div>';
+if(!P.hour)h+='<p class="note">No birth time, so the hour pillar stays open and the reading is drawn from six characters instead of eight.</p>';
+h+='</div>';
+
+for(i=0;i<5;i++)total+=c[i];
+for(i=0;i<5;i++){
+var pct=Math.round(c[i]/total*100),w=c[i]?Math.max(4,pct):0;
+bars+='<div class="el"><span>'+EN[i]+'</span><div class="track"><i style="width:'+w+'%;background:var(--el-'+EK[i]+')"></i></div><span class="num">'+c[i]+' · '+pct+'%</span></div>';
+}
+for(i=0;i<bal.strong.length;i++)tags+=tag('Strongest',bal.strong[i]);
+for(i=0;i<bal.weak.length;i++)tags+=tag('Needs support',bal.weak[i]);
+h+='<div><h3>Five elements</h3><p class="sub">Counted across the '+(unknown?'six':'eight')+' characters, one for each stem and branch.</p><div class="els">'+bars+'</div><div class="tags">'+tags+'</div></div>';
+
+h+='<div class="read"><div><p class="dm">Day master · '+STEMS[P.day.stem]+' '+SROM[P.day.stem]+', '+EN[SE[P.day.stem]]+'</p><p>'+DM[P.day.stem]+'</p></div><div><p class="dm">Balance</p><p>'+bal.text+'</p></div></div>';
+
+h+='<div><h3>Your element, in the studio</h3><p class="sub">'+EN[wi]+' is what your chart needs, so these pieces are drawn in it. Tap one and we will open that tab with it selected.</p><div class="recs">';
+h+=recBtn('Background',R.bg,'name');
+h+=recBtn('Seal',R.seal,'name');
+h+=recBtn('Portrait',R[pick],'portrait');
+h+='</div><p class="note">Nothing is charged. You can change any of these in the studio.</p></div>';
+
+h+='<div><h3>Take your reading further</h3><p class="sub">A written reading of your four pillars, made to sit beside your name or your portrait.</p><div class="opts duo">';
+h+=opt('Digital Saju Reading + Custom Hangul Print','$19','Your four pillars, element balance and a personal reading, with your name set in Hangul as a print-ready file.',true,dv,pl,hb,gender,unknown);
+h+=opt('Framed Saju & Name Keepsake','$69','Your reading, your name in Hangul and a hand-finished seal, framed in walnut and shipped to you.',false,dv,pl,hb,gender,unknown);
+h+='</div></div>';
+
+out.innerHTML=h;
+}
+
+function dv0(y,m,d){return y+'-'+pad(m)+'-'+pad(d);}
+function opt(title,price,desc,lead,dv,pl,hb,gender,unknown){
+var sub='Saju reading — '+title,
+body='Birth date: '+dv+'\nBirth time: '+(unknown?'Unknown':BR[hb]+' ('+range(hb)+')')+'\nGender: '+gender+'\nFour pillars: '+pl+'\n\nI would like: '+title+' ('+price+').';
+return '<a class="opt" href="mailto:hello@sooandseal.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)+'"><div><b>'+title+(lead?' <small>Most chosen</small>':'')+'</b><span>'+desc+'</span></div><p><em>'+price+'</em><u>Enquire</u></p></a>';
+}
+
+function analyze(){
+var inp=document.getElementById('sbDate'),out=document.getElementById('sajuOut'),
+dv=inp.value,p=dv?dv.split('-'):[],y=+p[0],m=+p[1],d=+p[2],
+tv=document.getElementById('sbTime').value,unknown=tv==='u',hb=unknown?0:+tv,
+gEl=document.querySelector('input[name="sbGender"]:checked'),gender=gEl?gEl.value:'Prefer not to say';
+if(!dv||!y||!m||!d||y<1920||y>2026){out.innerHTML='<p class="err">Please enter a birth date between 1920 and 2026.</p>';return;}
+render(compute(y,m,d,hb,unknown),y,m,d,hb,gender,unknown);
+}
+
+window.SS_Saju={compute:compute,analyze:analyze};
+document.getElementById('sajuForm').addEventListener('submit',function(e){e.preventDefault();analyze();});
+document.getElementById('sajuOut').addEventListener('click',function(e){
+var b=e.target.closest?e.target.closest('.rec'):null;if(!b)return;
+var q=b.getAttribute('data-pick'),v=b.getAttribute('data-view');
+if(v==='portrait'){var all=document.querySelector('.chip[data-f="all"]');if(all&&all.getAttribute('aria-pressed')!=='true')all.click();}
+var t=document.querySelector('.sty[data-q="'+q+'"]')||document.querySelector('.fnt[data-q="'+q+'"]');
+if(t)t.click();
+location.hash=v;
+});
+analyze();
 })();
 </script>
 </body>
