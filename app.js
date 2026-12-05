@@ -1066,7 +1066,7 @@ function renderSummary() {
 
   /* payment */
   const url = gumroadURL();
-  el.payBtn.textContent = url ? 'Continue to payment' : 'Email this selection';
+  el.payBtn.textContent = url ? `Pay ${money(pkg.price)}` : 'Email this selection';
   if (el.rvCheckout) {
     el.rvCheckout.innerHTML = url && entry && entry.optionName
       ? `Gumroad checkout opens with <b>${esc(entry.optionName)}</b> already chosen — ${money(pkg.price)}, ${esc(pkg.ship.toLowerCase())}. There is nothing to pick again.`
