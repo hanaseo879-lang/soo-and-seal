@@ -481,10 +481,37 @@ const currentBrush = () => BRUSHES.find(b => b.id === state.script) || BRUSHES[0
 const currentSeal = () => SEALS.find(s => s.id === state.seal) || SEALS[0];
 const currentBg = () => BACKGROUNDS.find(b => b.id === state.bg) || BACKGROUNDS[0];
 const currentTone = () => TONES.find(t => t.id === state.ctone) || TONES[0];
-/* 이름 글씨 톤 — 이름이 얹히는 바탕이 어두울 때만 'light'(크림 글씨), 밝은 한지 위에는 'dark'(먹글씨).
-   캐릭터의 tone 은 그림 자체의 톤이라 실제로 글씨 뒤에 깔리는 바탕(배경·색조)과 다르므로, 바탕을 보고 고른다. */
-const nameTone = () =>
-  (state.pbg === 'indigo' || currentTone().dark) ? 'light' : 'dark';
+/* 이름 글씨 톤 — 이름이 얹히는 자리의 실제 밝기로 고른다.
+   ART_LUM 은 assets/art 원본의 이름 자리(오른쪽 위 77~99% / 왼쪽 위 1~23%, 위 3~55%)를
+   선형 휘도로 잰 평균값이다. 0.28보다 어두운 그림에만 크림 글씨, 그 밖에는 먹글씨 + 한지빛 광채. */
+const ART_LUM = {
+  'art-01-king':[0.64,0.54], 'art-02-queen':[0.54,0.47], 'art-03-general':[0.77,0.40],
+  'art-04-kpop':[0.07,0.17], 'art-05-gisaeng':[0.59,0.19], 'art-06-noble-lady':[0.62,0.61],
+  'art-07-blacksmith':[0.12,0.22], 'art-08-scholar':[0.85,0.48], 'art-09-physician':[0.86,0.28],
+  'art-10-warrior':[0.15,0.24], 'art-11-smartphone':[0.49,0.35], 'art-12-beach-sunglasses':[0.31,0.50],
+  'art-13-subway':[0.28,0.47], 'art-14-headset':[0.65,0.41], 'art-15-sportscar':[0.28,0.58],
+  'art-16-skateboard':[0.85,0.85], 'art-17-coffee-laptop':[0.85,0.85], 'art-18-gaming':[0.85,0.85],
+  'art-19-selfie-street':[0.85,0.85], 'art-20-bicycle':[0.85,0.85], 'art-21-royal-couple':[0.56,0.46],
+  'art-22-royal-family':[0.54,0.46], 'art-23-pet-dog':[0.61,0.55], 'art-24-pet-cat':[0.60,0.52],
+  'art-25-subway-scholar':[0.35,0.30], 'art-26-reading-queen':[0.30,0.46], 'art-27-golden-king':[0.44,0.35],
+  'art-28-royal-chef':[0.36,0.26], 'art-29-night-market-king':[0.31,0.20], 'art-30-bike-scholar':[0.34,0.34],
+  'art-31-gamer-queen':[0.29,0.23], 'art-32-blue-blossom-girl':[0.56,0.54], 'art-33-lucky-pouch-girl':[0.66,0.58],
+  'art-34-subway-queen':[0.40,0.44], 'art-35-royal-tabby':[0.32,0.28], 'art-36-royal-siblings':[0.35,0.36],
+  'art-37-smartphone-scholar':[0.46,0.39], 'art-38-young-crown-prince':[0.45,0.40], 'art-39-emerald-queen':[0.35,0.22],
+  'art-40-plum-blossom-girl':[0.72,0.74], 'art-41-scholar-shiba':[0.62,0.64], 'art-42-bamboo-scholar':[0.61,0.59],
+  'art-43-selfie-princess':[0.42,0.51], 'art-44-cafe-king':[0.31,0.41], 'art-45-sunglasses-queen':[0.51,0.50],
+  'art-46-toy-horse-boy':[0.28,0.34], 'art-47-headset-princess':[0.45,0.48], 'art-48-peony-cat':[0.63,0.54],
+  'art-49-doljanchi-boy':[0.45,0.44], 'art-50-doljanchi-girl':[0.46,0.37], 'art-51-flower-fan-girl':[0.58,0.43],
+  'art-52-royal-guard':[0.25,0.44], 'art-53-artist-scholar':[0.59,0.56], 'art-54-sunglasses-king':[0.28,0.33],
+  'art-55-guitar-scholar':[0.35,0.24], 'art-child-modern':[0.54,0.51], 'art-child-prince':[0.55,0.49],
+  'art-child-princess':[0.53,0.51], 'art-child-scholar':[0.54,0.44],
+};
+const nameTone = (place) => {
+  const m = ART_LUM[currentChar().art];
+  const pl = place || state.place.portrait;
+  const lum = m ? (pl === 'tl' ? m[1] : m[0]) : 0.55;
+  return lum < 0.28 ? 'light' : 'dark';
+};
 const currentPkg = () => PACKAGES[state.tab].find(p => p.id === state.pkg[state.tab]) || PACKAGES[state.tab][0];
 const isChildCat = c => !!c && (c.cat === 'boys' || c.cat === 'girls');
 const isChild = () => isChildCat(currentChar());
@@ -776,11 +803,10 @@ function portraitHTML() {
       <div class="art-tint" aria-hidden="true"></div>
       ${toneLayer}
       <div class="art-wm" aria-hidden="true"></div>
-      <div class="name-mark" data-tone="${nameTone()}" data-place="${state.place.portrait}">
+      <div class="name-mark" data-tone="${nameTone(state.place.portrait)}" data-place="${state.place.portrait}">
         <span class="name-kr">${esc(state.ko || '이름')}</span>
         <i class="seal"><img src="${sealSrc(state.seal)}" alt="" width="48" height="48"></i>
       </div>
-      <span class="stage-tag">${esc(c.name)} · ${esc(c.ko)}</span>
       ${state.photo ? `<div class="ref-photo"><img src="${state.photo}" alt=""><span>${esc(state.photoName || 'photo')}</span></div>` : ''}
     </div></div>
   </div>
@@ -789,7 +815,10 @@ function portraitHTML() {
 
 function stageHTML() {
   const piece = frameStyle() === 'case' ? caseStageHTML() : (state.tab === 'portrait' ? portraitHTML() : posterHTML(frameStyle()));
-  return `<div class="stage-piece">${piece}</div>
+  /* 그림 위에 얹던 이름표는 그림을 가려서 뺐다 — 액자 밖 캡션으로 내려 둔다. */
+  const cap = state.tab === 'portrait'
+    ? `<p class="stage-cap">${esc(currentChar().name)} · ${esc(currentChar().ko)}</p>` : '';
+  return `<div class="stage-piece">${piece}</div>${cap}
     <p class="stage-sign"><i aria-hidden="true"></i>SOO &amp; SEAL · SEOUL</p>`;
 }
 
@@ -808,7 +837,7 @@ function caseStageHTML() {
     /* 이름·낙관은 초상화 안 오른쪽 위 여백에 배경·테두리 없이 세로로 작게. 얼굴·머리 장식과 겹치지 않는 자리. */
     const nameLen = Math.max(1, String(state.ko || '이름').replace(/\s/g, '').length);
     /* 인쇄 시안과 같은 비율 — 초상화 폭의 7%(이름이 길면 높이에 맞춰 줄임), 크기 선택값 k 적용 */
-    nameMark = `<div class="case-vname" aria-hidden="true" style="--n:${nameLen};--k:${sizeK()}">
+    nameMark = `<div class="case-vname" data-tone="${nameTone(state.place.portrait)}" aria-hidden="true" style="--n:${nameLen};--k:${sizeK()}">
         <span class="case-kr">${esc(state.ko || '이름')}</span>
         <i class="seal"><img src="${sealSrc(state.seal)}" alt="" width="48" height="48"></i>
       </div>`;

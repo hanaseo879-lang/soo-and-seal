@@ -208,6 +208,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .poster[data-tone="dark"]{color:#f0d890}
 .poster small{font-family:var(--serif);letter-spacing:.24em;font-size:13px;opacity:.75;text-transform:uppercase;position:relative;z-index:1;text-align:center;padding:0 10px}
 .poster strong{font-size:60px;line-height:1.15;font-weight:400;font-family:var(--kbrush);position:relative;z-index:1;text-align:center}
+/* 배경 그림 뒤에서도 읽히도록 — 먹글씨에는 한지빛 광채, 금빛 글씨에는 어두운 번짐 */
+.poster small,.poster strong{text-shadow:0 0 12px rgba(247,242,232,.95),0 0 5px rgba(247,242,232,.95),0 0 2px rgba(255,255,255,.98)}
+.poster[data-tone="dark"] small,.poster[data-tone="dark"] strong{text-shadow:0 0 12px rgba(10,8,6,.72),0 0 5px rgba(10,8,6,.8),0 0 2px rgba(6,4,2,.85)}
 .poster .seal{position:absolute;right:12.5%;bottom:11.5%;width:27px;height:27px;z-index:2}
 .poster[data-tone="dark"] .seal img{filter:brightness(1.45) saturate(1.1)}
 .poster .po-gift{font-family:var(--serif);font-style:italic;font-size:12px;opacity:.85;position:relative;z-index:1;max-width:24ch;text-align:center;margin-top:6px;line-height:1.5}
@@ -452,13 +455,15 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .name-mark{position:absolute;top:4.6%;right:4.2%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;background:transparent;backdrop-filter:none;box-shadow:none;border-radius:0}
 .name-mark[data-place="tl"]{left:4.2%;right:auto;top:4.6%}
 .name-mark[data-tone="light"]{background:transparent}
-.name-kr{writing-mode:vertical-rl;font-family:var(--kbrush);color:#1b1815;text-shadow:0 1px 6px rgba(255,255,255,.55);line-height:1.05;letter-spacing:.05em}
-.name-mark[data-tone="light"] .name-kr{color:#f8f4ec;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.name-kr{writing-mode:vertical-rl;font-family:var(--kbrush);color:#1b1815;text-shadow:0 0 12px rgba(247,242,232,.98),0 0 5px rgba(247,242,232,.98),0 0 2px rgba(255,255,255,1);line-height:1.05;letter-spacing:.05em}
+.name-mark[data-tone="light"] .name-kr{color:#f8f4ec;text-shadow:0 0 12px rgba(14,10,6,.82),0 0 5px rgba(14,10,6,.88),0 0 2px rgba(6,4,2,.92)}
+.name-mark[data-tone="light"] .seal img{filter:brightness(1.4) saturate(1.05)}
 .seal{display:block;line-height:0;flex:none}
 .ref-photo{position:absolute;left:10px;top:10px;width:62px;background:rgba(255,255,255,.95);padding:4px;box-shadow:0 8px 20px -12px rgba(0,0,0,.5);z-index:3;border-radius:2px}
 .ref-photo img{width:100%;height:54px;object-fit:cover;display:block;background:var(--soft)}
 .ref-photo span{display:block;font-size:9px;letter-spacing:.04em;color:var(--muted);text-align:center;padding:3px 1px 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stage-tag{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.94);color:var(--ink);z-index:3;font-size:11px;letter-spacing:.06em;padding:4px 8px;border-radius:4px}
+.stage-cap{margin:10px 0 0;text-align:center;font-size:12.5px;letter-spacing:.05em;color:var(--muted)}
+.stage-cap+.stage-sign{margin-top:4px}
 .stage-gift{margin-top:12px;text-align:center;font-family:var(--serif);font-style:italic;font-size:13px;color:var(--ink);line-height:1.55}
 .stage-gift b{display:block;font-family:var(--sans);font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
 .poster-framed{padding:10px;background:#3b2d21;border-radius:4px;box-shadow:var(--shadow-2)}
@@ -498,7 +503,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .case-cam::after{content:"";position:absolute;right:17%;bottom:21%;width:13%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff7e2,#d8c79a 55%,#9c8a5e);opacity:.85}
 /* 초상화 케이스 이름 — 초상화 안 오른쪽 위 여백에 배경·테두리 없이 세로로 작게 */
 .case-vname{position:absolute;top:3.2%;right:7%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:.34em;pointer-events:none;font-size:min(calc(7cqw * var(--k,1)),calc(34.6cqw * var(--k,1) / var(--n,3)))}
-.case-kr{writing-mode:vertical-rl;font-family:var(--kbrush);line-height:1.06;letter-spacing:.2em;color:#171512}
+.case-kr{writing-mode:vertical-rl;font-family:var(--kbrush);line-height:1.06;letter-spacing:.2em;color:#171512;text-shadow:0 0 10px rgba(247,242,232,.98),0 0 5px rgba(247,242,232,.98),0 0 2px rgba(255,255,255,1)}
+.case-vname[data-tone="light"] .case-kr{color:#f8f4ec;text-shadow:0 0 10px rgba(14,10,6,.82),0 0 5px rgba(14,10,6,.88),0 0 2px rgba(6,4,2,.92)}
+.case-vname[data-tone="light"] .seal img{filter:brightness(1.4) saturate(1.05)}
 .case-vname .seal{width:.86em;height:.86em}
 .case-vname .seal img{width:100%;height:100%}
 /* 초상화 하단 모서리의 작은 브랜드 서명 */
