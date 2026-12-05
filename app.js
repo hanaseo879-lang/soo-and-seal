@@ -540,11 +540,15 @@ function gridHTML(c) {
 function renderStudioGrid() {
   const list = charactersFor(state.cat);
   $('#stGrid').innerHTML = list.map(gridHTML).join('');
-  const n = { men:'men', women:'women', boys:'kids', girls:'kids', couple:'couples & families', dog:'pets', cat:'cats' };
-  const counts = ['men','women','boys','girls','couple','dog','cat'].map(k => {
-    const c = charactersFor(k).length;
-    return c ? `${c} ${n[k]}` : '';
-  }).filter(Boolean).join(' · ');
+  const kids = charactersFor('boys').length + charactersFor('girls').length;
+  const counts = [
+    `${charactersFor('men').length} men`,
+    `${charactersFor('women').length} women`,
+    `${kids} kids`,
+    `${charactersFor('couple').length} couples & families`,
+    `${charactersFor('dog').length} dogs`,
+    `${charactersFor('cat').length} cats`
+  ].join(' · ');
   el.charIntro.textContent = state.cat === 'all'
     ? `All ${CHARACTERS.length} — ${counts}. Each is painted around your own face.`
     : `${list.length} in ${catLabel(state.cat)} — each is painted around your own face.`;
@@ -1328,6 +1332,7 @@ function bind() {
 
   /* pay */
   if (el.payBtn) el.payBtn.addEventListener('click', () => {
+    if (state.tab === 'portrait' && isChild() && !state.consent) { blockConsent(); return; }
     const url = gumroadURL();
     if (url) { window.open(url, '_blank', 'noopener'); return; }
     window.location.href = mailtoHref();
