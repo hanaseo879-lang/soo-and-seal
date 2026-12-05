@@ -191,7 +191,8 @@ nav a{padding:6px 8px;font-size:14px}
 .tag i{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
 .tag b{font-weight:500}
 .read{display:grid;gap:20px}
-.read .dm{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.read .dm{font-size:12.5px;letter-spacing:.04em;color:var(--muted);margin-bottom:8px}
+.read .dm span{text-transform:uppercase;letter-spacing:.12em}
 .read p{line-height:1.7}
 .read p+p{margin-top:10px}
 .recs{display:grid;gap:12px;margin-top:16px}
@@ -199,6 +200,7 @@ nav a{padding:6px 8px;font-size:14px}
 .rec:hover,.rec:focus-visible{border-color:var(--seal)}
 .rec .thumb{flex:0 0 62px;width:62px;height:78px;border-radius:8px;overflow:hidden;background:var(--soft)}
 .rec .thumb img{width:100%;height:100%;object-fit:cover}
+.rec .thumb.sq img{object-fit:contain;padding:6px}
 .rec .rc{min-width:0}
 .rec small{display:block;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
 .rec b{display:block;font-weight:500;font-size:17px;margin-top:3px}
@@ -542,7 +544,7 @@ return '<div class="pil"><span class="cap">'+label+'</span>'+
 '<small>'+note+'</small></div>';
 }
 function recBtn(kind,d,view){
-return '<button type="button" class="rec" data-pick="'+d[0]+'" data-view="'+view+'"><span class="thumb"><img src="'+d[2]+'" alt="" loading="lazy"></span><span class="rc"><small>'+kind+'</small><b>'+d[1]+'</b><em>'+d[3]+'</em></span><span class="go" aria-hidden="true">→</span></button>';
+return '<button type="button" class="rec" data-pick="'+d[0]+'" data-view="'+view+'"><span class="thumb'+(kind==='Seal'?' sq':'')+'"><img src="'+d[2]+'" alt="" loading="lazy"></span><span class="rc"><small>'+kind+'</small><b>'+d[1]+'</b><em>'+d[3]+'</em></span><span class="go" aria-hidden="true">→</span></button>';
 }
 function tag(label,idx){
 return '<span class="tag"><i style="background:var(--el-'+EK[idx]+')"></i><b>'+label+'</b> '+EN[idx]+'</span>';
@@ -575,9 +577,10 @@ for(i=0;i<bal.strong.length;i++)tags+=tag('Strongest',bal.strong[i]);
 for(i=0;i<bal.weak.length;i++)tags+=tag('Needs support',bal.weak[i]);
 h+='<div><h3>Five elements</h3><p class="sub">Counted across the '+(unknown?'six':'eight')+' characters, one for each stem and branch.</p><div class="els">'+bars+'</div><div class="tags">'+tags+'</div></div>';
 
-h+='<div class="read"><div><p class="dm">Day master · '+STEMS[P.day.stem]+' '+SROM[P.day.stem]+', '+EN[SE[P.day.stem]]+'</p><p>'+DM[P.day.stem]+'</p></div><div><p class="dm">Balance</p><p>'+bal.text+'</p></div></div>';
+h+='<div class="read"><div><p class="dm"><span>Day master</span> · '+STEMS[P.day.stem]+' '+SROM[P.day.stem]+', '+EN[SE[P.day.stem]]+'</p><p>'+DM[P.day.stem]+'</p></div><div><p class="dm"><span>Balance</span></p><p>'+bal.text+'</p></div></div>';
 
-h+='<div><h3>Your element, in the studio</h3><p class="sub">'+EN[wi]+' is what your chart needs, so these pieces are drawn in it. Tap one and we will open that tab with it selected.</p><div class="recs">';
+var wk=bal.weak.map(en),intro=wk.length>1?list(wk)+' are what your chart needs; these pieces begin with '+EN[wi]:EN[wi]+' is what your chart needs, so these pieces are drawn in it';
+h+='<div><h3>Your element, in the studio</h3><p class="sub">'+intro+'. Tap one and we will open that tab with it selected.</p><div class="recs">';
 h+=recBtn('Background',R.bg,'name');
 h+=recBtn('Seal',R.seal,'name');
 h+=recBtn('Portrait',R[pick],'portrait');
