@@ -880,3 +880,13 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
   .chips--rail::after{display:none}
   .chips--rail .chip{font-size:12.5px;padding:5px 10px;min-height:32px}
 }
+
+/* 5개 옵션 — 마지막 카드만 길게 늘어나던 규칙을 무효화하고 모두 같은 크기로 */
+.opts--row[data-tab]>.opt:last-child:nth-child(odd){grid-column:auto;flex-direction:column;align-items:stretch;justify-content:space-between;gap:7px}
+.opts--row[data-tab]>.opt:last-child:nth-child(odd)>div{flex:0 1 auto}
+.opts--row[data-tab]>.opt:last-child:nth-child(odd) p{display:flex;align-items:baseline;justify-content:space-between;gap:8px;text-align:left}
+@media(max-width:899px){
+  .opts--row[data-tab]>.opt:last-child:nth-child(odd){grid-column:auto;flex-direction:row;align-items:center;gap:14px}
+  .opts--row[data-tab]>.opt:last-child:nth-child(odd) p{flex-direction:column;align-items:flex-end;gap:0}
+  .opts--row[data-tab]>.opt:last-child:nth-child(odd)>div{flex:1}
+}
