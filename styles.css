@@ -454,7 +454,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .case-vname .seal{width:.86em;height:.86em}
 .case-vname .seal img{width:100%;height:100%}
 /* 초상화 하단 모서리의 작은 브랜드 서명 */
-.case-sign{position:absolute;right:6%;bottom:2.4%;z-index:3;font-family:var(--serif);font-size:6px;letter-spacing:.22em;text-transform:uppercase;color:#3a2f1e;opacity:.5;pointer-events:none;white-space:nowrap}
+.case-sign{position:absolute;top:calc(100% + 2px);right:0;z-index:3;font-family:var(--serif);font-size:6px;letter-spacing:.22em;text-transform:uppercase;color:#3a2f1e;opacity:.6;pointer-events:none;white-space:nowrap}
 /* 캘리그라피 케이스의 브랜드 인장 — 오른쪽 위 여백(카메라·이름과 안 겹침) */
 .case-brand{position:absolute;top:5%;right:6.5%;z-index:5;font-family:var(--serif);font-size:6.2px;letter-spacing:.22em;text-transform:uppercase;color:#3a2f1e;opacity:.62;pointer-events:none}
 .case-tag{display:block;text-align:center;margin-top:10px;font-size:12.5px;color:var(--muted)}

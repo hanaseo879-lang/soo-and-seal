@@ -801,13 +801,12 @@ function caseStageHTML() {
     nameMark = `<div class="case-vname" aria-hidden="true" style="font-size:${nameFs}px">
         <span class="case-kr">${esc(state.ko || '이름')}</span>
         <i class="seal"><img src="${sealSrc(state.seal)}" alt="" width="48" height="48"></i>
-      </div>
-      <span class="case-sign" aria-hidden="true">SOO &amp; SEAL · SEOUL</span>`;
+      </div>`;
     art = `<div class="case-shot"><div class="art-inner" data-pbg="${state.pbg}">
       <img src="assets/art/${c.art}.webp" alt="${esc(c.name)} portrait of ${esc(state.name || 'you')}"${filter}>
       ${toneLayer}
       ${nameMark}
-    </div></div>`;
+    </div><span class="case-sign" aria-hidden="true">SOO &amp; SEAL · SEOUL</span></div>`;
   } else {
     const bg = currentBg();
     brand = `<span class="case-brand" aria-hidden="true">SOO &amp; SEAL · SEOUL</span>`;
