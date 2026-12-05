@@ -35,13 +35,15 @@ const CONFIG = {
         digital:  'https://hanaseo4.gumroad.com/l/soo-seal-portrait',
         print8:   'https://hanaseo4.gumroad.com/l/soo-seal-portrait',
         framed8:  'https://hanaseo4.gumroad.com/l/soo-seal-portrait',
-        framed11: 'https://hanaseo4.gumroad.com/l/soo-seal-portrait'
+        framed11: 'https://hanaseo4.gumroad.com/l/soo-seal-portrait',
+        case:     'https://hanaseo4.gumroad.com/l/soo-seal-phone-case'
       },
       calligraphy: {
         digital:  'https://hanaseo4.gumroad.com/l/soo-seal-calligraphy',
         print8:   'https://hanaseo4.gumroad.com/l/soo-seal-calligraphy',
         framed8:  'https://hanaseo4.gumroad.com/l/soo-seal-calligraphy',
-        framed11: 'https://hanaseo4.gumroad.com/l/soo-seal-calligraphy'
+        framed11: 'https://hanaseo4.gumroad.com/l/soo-seal-calligraphy',
+        case:     'https://hanaseo4.gumroad.com/l/soo-seal-phone-case'
       }
     }
   },
@@ -181,9 +183,12 @@ const FORMATS = [
   { id:'framed8',  name:'8 × 10 framed',         price:79, desc:'Walnut or black solid wood frame, ready to hang, free proof & shipping', tag:'',
     delivery:'Printed, framed and checked in 3–5 business days, then free tracked shipping (5–10 days worldwide).', ship:'Free worldwide shipping' },
   { id:'framed11', name:'11 × 14 framed',        price:99, desc:'Walnut or black gallery frame, ready to hang, free proof & shipping', tag:'Most gifted',
-    delivery:'Printed, framed and checked in 3–5 business days, then free tracked shipping (5–10 days worldwide).', ship:'Free worldwide shipping' }
+    delivery:'Printed, framed and checked in 3–5 business days, then free tracked shipping (5–10 days worldwide).', ship:'Free worldwide shipping' },
+  { id:'case',     name:'iPhone Tough Case',     price:49, desc:'Dual-layer glossy/matte protective case · Select your iPhone model below', tag:'',
+    delivery:'Printed and sealed in 3–5 business days, then free tracked shipping (5–10 days worldwide).', ship:'Free worldwide shipping' }
 ];
 const PACKAGES = { portrait: FORMATS, calligraphy: FORMATS };
+const CASE_MODELS = ['iPhone 16 Pro Max','iPhone 16 Pro','iPhone 16','iPhone 15 Pro Max','iPhone 15 Pro','iPhone 15'];
 
 const SIZES = [ { id:'sm', name:'Small', k:.8 }, { id:'md', name:'Medium', k:1 }, { id:'lg', name:'Large', k:1.3 } ];
 const PLACEMENTS = {
@@ -456,6 +461,7 @@ const state = {
   gift: '',
   from: '',
   pkg: { portrait: 'framed11', calligraphy: 'digital' },
+  caseModel: 'iPhone 16 Pro Max',
   nameSize: 'md',
   place: { portrait: 'tr', calligraphy: 'center' },
   photo: null,
@@ -641,6 +647,12 @@ function syncSelections() {
   if (pp) pp.hidden = state.tab !== 'portrait';
   if (pc) pc.hidden = state.tab !== 'calligraphy';
 
+  /* phone case: 모델 선택은 케이스를 골랐을 때만 */
+  $$('[data-case-box]').forEach(box => {
+    box.hidden = state.pkg[box.dataset.caseTab] !== 'case';
+  });
+  $$('[data-case-model]').forEach(sel => { if (sel.value !== state.caseModel) sel.value = state.caseModel; });
+
   /* consent */
   const child = state.age === 'child';
   $$('[data-consent-box]').forEach(box => {
@@ -678,6 +690,7 @@ function frameStyle() {
   if (id === 'digital') return 'digital';
   if (id === 'print8') return 'print';       /* 액자 없이 종이만 */
   if (id === 'framed8') return 'walnut';     /* 월넛 8×10 */
+  if (id === 'case') return 'case';          /* 아이폰 케이스 목업 */
   return 'museum';                            /* 검정 갤러리 프레임 11×14 */
 }
 
@@ -730,7 +743,34 @@ function portraitHTML() {
   ${(state.gift || state.from) ? `<div class="stage-gift">${state.gift ? `“${esc(state.gift)}”` : ''}${state.from ? `<b>— ${esc(state.from)}</b>` : ''}</div>` : ''}`;
 }
 
-function stageHTML() { return state.tab === 'portrait' ? portraitHTML() : posterHTML(frameStyle()); }
+function stageHTML() {
+  if (frameStyle() === 'case') return caseStageHTML();
+  return state.tab === 'portrait' ? portraitHTML() : posterHTML(frameStyle());
+}
+
+/* 아이폰 케이스 — 같은 작품을 케이스 위에 올린 미리보기 */
+function caseStageHTML() {
+  const tone = currentTone();
+  let art;
+  if (state.tab === 'portrait') {
+    const c = currentChar();
+    const toneLayer = tone.over ? `<div class="art-tone" aria-hidden="true" style="background:${tone.over};mix-blend-mode:${tone.blend};opacity:${tone.op}"></div>` : '';
+    const filter = tone.img && tone.img !== 'none' ? ` style="filter:${tone.img}"` : '';
+    art = `<div class="art-inner" data-pbg="${state.pbg}">
+      <img src="assets/art/${c.art}.webp" alt="${esc(c.name)} portrait of ${esc(state.name || 'you')}"${filter}>
+      <div class="art-tint" aria-hidden="true"></div>
+      ${toneLayer}
+      <div class="name-mark" data-tone="${c.tone}" data-place="${state.place.portrait}">
+        <span class="name-kr">${esc(state.ko || '이름')}</span>
+        <i class="seal"><img src="${sealSrc(state.seal)}" alt="" width="48" height="48"></i>
+      </div>
+    </div>`;
+  } else {
+    const bg = currentBg();
+    art = `<div class="poster" data-tone="${bg.tone}" style="position:absolute;inset:0;max-width:none;margin:0;aspect-ratio:auto;border-radius:0;box-shadow:none;background-image:url('assets/bg/${bg.img}.webp')">${posterInner()}</div>`;
+  }
+  return `<div class="case-mock"><div class="case-art">${art}<span class="case-cam" aria-hidden="true"></span></div><span class="case-tag">${esc(state.caseModel)}</span></div>`;
+}
 
 function renderStage() {
   if (!el.stageMain) return;
@@ -744,7 +784,9 @@ function renderStage() {
   });
   const pkg = currentPkg();
   if (el.previewPrice) el.previewPrice.textContent = money(pkg.price);
-  if (el.previewTag) el.previewTag.textContent = state.tab === 'portrait' ? AGE_LABEL[state.age] : 'Name art';
+  if (el.previewTag) el.previewTag.textContent = pkg.id === 'case'
+    ? state.caseModel
+    : (state.tab === 'portrait' ? AGE_LABEL[state.age] : 'Name art');
   if (el.previewNote) {
     if (state.tab === 'portrait') {
       const c = currentChar();
@@ -828,6 +870,7 @@ function renderSummary() {
     const where = [g.addr, g.city, g.zip, g.country].filter(Boolean).join(', ') || 'Address to follow by email';
     rows.push(['Gift delivery', `<b>${esc(g.name || 'Recipient to confirm')}</b><em>${esc(where)}</em>${g.email ? `<span class="sum-sub">${esc(g.email)}</span>` : ''}<span class="sum-sub">${g.hide ? 'Price hidden on the packing slip' : 'Packing slip shows the price'}</span>`]);
   }
+  if (pkg.id === 'case') rows.push(['iPhone model', esc(state.caseModel)]);
   rows.push(['Format', `${esc(pkg.name)} <em>${money(pkg.price)}</em>`]);
   rows.push(['Shipping', pkg.ship]);
   el.summaryList.innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
@@ -865,6 +908,7 @@ function summaryText() {
     lines.push(`Brush: ${currentBrush().name} · Ground: ${currentBg().name} · Seal: ${currentSeal().name}`);
   }
   lines.push(`Name: ${state.name || '—'} (${state.ko || '—'}) · ${state.nameSize} · ${(PLACEMENTS[state.tab].find(p => p.id === state.place[state.tab]) || {}).name || ''}`);
+  if (state.pkg[state.tab] === 'case') lines.push(`iPhone model: ${state.caseModel}`);
   if (state.gift) lines.push(`Gift note: ${state.gift}${state.from ? ` — ${state.from}` : ''}`);
   if (state.giftTo.on) {
     const g = state.giftTo;
@@ -879,7 +923,7 @@ function mailtoHref() {
   return `mailto:${CONFIG.brand.email}?subject=${encodeURIComponent('SOO & SEAL order — ' + (state.name || 'my piece'))}&body=${encodeURIComponent(summaryText())}`;
 }
 function pkgCode(id) {
-  return ({ digital:'digital-300dpi', print8:'8x10-print', framed8:'8x10-framed', framed11:'11x14-framed' })[id] || id;
+  return ({ digital:'digital-300dpi', print8:'8x10-print', framed8:'8x10-framed', framed11:'11x14-framed', case:'iphone-case' })[id] || id;
 }
 function gumroadURL() {
   const raw = CONFIG.payment.gumroad[state.tab] && CONFIG.payment.gumroad[state.tab][state.pkg[state.tab]];
@@ -894,6 +938,7 @@ function gumroadURL() {
       if (state.giftTo.name) u.searchParams.set('gift_to', state.giftTo.name);
       u.searchParams.set('gift_message', [state.gift, state.from ? 'from ' + state.from : ''].filter(Boolean).join(' — '));
     }
+    if (state.pkg[state.tab] === 'case') u.searchParams.set('case_model', state.caseModel);
     if (state.tab === 'portrait') {
       u.searchParams.set('character', currentChar().name);
       u.searchParams.set('age', AGE_LABEL[state.age]);
@@ -1143,6 +1188,12 @@ function bind() {
     }
     const closeR = e.target.closest('[data-close-review]'); if (closeR) { closeReview(); return; }
     const closeT = e.target.closest('[data-close-track]'); if (closeT) { closeTrack(); return; }
+  });
+
+  /* phone case model */
+  document.addEventListener('change', e => {
+    const sel = e.target.closest('[data-case-model]');
+    if (sel) { state.caseModel = sel.value; syncSelections(); }
   });
 
   /* consent checkboxes */
