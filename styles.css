@@ -238,7 +238,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .name-nfield input{padding-right:92px}
 .name-nfield output{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-family:var(--kbrush);font-size:19px;line-height:1;color:var(--ink);pointer-events:none;max-width:88px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .rail-wrap{margin-top:0}
-.strip.rail{display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:3px 2px 10px;margin:0}
+.strip.rail{display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:3px 2px 10px;margin:0;scrollbar-width:none}
+.strip.rail::-webkit-scrollbar{display:none;height:0}
 .strip.rail>*{flex:0 0 auto;scroll-snap-align:start}
 .rail .fnt{min-height:76px;padding:9px 6px;gap:0}
 .rail .fnt span{font-size:25px;line-height:1.15}
@@ -249,13 +250,15 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .rail--bg .sty{flex-basis:82px;padding-bottom:2px}
 .rail--bg .sty img{border-radius:8px}
 .rail--bg .sty span{font-size:12px;margin-top:5px}
-.name-workbench .arr{display:none;top:50%;transform:translateY(-50%);width:34px;height:34px;font-size:20px}
-.name-workbench .arr[data-dir="-1"]{left:-14px}
-.name-workbench .arr[data-dir="1"]{right:-14px}
+.name-workbench .arr{display:none;top:50%;transform:translateY(-50%);width:30px;height:30px;font-size:18px}
+.name-workbench .arr[data-dir="-1"]{left:0}
+.name-workbench .arr[data-dir="1"]{right:0}
 @media(min-width:900px){
-  .name-workbench{grid-template-columns:minmax(0,332px) minmax(0,1fr);gap:34px;align-items:start}
+  .name-workbench{grid-template-columns:minmax(0,352px) minmax(0,1fr);gap:34px;align-items:start}
   .name-preview{position:sticky;top:calc(var(--nav-h) + 18px)}
+  .name-preview .poster--hero{max-width:352px}
   .name-controls{gap:12px}
+  .rail-wrap{padding:0 22px}
   .name-workbench .arr{display:block}
 }
 
@@ -489,7 +492,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 /* 캘리그라피 케이스 — 그림은 아래쪽에 깔고(center bottom·cover), 이름·낙관은 위쪽 여백(상단 26.5~45%)에 올려 그림과 겹치지 않게 */
 .case-print{position:absolute;left:0;right:0;bottom:0;height:50%;z-index:1;background:center bottom/cover no-repeat;overflow:hidden;-webkit-mask-image:linear-gradient(to top,#000 86%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(to top,#000 86%,rgba(0,0,0,0) 100%)}
 .case-print::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:4;background:linear-gradient(90deg,rgba(176,136,58,0),rgba(176,136,58,.5) 20%,rgba(176,136,58,.5) 80%,rgba(176,136,58,0))}
-.case-nameposter{position:absolute;left:0;right:0;top:0;height:50%;z-index:2;margin:0;max-width:none;aspect-ratio:auto;border-radius:0;box-shadow:none;background:none;justify-content:flex-start;padding:26.5% 12px 0}
+.case-nameposter{position:absolute;left:0;right:0;top:0;height:50%;z-index:2;margin:0;max-width:none;aspect-ratio:auto;border-radius:0;box-shadow:none;background:none;justify-content:flex-start;padding:56% 12px 0}
 .case-nameposter small{font-size:11px;letter-spacing:.22em;opacity:.8}
 .case-nameposter strong{font-size:min(46px,calc(168px / var(--n,3)));line-height:1.12;max-width:100%}
 .case-nameposter .seal{position:static;width:18px;height:18px;margin-top:5px}
