@@ -792,25 +792,28 @@ function caseStageHTML() {
   if (state.tab === 'portrait') {
     const c = currentChar();
     const toneLayer = tone.over ? `<div class="art-tone" aria-hidden="true" style="background:${tone.over};mix-blend-mode:${tone.blend};opacity:${tone.op}"></div>` : '';
-    const filter = tone.img && tone.img !== 'none' ? ` style="filter:${tone.img}"` : '';
-    /* 이름·낙관·브랜드 인장은 카메라 오른쪽 위 여백에 — 왼쪽 위(카메라 자리)를 쓰지 않는다 */
-    nameMark = `<div class="name-mark case-name">
-        <span class="name-kr">${esc(state.ko || '이름')}</span>
+    /* 인물은 쨍하게 — 색은 조금 살리고 대비를 세운다(흐리게 덮는 워터마크·한지 오버레이는 케이스에서 쓰지 않는다) */
+    const baseFilter = 'saturate(1.07) contrast(1.05)';
+    const filter = ` style="filter:${tone.img && tone.img !== 'none' ? tone.img + ' ' : ''}${baseFilter}"`;
+    /* 이름·낙관은 초상화 안 오른쪽 위 여백에 배경·테두리 없이 세로로 작게. 얼굴·머리 장식과 겹치지 않는 자리. */
+    const nameLen = Math.max(1, String(state.ko || '이름').replace(/\s/g, '').length);
+    const nameFs = nameLen <= 3 ? 16 : nameLen <= 4 ? 14 : nameLen <= 5 ? 12.5 : 11;
+    nameMark = `<div class="case-vname" aria-hidden="true" style="font-size:${nameFs}px">
+        <span class="case-kr">${esc(state.ko || '이름')}</span>
         <i class="seal"><img src="${sealSrc(state.seal)}" alt="" width="48" height="48"></i>
-        <span class="name-brand">SOO &amp; SEAL · SEOUL</span>
-      </div>`;
+      </div>
+      <span class="case-sign" aria-hidden="true">SOO &amp; SEAL · SEOUL</span>`;
     art = `<div class="case-shot"><div class="art-inner" data-pbg="${state.pbg}">
       <img src="assets/art/${c.art}.webp" alt="${esc(c.name)} portrait of ${esc(state.name || 'you')}"${filter}>
-      <div class="art-tint" aria-hidden="true"></div>
       ${toneLayer}
-      <div class="art-wm" aria-hidden="true"></div>
+      ${nameMark}
     </div></div>`;
   } else {
     const bg = currentBg();
     brand = `<span class="case-brand" aria-hidden="true">SOO &amp; SEAL · SEOUL</span>`;
     art = `<div class="poster" data-tone="${bg.tone}" style="position:absolute;inset:0;max-width:none;margin:0;aspect-ratio:auto;border-radius:0;box-shadow:none;background-image:url('assets/bg/${bg.img}.webp')">${posterInner()}</div>`;
   }
-  return `<div class="case-mock"><div class="case-art" data-pbg="${state.tab === 'portrait' ? state.pbg : state.bg}"><div class="case-paper" aria-hidden="true"></div>${art}${brand}${nameMark}<span class="case-cam" aria-hidden="true"><b></b><b></b><b></b></span></div><span class="case-tag">${esc(state.caseModel)}</span></div>`;
+  return `<div class="case-mock"><div class="case-art" data-pbg="${state.tab === 'portrait' ? state.pbg : state.bg}"><div class="case-paper" aria-hidden="true"></div>${art}${brand}<span class="case-cam" aria-hidden="true"><b></b><b></b><b></b></span></div><span class="case-tag">${esc(state.caseModel)}</span></div>`;
 }
 
 function renderStage() {
