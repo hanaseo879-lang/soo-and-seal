@@ -184,7 +184,7 @@ const FORMATS = [
     delivery:'Printed, framed and checked in 3–5 business days, then free tracked shipping (5–10 days worldwide).', ship:'Free worldwide shipping' },
   { id:'framed11', name:'11 × 14 framed',        price:99, desc:'Walnut or black gallery frame, ready to hang, free worldwide shipping', tag:'Most gifted',
     delivery:'Printed, framed and checked in 3–5 business days, then free tracked shipping (5–10 days worldwide).', ship:'Free worldwide shipping' },
-  { id:'case',     name:'iPhone Tough Case',     price:49, desc:'Dual-layer glossy/matte protective case · Select your iPhone model below', tag:'',
+  { id:'case',     name:'iPhone Tough Case',     price:49, desc:'Dual-layer glossy/matte protective case, free worldwide shipping · Select your iPhone model below', tag:'',
     delivery:'Printed and sealed in 3–5 business days, then free tracked shipping (5–10 days worldwide).', ship:'Free worldwide shipping' }
 ];
 const PACKAGES = { portrait: FORMATS, calligraphy: FORMATS };
