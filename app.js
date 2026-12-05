@@ -846,8 +846,11 @@ function renderSummary() {
   /* payment */
   const url = gumroadURL();
   el.payBtn.textContent = url ? 'Continue to payment' : 'Email this selection';
+  const giftLine = state.giftTo.on
+    ? ` It ships as a gift to ${esc(state.giftTo.name || 'your recipient')} — use their address as the delivery address at checkout; no price goes on the packing slip.`
+    : '';
   el.payNote.innerHTML = url
-    ? `Payment is handled by Gumroad. Your order number arrives by email, and you can follow it under <button type="button" class="link" data-track>Track order</button>. Your photo is not sent with this preview — we email a secure upload link after checkout.`
+    ? `Payment is handled by Gumroad. Your order number arrives by email, and you can follow it under <button type="button" class="link" data-track>Track order</button>. Your photo is not sent with this preview — we email a secure upload link after checkout.${giftLine}`
     : `Ordering opens soon. Send us this selection and we will take it from here — <a href="${mailtoHref()}">${esc(CONFIG.brand.email)}</a>. Nothing is charged.`;
 }
 
@@ -863,6 +866,13 @@ function summaryText() {
   }
   lines.push(`Name: ${state.name || '—'} (${state.ko || '—'}) · ${state.nameSize} · ${(PLACEMENTS[state.tab].find(p => p.id === state.place[state.tab]) || {}).name || ''}`);
   if (state.gift) lines.push(`Gift note: ${state.gift}${state.from ? ` — ${state.from}` : ''}`);
+  if (state.giftTo.on) {
+    const g = state.giftTo;
+    lines.push(`Gift delivery to: ${g.name || '(name to confirm)'}${g.email ? ` · ${g.email}` : ''}`);
+    const where = [g.addr, g.city, g.zip, g.country].filter(Boolean).join(', ');
+    if (where) lines.push(`Gift address: ${where}`);
+    lines.push(g.hide ? 'Price hidden on the packing slip' : 'Packing slip shows the price');
+  }
   return lines.join('\n');
 }
 function mailtoHref() {
@@ -879,6 +889,11 @@ function gumroadURL() {
     u.searchParams.set('name', state.name || '');
     u.searchParams.set('ko', state.ko || '');
     u.searchParams.set('format', pkgCode(currentPkg().id));
+    if (state.giftTo.on) {
+      u.searchParams.set('gift', '1');
+      if (state.giftTo.name) u.searchParams.set('gift_to', state.giftTo.name);
+      u.searchParams.set('gift_message', [state.gift, state.from ? 'from ' + state.from : ''].filter(Boolean).join(' — '));
+    }
     if (state.tab === 'portrait') {
       u.searchParams.set('character', currentChar().name);
       u.searchParams.set('age', AGE_LABEL[state.age]);

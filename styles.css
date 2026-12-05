@@ -406,7 +406,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .modal-close:hover{border-color:var(--ink)}
 .modal-close svg{width:15px;height:15px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
 .review-grid{display:grid;grid-template-columns:.9fr 1.1fr}
-.review-visual{background:var(--soft);padding:34px;display:flex;align-items:center;justify-content:center}
+.review-visual{background:var(--soft);padding:38px 30px;display:flex;align-items:flex-start;justify-content:center}
 .review-visual .stage-host{max-width:320px}
 .review-body{padding:38px 34px 30px}
 .review-body h2{font-size:28px;margin-bottom:16px}
