@@ -481,11 +481,11 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .casemodel select:focus{outline:none;border-color:var(--ink)}
 .casemodel small{font-size:12.5px;color:var(--muted);line-height:1.5}
 .case-mock{width:min(236px,100%);margin:0 auto}
-.case-art{position:relative;box-sizing:content-box;width:calc(100% - 16px);aspect-ratio:929/1862;border-radius:25px;overflow:hidden;border:8px solid #15181f;background:#efe1c2;box-shadow:0 26px 54px -32px rgba(0,0,0,.75)}
-.case-paper{position:absolute;inset:0;z-index:0;background:#efe1c2 url('assets/bg/bg-hanji.webp') center/cover no-repeat}
-.case-art[data-pbg="palace"] .case-paper{filter:sepia(.22) saturate(1.12) brightness(1.02)}
-.case-art[data-pbg="sumuk"] .case-paper{filter:saturate(.40) brightness(.93)}
-.case-art[data-pbg="indigo"] .case-paper{filter:saturate(.52) brightness(.80) hue-rotate(-32deg)}
+.case-art{position:relative;box-sizing:content-box;width:calc(100% - 16px);aspect-ratio:929/1862;border-radius:25px;overflow:hidden;border:8px solid #15181f;background:#fff;box-shadow:0 26px 54px -32px rgba(0,0,0,.75)}
+.case-paper{position:absolute;inset:0;z-index:0;background:#fff}
+.case-art[data-pbg="palace"] .case-paper{background:#fff}
+.case-art[data-pbg="sumuk"] .case-paper{background:#fff}
+.case-art[data-pbg="indigo"] .case-paper{background:#fff}
 /* 그림은 카메라 섬(위 33%) 아래 인쇄 영역의 정가운데 — 위 40.2%, 양옆 12.7%, 아래 4% 한지 테 */
 .case-shot{container-type:inline-size;position:absolute;top:40.2%;bottom:4%;left:12.7%;right:12.7%;z-index:2;box-shadow:0 6px 16px -8px rgba(70,48,16,.55),0 1px 0 rgba(255,255,255,.35)}
 .case-shot::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1.5px;z-index:4;background:linear-gradient(90deg,rgba(176,136,58,0),rgba(176,136,58,.55) 18%,rgba(176,136,58,.55) 82%,rgba(176,136,58,0))}
@@ -874,13 +874,6 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
   .poster-frame-wrap{max-width:300px}
 }
 
-/* 좁은 화면에서는 카테고리 칩을 줄바꿈해 끝까지 다 보이게 (Cats 잘림 방지) */
-@media(max-width:560px){
-  .chips--rail{flex-wrap:wrap;overflow-x:visible;gap:5px;padding:1px 0 0}
-  .chips--rail::after{display:none}
-  .chips--rail .chip{font-size:12.5px;padding:5px 10px;min-height:32px}
-}
-
 /* 5개 옵션 — 마지막 카드만 길게 늘어나던 규칙을 무효화하고 모두 같은 크기로 */
 .opts--row[data-tab]>.opt:last-child:nth-child(odd){grid-column:auto;flex-direction:column;align-items:stretch;justify-content:space-between;gap:7px}
 .opts--row[data-tab]>.opt:last-child:nth-child(odd)>div{flex:0 1 auto}
@@ -890,3 +883,38 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
   .opts--row[data-tab]>.opt:last-child:nth-child(odd) p{flex-direction:column;align-items:flex-end;gap:0}
   .opts--row[data-tab]>.opt:last-child:nth-child(odd)>div{flex:1}
 }
+
+/* ── 카테고리·색상 칩: 한 줄 가로 스크롤 (PC·모바일 공통) ───────────── */
+.pv-workbench,.pv-controls,.pv-controls>*,.name-block,.pv-nameopts,.pv-nameopts>div{min-width:0;max-width:100%}
+.chips--rail{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;
+  padding:1px 0 3px;margin:0 -2px;padding-inline:2px 18px;scroll-padding-inline:2px 26px}
+.chips--rail::-webkit-scrollbar{display:none;height:0}
+.chips--rail::after{content:"";flex:0 0 14px}
+.chips--rail .chip{flex:0 0 auto}
+
+/* 이름 색 5종·크기 3종은 어디서나 한 줄 */
+.pv-nameopts .chips--inline,.name-block .chips--inline{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.pv-nameopts .chips--inline::-webkit-scrollbar,.name-block .chips--inline::-webkit-scrollbar{display:none;height:0}
+.chip--color{padding:5px 10px;font-size:13px;min-height:32px;gap:0}
+.chip--color .sw{width:13px;height:13px;margin-right:6px}
+@media(max-width:700px){
+  .chip--color{padding:4px 8px;font-size:12px;min-height:30px}
+  .chip--color .sw{width:12px;height:12px;margin-right:5px}
+  .chips--inline .chip{font-size:12.5px;padding:5px 10px;min-height:32px}
+}
+
+/* No name 칩 */
+.chip--tiny{font-size:12px;padding:4px 10px;min-height:28px;align-self:center}
+.name-head .name-nav .chip--tiny{margin-left:2px}
+
+/* 인장 없음 */
+.sealdemo--none{display:grid;place-items:center;width:34px;height:34px;border:1.5px dashed var(--line-2);border-radius:50%;color:var(--muted);font-size:15px;line-height:1}
+.sealopt--none em{color:var(--muted)}
+
+/* 폰케이스 미리보기 — 바탕은 깨끗한 화이트 */
+.case-art .case-paper{background:#fff!important}
+.case-art{background:#fff}
+.case-art .case-shot{box-shadow:0 6px 16px -10px rgba(0,0,0,.45),0 1px 0 rgba(0,0,0,.06)}
+.case-nameposter{background:none}
+.case-print{-webkit-mask-image:linear-gradient(to top,#000 78%,rgba(255,255,255,0) 100%);mask-image:linear-gradient(to top,#000 78%,rgba(255,255,255,0) 100%)}

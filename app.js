@@ -193,6 +193,7 @@ const BRUSHES = [
 ];
 
 const SEALS = [
+  { id:'none',   name:'No seal',      ko:'없음' },
   { id:'dragon', name:'Dragon',       ko:'용' },
   { id:'lotus',  name:'Lotus',        ko:'연꽃' },
   { id:'plum',   name:'Plum blossom', ko:'매화' },
@@ -252,11 +253,11 @@ const CASE_MODELS = ['iPhone 18 Pro Max','iPhone 18 Pro','iPhone 17 Pro Max','iP
 const SIZES = [ { id:'sm', name:'Small', k:.8 }, { id:'md', name:'Medium', k:1 }, { id:'lg', name:'Large', k:1.25 } ];
 /* 이름 글씨색 — auto 는 지금처럼 그림 밝기를 보고 먹/크림을 자동으로 고른다. */
 const NAME_COLORS = [
-  { id:'auto',  name:'Auto',      ko:'자동',   css:'' },
-  { id:'ink',   name:'Ink',       ko:'먹색',   css:'#171310' },
-  { id:'cream', name:'Cream',     ko:'크림',   css:'#f8f4ec' },
-  { id:'gold',  name:'Gold',      ko:'금색',   css:'#c9a24d' },
-  { id:'seal',  name:'Seal red',  ko:'인장 적', css:'#9e2a2b' }
+  { id:'auto',  name:'Auto',      ko:'자동',   css:'', short:'Auto' },
+  { id:'ink',   name:'Ink',       ko:'먹색',   css:'#171310', short:'Ink' },
+  { id:'cream', name:'Cream',     ko:'크림',   css:'#f8f4ec', short:'Cream' },
+  { id:'gold',  name:'Gold',      ko:'금색',   css:'#c9a24d', short:'Gold' },
+  { id:'seal',  name:'Seal red',  ko:'인장 적', css:'#9e2a2b', short:'Red' }
 ];
 const PLACEMENTS = {
   portrait:    [ { id:'tr', name:'Top right' }, { id:'tl', name:'Top left' } ],
@@ -531,6 +532,7 @@ const state = {
   caseModel: 'iPhone 16 Pro Max',
   nameSize: 'md',
   pvFrame: 'walnut',
+  noName: false,
   place: { portrait: 'tr', calligraphy: 'center' },
   photo: null,
   photoName: '',
@@ -678,6 +680,9 @@ function fontHTML(b) {
   </button>`;
 }
 function sealHTML(s) {
+  if (s.id === 'none') return `<button type="button" class="fnt sealopt sealopt--none" data-seal="none" aria-pressed="${state.seal === 'none'}" title="No seal · 인장 없음">
+    <span class="sealdemo sealdemo--none" aria-hidden="true">✕</span><em>No seal</em>
+  </button>`;
   return `<button type="button" class="fnt sealopt" data-seal="${s.id}" aria-pressed="${s.id === state.seal}" title="${esc(s.name)} · ${esc(s.ko)}">
     <span class="sealdemo"><img src="${sealSrc(s.id)}" alt="" width="48" height="48" loading="lazy"></span><em>${esc(s.name)}</em>
   </button>`;
@@ -727,7 +732,7 @@ function renderPBgs() {
 }
 function nameColorChipsHTML() {
   return NAME_COLORS.map(c => `<button type="button" class="chip chip--color" data-ncolor="${c.id}" aria-pressed="${c.id === state.nameColor}">
-    <i class="sw" aria-hidden="true" style="${c.css ? `background:${c.css}` : 'background:linear-gradient(135deg,#171310 0 48%,#f8f4ec 52% 100%)'}"></i>${esc(c.name)}</button>`).join('');
+    <i class="sw" aria-hidden="true" style="${c.css ? `background:${c.css}` : 'background:linear-gradient(135deg,#171310 0 48%,#f8f4ec 52% 100%)'}"></i>${esc(c.short || c.name)}</button>`).join('');
 }
 function renderNameStyle() {
   const sizeHTML = SIZES.map(s => `<button type="button" class="chip" data-size="${s.id}" aria-pressed="${s.id === state.nameSize}">${s.name}</button>`).join('');
@@ -806,6 +811,7 @@ function syncSelections() {
   $$('[data-ncolor]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ncolor === state.nameColor)));
   $$('[data-place]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.place === state.place[b.dataset.placeTab])));
   $$('[data-pvframe]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pvframe === state.pvFrame)));
+  $$('[data-noname]').forEach(b => b.setAttribute('aria-pressed', String(!!state.noName)));
 
   /* tabs */
   $$('.tab').forEach(t => {
@@ -872,7 +878,7 @@ function posterInner() {
   return `<div class="art-wm" aria-hidden="true"></div>${toneHTML}
     <small>${esc(state.name || 'Your name')}</small>
     <strong style="font-family:${brush.font}">${esc(state.ko || '이름')}</strong>
-    <i class="seal"><img src="${sealSrc(seal.id)}" alt="" width="48" height="48"></i>
+    ${seal.id !== 'none' ? `<i class="seal"><img src="${sealSrc(seal.id)}" alt="" width="48" height="48"></i>` : ''}
     ${state.gift ? `<span class="po-gift">${esc(state.gift)}</span>` : ''}
     ${state.from ? `<span class="po-from">From ${esc(state.from)}</span>` : ''}`;
 }
@@ -900,16 +906,17 @@ function portraitHTML(forceFrame) {
   const c = currentChar(), tone = currentTone();
   const toneLayer = tone.over ? `<div class="art-tone" aria-hidden="true" style="background:${tone.over};mix-blend-mode:${tone.blend};opacity:${tone.op}"></div>` : '';
   const imgFilter = tone.img && tone.img !== 'none' ? ` style="filter:${tone.img}"` : '';
+  const sealOn = state.seal !== 'none';
+  const nameOn = !!String(state.ko || '').trim();
   return `<div class="art-frame" data-frame="${forceFrame || frameStyle()}">
-    <div class="art-mat"><div class="art-inner" data-pbg="${state.pbg}">
-      <img src="assets/art/${c.art}.webp" alt="${esc(c.name)} portrait of ${esc(state.name || 'you')}"${imgFilter}>
-      <div class="art-tint" aria-hidden="true"></div>
+    <div class="art-mat"><div class="art-inner" data-pbg="hanji">
+      <img src="assets/art/${c.art}.webp" alt="${esc(c.name)} portrait"${imgFilter}>
       ${toneLayer}
       <div class="art-wm" aria-hidden="true"></div>
-      <div class="name-mark" data-tone="${nameTone(state.place.portrait)}"${ncolorAttr()} data-place="${state.place.portrait}">
-        <span class="name-kr">${esc(state.ko || '이름')}</span>
-        <i class="seal"><img src="${sealSrc(state.seal)}" alt="" width="48" height="48"></i>
-      </div>
+      ${(nameOn || sealOn) ? `<div class="name-mark" data-tone="${nameTone(state.place.portrait)}"${ncolorAttr()} data-place="${state.place.portrait}">
+        ${nameOn ? `<span class="name-kr">${esc(state.ko)}</span>` : ''}
+        ${sealOn ? `<i class="seal"><img src="${sealSrc(state.seal)}" alt="" width="48" height="48"></i>` : ''}
+      </div>` : ''}
       ${state.photo ? `<div class="ref-photo"><img src="${state.photo}" alt=""><span>${esc(state.photoName || 'photo')}</span></div>` : ''}
     </div></div>
   </div>
@@ -940,11 +947,11 @@ function caseStageHTML(forceTab) {
     /* 이름·낙관은 초상화 안 오른쪽 위 여백에 배경·테두리 없이 세로로 작게. 얼굴·머리 장식과 겹치지 않는 자리. */
     const nameLen = Math.max(1, String(state.ko || '이름').replace(/\s/g, '').length);
     /* 인쇄 시안과 같은 비율 — 초상화 폭의 7%(이름이 길면 높이에 맞춰 줄임), 크기 선택값 k 적용 */
-    nameMark = `<div class="case-vname" data-tone="${nameTone(state.place.portrait)}"${ncolorAttr()} aria-hidden="true" style="--n:${nameLen};--k:${sizeK()}">
-        <span class="case-kr">${esc(state.ko || '이름')}</span>
-        <i class="seal"><img src="${sealSrc(state.seal)}" alt="" width="48" height="48"></i>
-      </div>`;
-    art = `<div class="case-shot"><div class="art-inner" data-pbg="${state.pbg}">
+    nameMark = (state.ko || state.seal !== 'none') ? `<div class="case-vname" data-tone="${nameTone(state.place.portrait)}"${ncolorAttr()} aria-hidden="true" style="--n:${nameLen};--k:${sizeK()}">
+        ${state.ko ? `<span class="case-kr">${esc(state.ko)}</span>` : ''}
+        ${state.seal !== 'none' ? `<i class="seal"><img src="${sealSrc(state.seal)}" alt="" width="48" height="48"></i>` : ''}
+      </div>` : '';
+    art = `<div class="case-shot"><div class="art-inner" data-pbg="hanji">
       <img src="assets/art/${c.art}.webp" alt="${esc(c.name)} portrait of ${esc(state.name || 'you')}"${filter}>
       ${toneLayer}
       ${nameMark}
@@ -959,10 +966,10 @@ function caseStageHTML(forceTab) {
       <div class="poster case-nameposter" data-tone="light"${ncolorAttr()} style="--n:${koLen}">
         <small>${esc(state.name || 'Your name')}</small>
         <strong style="font-family:${brush.font}">${esc(state.ko || '이름')}</strong>
-        <i class="seal"><img src="${sealSrc(seal.id)}" alt="" width="48" height="48"></i>
+        ${seal.id !== 'none' ? `<i class="seal"><img src="${sealSrc(seal.id)}" alt="" width="48" height="48"></i>` : ''}
       </div>`;
   }
-  return `<div class="case-mock"><div class="case-art" data-pbg="${(forceTab || state.tab) === 'portrait' ? state.pbg : state.bg}"><div class="case-paper" aria-hidden="true"></div>${art}${brand}<span class="case-cam" aria-hidden="true"><b></b><b></b><b></b></span></div><span class="case-tag">${esc(state.caseModel)}</span></div>`;
+  return `<div class="case-mock"><div class="case-art" data-pbg="${(forceTab || state.tab) === 'portrait' ? 'hanji' : state.bg}"><div class="case-paper" aria-hidden="true"></div>${art}${brand}<span class="case-cam" aria-hidden="true"><b></b><b></b><b></b></span></div><span class="case-tag">${esc(state.caseModel)}</span></div>`;
 }
 
 /* 포트레이션 페이지 왼쪽 미리보기 — 액자/폰케이스 두 모습을 오간다. */
@@ -1055,7 +1062,6 @@ function renderSummary() {
     rows.push(['Commission', 'Joseon portrait']);
     rows.push(['Character', `${esc(c.name)} <em>${esc(c.ko)}</em>`]);
     rows.push(['Collection', catLabel(c.cat)]);
-    rows.push(['Background', esc((PORTRAIT_BGS.find(b => b.id === state.pbg) || PORTRAIT_BGS[0]).name)]);
     rows.push(['Photo', state.photo
       ? `<span class="sum-photo"><img src="${state.photo}" alt=""><span><span class="fn">${esc(state.photoName || 'photo')}</span><span class="fs">${esc(state.photoMeta || '')}</span></span></span>`
       : 'Not uploaded yet <em>Add it above</em>']);
@@ -1068,10 +1074,15 @@ function renderSummary() {
     rows.push(['Ground', esc(currentBg().name)]);
     rows.push(['Seal', `${esc(currentSeal().name)} <em>${esc(currentSeal().ko)}</em>`]);
   }
-  rows.push(['Name', `${esc(state.name || '—')} <em>${esc(state.ko || '—')}</em>`]);
-  rows.push(['Name size', (SIZES.find(s => s.id === state.nameSize) || SIZES[1]).name]);
-  rows.push(['Name colour', `${esc(currentNameColor().name)} <em>${esc(state.nameColor === 'auto' ? 'follows the artwork' : currentNameColor().ko)}</em>`]);
-  rows.push(['Placement', (PLACEMENTS[state.tab].find(p => p.id === state.place[state.tab]) || PLACEMENTS[state.tab][0]).name]);
+  if (state.tab === 'portrait') rows.push(['Seal', currentSeal().id === 'none' ? 'None <em>no seal</em>' : `${esc(currentSeal().name)} <em>${esc(currentSeal().ko)}</em>`]);
+  rows.push(['Name', String(state.ko || '').trim()
+    ? `${esc(state.name || '—')} <em>${esc(state.ko)}</em>`
+    : 'None <em>no name printed</em>']);
+  if (String(state.ko || '').trim()) rows.push(['Name size', (SIZES.find(s => s.id === state.nameSize) || SIZES[1]).name]);
+  if (String(state.ko || '').trim()) {
+    rows.push(['Name colour', `${esc(currentNameColor().name)} <em>${esc(state.nameColor === 'auto' ? 'follows the artwork' : currentNameColor().ko)}</em>`]);
+    rows.push(['Placement', (PLACEMENTS[state.tab].find(p => p.id === state.place[state.tab]) || PLACEMENTS[state.tab][0]).name]);
+  }
   rows.push(['Gift note', state.gift ? `${esc(state.gift)}${state.from ? ` <em>— ${esc(state.from)}</em>` : ''}` : 'None']);
   if (state.giftTo.on) {
     const g = state.giftTo;
@@ -1152,11 +1163,13 @@ function summaryText() {
     const c = currentChar();
     lines.push(`Character: ${c.name} (${c.ko}) · ${catLabel(c.cat)}`);
     if (isChild()) lines.push(`Guardian consent: ${state.consent ? 'confirmed' : 'not yet confirmed'}`);
-    lines.push(`Background: ${(PORTRAIT_BGS.find(b => b.id === state.pbg) || PORTRAIT_BGS[0]).name}`);
+    lines.push(`Seal: ${currentSeal().id === 'none' ? 'None' : currentSeal().name}`);
   } else {
     lines.push(`Brush: ${currentBrush().name} · Ground: ${currentBg().name} · Seal: ${currentSeal().name}`);
   }
-  lines.push(`Name: ${state.name || '—'} (${state.ko || '—'}) · ${state.nameSize} · ${(PLACEMENTS[state.tab].find(p => p.id === state.place[state.tab]) || {}).name || ''} · ${currentNameColor().name} lettering`);
+  lines.push(String(state.ko || '').trim()
+    ? `Name: ${state.name || '—'} (${state.ko}) · ${state.nameSize} · ${(PLACEMENTS[state.tab].find(p => p.id === state.place[state.tab]) || {}).name || ''} · ${currentNameColor().name} lettering`
+    : 'Name: None');
   if (state.pkg[state.tab] === 'case') lines.push(`iPhone model: ${state.caseModel}`);
   if (state.gift) lines.push(`Gift note: ${state.gift}${state.from ? ` — ${state.from}` : ''}`);
   if (state.giftTo.on) {
@@ -1197,8 +1210,10 @@ function gumroadURL() {
     if (t.option) u.searchParams.set('option', t.option);
     u.searchParams.set('wanted', 'true');
     u.searchParams.set('quantity', '1');
-    u.searchParams.set('name', state.name || '');
-    u.searchParams.set('ko', state.ko || '');
+    const named = !!String(state.ko || '').trim();
+    u.searchParams.set('name', named ? (state.name || '') : 'None');
+    u.searchParams.set('ko', named ? state.ko : '');
+    if (!named) u.searchParams.set('name_option', 'none');
     u.searchParams.set('name_size', state.nameSize);
     u.searchParams.set('name_color', state.nameColor);
     u.searchParams.set('format', pkgCode(currentPkg().id));
@@ -1211,6 +1226,8 @@ function gumroadURL() {
     if (state.tab === 'portrait') {
       u.searchParams.set('character', currentChar().name);
       u.searchParams.set('subject', catLabel(currentChar().cat));
+      u.searchParams.set('seal', currentSeal().id === 'none' ? 'None' : currentSeal().name);
+      if (currentSeal().id === 'none') u.searchParams.set('seal_option', 'none');
     } else {
       u.searchParams.set('brush', currentBrush().name);
       u.searchParams.set('ground', currentBg().name);
@@ -1361,6 +1378,20 @@ function setFilter(cat) {
 
 function setBrush(id) { state.script = id; syncSelections(); }
 function setSeal(id) { state.seal = id; syncSelections(); }
+/* 이름 없이 — 이름 글씨를 통째로 빼고 그림만 남긴다 */
+function setNoName(on) {
+  state.noName = !!on;
+  if (state.noName) {
+    state._nameMemo = state.name || 'Sophia';
+    state._koMemo = state.ko || transliterate(state._nameMemo);
+    state.name = '';
+    state.ko = '';
+  } else {
+    state.name = state._nameMemo || 'Sophia';
+    state.ko = state._koMemo || transliterate(state.name);
+  }
+  syncSelections();
+}
 function setBg(id) { state.bg = id; syncSelections(); }
 function setTone(id) { state.ctone = id; syncSelections(); }
 function setPbg(id) { state.pbg = id; syncSelections(); }
@@ -1458,12 +1489,17 @@ function bind() {
     const nc = e.target.closest('[data-ncolor]'); if (nc) { setNameColor(nc.dataset.ncolor); return; }
     const pl = e.target.closest('[data-place]'); if (pl) { setPlace(pl.dataset.place, pl.dataset.placeTab); return; }
 
+    const nn = e.target.closest('[data-noname]');
+    if (nn) { setNoName(!state.noName); return; }
+
     const pf = e.target.closest('[data-pvframe]');
     if (pf) { state.pvFrame = pf.dataset.pvframe; syncSelections(); return; }
 
     const arr = e.target.closest('.arr');
     if (arr) {
-      const strip = (arr.closest('.name-block') || arr.parentNode).querySelector('.strip');
+      const strip = arr.dataset.rail
+        ? document.querySelector(arr.dataset.rail)
+        : (arr.closest('.name-block') || arr.parentNode).querySelector('.strip');
       if (strip) strip.scrollBy({ left: Number(arr.dataset.dir) * strip.clientWidth * 0.8, behavior: 'smooth' });
       return;
     }
@@ -1493,6 +1529,7 @@ function bind() {
     if (!input) return;
     input.addEventListener('input', () => {
       state.name = input.value;
+      state.noName = false;
       [el.enName, el.enName2, el.nmName, el.pvName].forEach(other => {
         if (other && other !== input && other.value !== input.value) other.value = input.value;
       });

@@ -167,7 +167,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500&family=East+Sea+Dokdo&family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Yeon+Sung&family=Gugi&family=Gaegu&family=Song+Myung&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261205x">
+<link rel="stylesheet" href="styles.css?v=20261205y">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -210,7 +210,7 @@
 
         <div class="pv-controls">
           <div class="name-block">
-            <div class="name-head"><h3>Category</h3><span class="name-nav"><span class="name-count" id="pvCatCount">63 portraits</span></span></div>
+            <div class="name-head"><h3>Category</h3><span class="name-nav"><span class="name-count" id="pvCatCount">63 portraits</span><button type="button" class="arr" data-dir="-1" data-rail="#pvChips" aria-label="Scroll categories left">‹</button><button type="button" class="arr" data-dir="1" data-rail="#pvChips" aria-label="Scroll categories right">›</button></span></div>
             <div class="chips chips--rail" id="pvChips" role="group" aria-label="Filter portraits">
               <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
               <button type="button" class="chip" data-filter="men" aria-pressed="false">Men</button>
@@ -234,12 +234,7 @@
           </div>
 
           <div class="name-block">
-            <div class="name-head"><h3>Background</h3><span class="name-nav"><span class="name-count">The ground behind the figure</span></span></div>
-            <div class="tonepick" id="pvPBgs" role="group" aria-label="Portrait background"></div>
-          </div>
-
-          <div class="name-block">
-            <div class="name-head"><h3><label for="pvName">Your name on the piece</label></h3><span>English · Hangul</span></div>
+            <div class="name-head"><h3><label for="pvName">Your name on the piece</label></h3><span class="name-nav"><button type="button" class="chip chip--tiny" data-noname aria-pressed="false">No name</button></span></div>
             <div class="nfield name-nfield">
               <span class="pfx">EN</span>
               <input id="pvName" type="text" value="Sophia" placeholder="Sophia" autocomplete="given-name" spellcheck="false" maxlength="26" aria-label="Your name in English">
@@ -490,14 +485,7 @@
             </section>
 
             <section class="sblock">
-              <div class="shead"><span class="snum">04</span><div><h3>Background</h3><p>The ground behind the figure.</p></div></div>
-              <div class="sbody">
-                <div class="tonepick" id="pbgGrid" role="group" aria-label="Portrait background"></div>
-              </div>
-            </section>
-
-            <section class="sblock">
-              <div class="shead"><span class="snum">05</span><div><h3>Format</h3><p>Each piece is made to order in Seoul.</p></div></div>
+              <div class="shead"><span class="snum">04</span><div><h3>Format</h3><p>Each piece is made to order in Seoul.</p></div></div>
               <div class="sbody">
                 <div class="pkgs" id="portraitPkgs" role="radiogroup" aria-label="Portrait format"></div>
                 <div class="casemodel" data-case-box data-case-tab="portrait" hidden>
@@ -783,6 +771,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261205x"></script>
+<script src="app.js?v=20261205y"></script>
 </body>
 </html>
