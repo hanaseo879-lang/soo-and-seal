@@ -1234,7 +1234,8 @@ function gumroadURL() {
     } else {
       u.searchParams.set('brush', currentBrush().name);
       u.searchParams.set('ground', currentBg().name);
-      u.searchParams.set('seal', currentSeal().name);
+      u.searchParams.set('seal', currentSeal().id === 'none' ? 'None' : currentSeal().name);
+      if (currentSeal().id === 'none') u.searchParams.set('seal_option', 'none');
     }
     return u.toString();
   } catch (e) { return t.product; }
