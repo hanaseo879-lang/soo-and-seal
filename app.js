@@ -460,6 +460,7 @@ const state = {
   ko: '소피아',
   gift: '',
   from: '',
+  isGift: false,
   pkg: { portrait: 'framed11', calligraphy: 'digital' },
   caseModel: 'iPhone 16 Pro Max',
   nameSize: 'md',
@@ -496,6 +497,7 @@ function grab() {
    'enName','enName2','giftMsg','giftMsg2','giftFrom','giftFrom2','giftCount','giftCount2',
    'photoInput','dropZone','uploadEmpty','uploadFilled','photoThumb','photoName','photoSize',
    'reviewModal','summaryList','modalTotal','modalDelivery','giftToggle','giftPanel','giftName','giftEmail',
+   'giftModeBar','giftModeOff',
    'giftAddr','giftCity','giftZip','giftCountry','giftHide','payBtn','payNote',
    'trackModal','trackForm','trackOrder','trackEmail','trackBtn','trackOut',
    'toast','siteHeader','pvPoster','pvPicked','namePicked','charIntro','stChips','pvChips'
@@ -625,6 +627,36 @@ function setHangulText() {
 }
 
 /* 선택 상태를 모든 목록에 반영한다. */
+/* ───────────── 3.5 GIFT MODE ─────────────
+   state.isGift 하나로 'Send as a gift' 체크박스·수령인 입력·스튜디오 배너를 함께 맞춘다. */
+function syncGiftMode() {
+  state.giftTo.on = state.isGift;
+  if (el.giftToggle) {
+    el.giftToggle.checked = state.isGift;
+    const wrap = el.giftToggle.closest('.gift-toggle');
+    if (wrap) wrap.classList.toggle('is-on', state.isGift);
+  }
+  if (el.giftPanel) el.giftPanel.hidden = !state.isGift;
+  if (el.giftModeBar) el.giftModeBar.hidden = !state.isGift;
+  document.body.classList.toggle('is-gift-mode', state.isGift);
+}
+function setGiftMode(on, opts) {
+  opts = opts || {};
+  state.isGift = !!on;
+  syncGiftMode();
+  renderSummary();
+  queueUrl();
+  if (!opts.silent) toast(state.isGift
+    ? 'Gift mode on — “Send as a gift” is ticked on Review order.'
+    : 'Gift mode off.');
+}
+/* 첫 화면의 Gift 버튼: 스튜디오로 가면서 선물 모드를 켠다. */
+function startGift() {
+  setGiftMode(true);
+  if (location.hash === '#studio') showView('studio');
+  else location.hash = '#studio';
+}
+
 function syncSelections() {
   $$('[data-char]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.char === state.char)));
   $$('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === state.cat)));
@@ -655,6 +687,7 @@ function syncSelections() {
 
   /* consent */
   const child = state.age === 'child';
+  syncGiftMode();
   $$('[data-consent-box]').forEach(box => {
     box.hidden = !child;
     const chk = $('[data-consent]', box);
@@ -697,7 +730,7 @@ function frameStyle() {
 function posterInner() {
   const bg = currentBg(), tone = currentTone(), seal = currentSeal(), brush = currentBrush();
   const toneHTML = tone.over ? `<div class="poster-tone" aria-hidden="true" style="background:${tone.over};mix-blend-mode:${tone.blend};opacity:${tone.op}"></div>` : '';
-  return `${toneHTML}
+  return `<div class="art-wm" aria-hidden="true"></div>${toneHTML}
     <small>${esc(state.name || 'Your name')}</small>
     <strong style="font-family:${brush.font}">${esc(state.ko || '이름')}</strong>
     <i class="seal"><img src="${sealSrc(seal.id)}" alt="" width="48" height="48"></i>
@@ -732,6 +765,7 @@ function portraitHTML() {
       <img src="assets/art/${c.art}.webp" alt="${esc(c.name)} portrait of ${esc(state.name || 'you')}"${imgFilter}>
       <div class="art-tint" aria-hidden="true"></div>
       ${toneLayer}
+      <div class="art-wm" aria-hidden="true"></div>
       <div class="name-mark" data-tone="${c.tone}" data-place="${state.place.portrait}">
         <span class="name-kr">${esc(state.ko || '이름')}</span>
         <i class="seal"><img src="${sealSrc(state.seal)}" alt="" width="48" height="48"></i>
@@ -744,8 +778,9 @@ function portraitHTML() {
 }
 
 function stageHTML() {
-  if (frameStyle() === 'case') return caseStageHTML();
-  return state.tab === 'portrait' ? portraitHTML() : posterHTML(frameStyle());
+  const piece = frameStyle() === 'case' ? caseStageHTML() : (state.tab === 'portrait' ? portraitHTML() : posterHTML(frameStyle()));
+  return `<div class="stage-piece">${piece}</div>
+    <p class="stage-sign"><i aria-hidden="true"></i>SOO &amp; SEAL · SEOUL</p>`;
 }
 
 /* 아이폰 케이스 — 같은 작품을 케이스 위에 올린 미리보기 */
@@ -760,6 +795,7 @@ function caseStageHTML() {
       <img src="assets/art/${c.art}.webp" alt="${esc(c.name)} portrait of ${esc(state.name || 'you')}"${filter}>
       <div class="art-tint" aria-hidden="true"></div>
       ${toneLayer}
+      <div class="art-wm" aria-hidden="true"></div>
       <div class="name-mark" data-tone="${c.tone}" data-place="${state.place.portrait}">
         <span class="name-kr">${esc(state.ko || '이름')}</span>
         <i class="seal"><img src="${sealSrc(state.seal)}" alt="" width="48" height="48"></i>
@@ -973,6 +1009,7 @@ function refreshOptionLinks() {
         else { q.set('brush', state.script); q.set('seal', state.seal); q.set('bg', state.bg); }
         q.set('tone', state.ctone);
         if (state.name && state.name !== 'Sophia') q.set('name', state.name);
+        if (state.isGift) q.set('gift', '1');
         return '?' + q.toString();
       })() + '#studio';
     });
@@ -991,6 +1028,7 @@ function writeUrl() {
   else { q.set('brush', state.script); q.set('seal', state.seal); q.set('bg', state.bg); }
   q.set('tone', state.ctone);
   if (state.name && state.name !== 'Sophia') q.set('name', state.name);
+  if (state.isGift) q.set('gift', '1');
   const next = location.pathname + '?' + q.toString() + (location.hash || '#portrait');
   if (next !== location.pathname + location.search + location.hash) history.replaceState(null, '', next);
 }
@@ -1001,7 +1039,7 @@ function showView(v) {
   $$('.view').forEach(s => s.classList.toggle('on', s.id === v));
   $$('header nav a').forEach(a => {
     const href = a.getAttribute('href') || '';
-    if (!href.startsWith('#') || a.hasAttribute('data-track')) return;
+    if (!href.startsWith('#') || a.hasAttribute('data-track') || a.hasAttribute('data-gift')) return;
     if (href.slice(1) === v) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
@@ -1051,6 +1089,10 @@ function readParams() {
   if (pbg && PORTRAIT_BGS.some(b => b.id === pbg)) state.pbg = pbg;
   const name = q.get('name');
   if (name) { state.name = name; state.ko = transliterate(name); }
+  /* 선물 모드: ?gift=1 이면 주문 검토의 'Send as a gift' 가 켜진 채로 열린다. */
+  const gift = (q.get('gift') || '').toLowerCase();
+  if (gift === '1' || gift === 'true' || gift === 'yes' || gift === 'on') state.isGift = true;
+  state.giftTo.on = state.isGift;
   /* 나이와 캐릭터가 어긋나면 캐릭터 쪽에 맞춘다. */
   const c = byId(state.char);
   if (c) state.age = isChildCat(c) ? 'child' : (state.age === 'child' ? 'adult' : state.age);
@@ -1150,6 +1192,17 @@ function bind() {
   /* hash router */
   window.addEventListener('hashchange', () => showView(location.hash.slice(1)));
 
+  /* 저작권 보호: 갤러리·미리보기 이미지의 우클릭 저장과 드래그 저장을 막는다. */
+  const protectTarget = e => e.target && e.target.closest && e.target.closest('img, .art-frame, .poster, .case-mock, .ex, .stage-host, .review-visual');
+  document.addEventListener('contextmenu', e => {
+    if (!protectTarget(e)) return;
+    e.preventDefault();
+    toast('© SOO & SEAL — this preview is protected. For a clean copy, write to ' + CONFIG.brand.email + '.');
+  });
+  document.addEventListener('dragstart', e => {
+    if (protectTarget(e)) e.preventDefault();
+  });
+
   /* tabs */
   $$('.tab').forEach(t => t.addEventListener('click', () => { state.tab = t.dataset.tab; syncSelections(); }));
 
@@ -1167,6 +1220,7 @@ function bind() {
       return;
     }
     if (e.target.closest('[data-track]')) { e.preventDefault(); openTrack(); return; }
+    if (e.target.closest('[data-gift]')) { e.preventDefault(); startGift(); return; }
     if (e.target.closest('[data-privacy]')) { e.preventDefault(); location.hash = 'privacy'; return; }
 
     const ch = e.target.closest('[data-char]'); if (ch) { selectChar(ch.dataset.char); return; }
@@ -1270,12 +1324,7 @@ function bind() {
 
   /* gift delivery */
   if (el.giftToggle) {
-    const syncGift = () => {
-      state.giftTo.on = el.giftToggle.checked;
-      el.giftPanel.hidden = !state.giftTo.on;
-      el.giftToggle.closest('.gift-toggle').classList.toggle('is-on', state.giftTo.on);
-      renderSummary();
-    };
+    const syncGift = () => setGiftMode(el.giftToggle.checked, { silent: true });
     el.giftToggle.addEventListener('change', syncGift);
     [[el.giftName,'name'],[el.giftEmail,'email'],[el.giftAddr,'addr'],[el.giftCity,'city'],[el.giftZip,'zip'],[el.giftCountry,'country'],[el.giftHide,'hide']]
       .forEach(([node, key]) => {
@@ -1285,6 +1334,9 @@ function bind() {
         node.addEventListener('change', upd);
       });
   }
+
+  /* gift mode banner: turn off */
+  if (el.giftModeOff) el.giftModeOff.addEventListener('click', () => setGiftMode(false));
 
   /* pay */
   if (el.payBtn) el.payBtn.addEventListener('click', () => {
