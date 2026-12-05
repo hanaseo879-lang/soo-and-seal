@@ -794,7 +794,7 @@ function caseStageHTML() {
     const toneLayer = tone.over ? `<div class="art-tone" aria-hidden="true" style="background:${tone.over};mix-blend-mode:${tone.blend};opacity:${tone.op}"></div>` : '';
     const filter = tone.img && tone.img !== 'none' ? ` style="filter:${tone.img}"` : '';
     /* 이름·낙관·브랜드 인장은 카메라 오른쪽 위 여백에 — 왼쪽 위(카메라 자리)를 쓰지 않는다 */
-    nameMark = `<div class="name-mark case-name" data-tone="${c.tone}">
+    nameMark = `<div class="name-mark case-name">
         <span class="name-kr">${esc(state.ko || '이름')}</span>
         <i class="seal"><img src="${sealSrc(state.seal)}" alt="" width="48" height="48"></i>
         <span class="name-brand">SOO &amp; SEAL · SEOUL</span>
