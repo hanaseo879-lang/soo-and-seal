@@ -509,9 +509,15 @@ const ART_LUM = {
 const nameTone = (place) => {
   const m = ART_LUM[currentChar().art];
   const pl = place || state.place.portrait;
-  const lum = m ? (pl === 'tl' ? m[1] : m[0]) : 0.55;
+  let lum = m ? (pl === 'tl' ? m[1] : m[0]) : 0.55;
+  /* 바탕(portrait background)·색조가 어둡게 덮으면 실제 밝기는 더 낮다 */
+  lum *= ({ hanji: 1, palace: 0.96, sumuk: 0.82, indigo: 0.62 })[state.pbg] || 1;
+  lum *= ({ gold: 1, blue: 0.82, pink: 1.08, mint: 1.02, coral: 0.96, indigo: 0.6 })[state.ctone] || 1;
   return lum < 0.28 ? 'light' : 'dark';
 };
+/* 캘리그라피 포스터 글씨 톤 — 바탕 그림(8종)이나 색조가 어둡우면 금빛 크림 글씨 */
+const posterTone = () =>
+  (currentBg().tone === 'dark' || currentTone().dark) ? 'dark' : 'light';
 const currentPkg = () => PACKAGES[state.tab].find(p => p.id === state.pkg[state.tab]) || PACKAGES[state.tab][0];
 const isChildCat = c => !!c && (c.cat === 'boys' || c.cat === 'girls');
 const isChild = () => isChildCat(currentChar());
@@ -777,7 +783,7 @@ function posterInner() {
 function posterHTML(frame) {
   const bg = currentBg();
   const corner = state.place.calligraphy === 'corner';
-  const poster = `<div class="poster${corner ? ' corner' : ''}" data-tone="${bg.tone}" style="background-image:url('assets/bg/${bg.img}.webp')">${posterInner()}</div>`;
+  const poster = `<div class="poster${corner ? ' corner' : ''}" data-tone="${posterTone()}" style="background-image:url('assets/bg/${bg.img}.webp')">${posterInner()}</div>`;
   if (frame === 'print') return `<div class="poster-print">${poster}</div>`;
   if (frame === 'digital') return poster;
   return `<div class="poster-framed" data-frame="${frame}">${poster}</div>`;
@@ -786,7 +792,7 @@ function paintPosters() {
   const node = el.pvPoster;
   if (!node) return;
   const bg = currentBg();
-  node.dataset.tone = bg.tone;
+  node.dataset.tone = posterTone();
   node.style.backgroundImage = `url('assets/bg/${bg.img}.webp')`;
   node.classList.toggle('corner', state.place.calligraphy === 'corner');
   node.innerHTML = posterInner();
