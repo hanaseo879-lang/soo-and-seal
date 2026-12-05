@@ -492,9 +492,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 /* 캘리그라피 케이스 — 그림은 아래쪽에 깔고(center bottom·cover), 이름·낙관은 위쪽 여백(상단 26.5~45%)에 올려 그림과 겹치지 않게 */
 .case-print{position:absolute;left:0;right:0;bottom:0;height:50%;z-index:1;background:center bottom/cover no-repeat;overflow:hidden;-webkit-mask-image:linear-gradient(to top,#000 86%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(to top,#000 86%,rgba(0,0,0,0) 100%)}
 .case-print::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:4;background:linear-gradient(90deg,rgba(176,136,58,0),rgba(176,136,58,.5) 20%,rgba(176,136,58,.5) 80%,rgba(176,136,58,0))}
-.case-nameposter{position:absolute;left:0;right:0;top:0;height:50%;z-index:2;margin:0;max-width:none;aspect-ratio:auto;border-radius:0;box-shadow:none;background:none;justify-content:flex-start;padding:56% 12px 0}
+.case-nameposter{position:absolute;left:0;right:0;top:0;height:50%;z-index:2;margin:0;max-width:none;aspect-ratio:auto;border-radius:0;box-shadow:none;background:none;justify-content:flex-start;padding:52% 12px 0}
 .case-nameposter small{font-size:11px;letter-spacing:.22em;opacity:.8}
-.case-nameposter strong{font-size:min(46px,calc(168px / var(--n,3)));line-height:1.12;max-width:100%}
+.case-nameposter strong{font-size:min(42px,calc(150px / var(--n,3)));line-height:1.12;max-width:100%}
 .case-nameposter .seal{position:static;width:18px;height:18px;margin-top:5px}
 .case-nameposter .po-gift,.case-nameposter .po-from{display:none}
 /* 카메라 섬 — 실제 카메라 모듈 크기(가로 40%·세로 23%), 위치는 왼쪽 위. 안전 여백(위 33%)보다 작다 */

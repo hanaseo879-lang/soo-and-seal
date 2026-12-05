@@ -916,7 +916,8 @@ function fitStage(host, standalone) {
     if (seal) { const ss = Math.max(14, Math.min(w * 0.10, size * 0.95)); seal.style.width = ss + 'px'; seal.style.height = ss + 'px'; }
   }
   const strong = (host ? host.querySelector('.poster strong') : null) || (standalone && standalone.matches('.poster') ? standalone.querySelector('strong') : null);
-  if (strong) {
+  /* 케이스 이름은 위 여백 안에 들어가야 해서 CSS 고정 크기를 쓴다 (fitStage 계산 제외) */
+  if (strong && !strong.closest('.case-nameposter')) {
     strong.style.fontSize = '100px';
     const at100 = strong.getBoundingClientRect().width || 100 * Math.max(1, strong.textContent.replace(/\s/g, '').length);
     const pw = (standalone && standalone.matches('.poster') ? standalone.clientWidth : (poster ? poster.clientWidth : w)) || w;
