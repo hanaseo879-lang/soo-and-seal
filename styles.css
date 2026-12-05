@@ -945,3 +945,6 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 #name .nfield input{min-height:40px}
 #name .opts--row .opt span{-webkit-line-clamp:1}
 #name .opts--row .opt{padding:7px 9px}
+
+.name-actions{display:flex;align-items:center;gap:6px}
+.name-head{align-items:center}
