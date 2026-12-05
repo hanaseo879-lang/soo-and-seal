@@ -850,7 +850,9 @@ function syncSelections() {
 
   /* studio name fields + Name·Portrait 섹션 입력창 하나로 동기화 */
   [el.enName, el.enName2, el.nmName, el.pvName].forEach(input => {
-    if (input && input.value !== state.name) input.value = state.name;
+    if (!input) return;
+    if (input.value !== state.name) input.value = state.name;
+    input.disabled = !!state.noName && input === el.pvName;
   });
   setHangulText();
 
@@ -907,7 +909,7 @@ function portraitHTML(forceFrame) {
   const toneLayer = tone.over ? `<div class="art-tone" aria-hidden="true" style="background:${tone.over};mix-blend-mode:${tone.blend};opacity:${tone.op}"></div>` : '';
   const imgFilter = tone.img && tone.img !== 'none' ? ` style="filter:${tone.img}"` : '';
   const sealOn = state.seal !== 'none';
-  const nameOn = !!String(state.ko || '').trim();
+  const nameOn = !state.noName && !!String(state.ko || '').trim();
   return `<div class="art-frame" data-frame="${forceFrame || frameStyle()}">
     <div class="art-mat"><div class="art-inner" data-pbg="hanji">
       <img src="assets/art/${c.art}.webp" alt="${esc(c.name)} portrait"${imgFilter}>
@@ -947,8 +949,8 @@ function caseStageHTML(forceTab) {
     /* 이름·낙관은 초상화 안 오른쪽 위 여백에 배경·테두리 없이 세로로 작게. 얼굴·머리 장식과 겹치지 않는 자리. */
     const nameLen = Math.max(1, String(state.ko || '이름').replace(/\s/g, '').length);
     /* 인쇄 시안과 같은 비율 — 초상화 폭의 7%(이름이 길면 높이에 맞춰 줄임), 크기 선택값 k 적용 */
-    nameMark = (state.ko || state.seal !== 'none') ? `<div class="case-vname" data-tone="${nameTone(state.place.portrait)}"${ncolorAttr()} aria-hidden="true" style="--n:${nameLen};--k:${sizeK()}">
-        ${state.ko ? `<span class="case-kr">${esc(state.ko)}</span>` : ''}
+    nameMark = ((state.ko && !state.noName) || state.seal !== 'none') ? `<div class="case-vname" data-tone="${nameTone(state.place.portrait)}"${ncolorAttr()} aria-hidden="true" style="--n:${nameLen};--k:${sizeK()}">
+        ${(state.ko && !state.noName) ? `<span class="case-kr">${esc(state.ko)}</span>` : ''}
         ${state.seal !== 'none' ? `<i class="seal"><img src="${sealSrc(state.seal)}" alt="" width="48" height="48"></i>` : ''}
       </div>` : '';
     art = `<div class="case-shot"><div class="art-inner" data-pbg="hanji">
@@ -1075,11 +1077,12 @@ function renderSummary() {
     rows.push(['Seal', `${esc(currentSeal().name)} <em>${esc(currentSeal().ko)}</em>`]);
   }
   if (state.tab === 'portrait') rows.push(['Seal', currentSeal().id === 'none' ? 'None <em>no seal</em>' : `${esc(currentSeal().name)} <em>${esc(currentSeal().ko)}</em>`]);
-  rows.push(['Name', String(state.ko || '').trim()
+  const named = !state.noName && !!String(state.ko || '').trim();
+  rows.push(['Name', named
     ? `${esc(state.name || '—')} <em>${esc(state.ko)}</em>`
     : 'None <em>no name printed</em>']);
-  if (String(state.ko || '').trim()) rows.push(['Name size', (SIZES.find(s => s.id === state.nameSize) || SIZES[1]).name]);
-  if (String(state.ko || '').trim()) {
+  if (named) rows.push(['Name size', (SIZES.find(s => s.id === state.nameSize) || SIZES[1]).name]);
+  if (named) {
     rows.push(['Name colour', `${esc(currentNameColor().name)} <em>${esc(state.nameColor === 'auto' ? 'follows the artwork' : currentNameColor().ko)}</em>`]);
     rows.push(['Placement', (PLACEMENTS[state.tab].find(p => p.id === state.place[state.tab]) || PLACEMENTS[state.tab][0]).name]);
   }
@@ -1167,7 +1170,7 @@ function summaryText() {
   } else {
     lines.push(`Brush: ${currentBrush().name} · Ground: ${currentBg().name} · Seal: ${currentSeal().name}`);
   }
-  lines.push(String(state.ko || '').trim()
+  lines.push((!state.noName && String(state.ko || '').trim())
     ? `Name: ${state.name || '—'} (${state.ko}) · ${state.nameSize} · ${(PLACEMENTS[state.tab].find(p => p.id === state.place[state.tab]) || {}).name || ''} · ${currentNameColor().name} lettering`
     : 'Name: None');
   if (state.pkg[state.tab] === 'case') lines.push(`iPhone model: ${state.caseModel}`);
@@ -1210,7 +1213,7 @@ function gumroadURL() {
     if (t.option) u.searchParams.set('option', t.option);
     u.searchParams.set('wanted', 'true');
     u.searchParams.set('quantity', '1');
-    const named = !!String(state.ko || '').trim();
+    const named = !state.noName && !!String(state.ko || '').trim();
     u.searchParams.set('name', named ? (state.name || '') : 'None');
     u.searchParams.set('ko', named ? state.ko : '');
     if (!named) u.searchParams.set('name_option', 'none');
@@ -1381,14 +1384,9 @@ function setSeal(id) { state.seal = id; syncSelections(); }
 /* 이름 없이 — 이름 글씨를 통째로 빼고 그림만 남긴다 */
 function setNoName(on) {
   state.noName = !!on;
-  if (state.noName) {
-    state._nameMemo = state.name || 'Sophia';
-    state._koMemo = state.ko || transliterate(state._nameMemo);
-    state.name = '';
-    state.ko = '';
-  } else {
-    state.name = state._nameMemo || 'Sophia';
-    state.ko = state._koMemo || transliterate(state.name);
+  if (!state.noName && !String(state.ko || '').trim()) {
+    state.name = state.name || 'Sophia';
+    state.ko = transliterate(state.name);
   }
   syncSelections();
 }
