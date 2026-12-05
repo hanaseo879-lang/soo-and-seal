@@ -234,6 +234,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .name-head h3{margin:0;font-size:17px}
 .name-head h3 label{cursor:pointer}
 .name-head span{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.name-nav{display:none;align-items:center;gap:6px}
+.name-count{font-size:12.5px;color:var(--muted)}
 .name-nfield{position:relative}
 .name-nfield input{padding-right:92px}
 .name-nfield output{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-family:var(--kbrush);font-size:19px;line-height:1;color:var(--ink);pointer-events:none;max-width:88px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -250,16 +252,15 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .rail--bg .sty{flex-basis:82px;padding-bottom:2px}
 .rail--bg .sty img{border-radius:8px}
 .rail--bg .sty span{font-size:12px;margin-top:5px}
-.name-workbench .arr{display:none;top:50%;transform:translateY(-50%);width:30px;height:30px;font-size:18px}
-.name-workbench .arr[data-dir="-1"]{left:0}
-.name-workbench .arr[data-dir="1"]{right:0}
+.name-workbench .arr{display:none;position:static;width:26px;height:26px;padding:0;font-size:16px;line-height:1}
+.name-workbench .arr[data-dir="-1"],.name-workbench .arr[data-dir="1"]{left:auto;right:auto}
 @media(min-width:900px){
   .name-workbench{grid-template-columns:minmax(0,352px) minmax(0,1fr);gap:34px;align-items:start}
   .name-preview{position:sticky;top:calc(var(--nav-h) + 18px)}
   .name-preview .poster--hero{max-width:352px}
   .name-controls{gap:12px}
-  .rail-wrap{padding:0 22px}
-  .name-workbench .arr{display:block}
+  .name-nav{display:flex}
+  .name-workbench .arr{display:inline-flex;align-items:center;justify-content:center}
 }
 
 /* ───────────── 6. SAJU ───────────── */

@@ -1279,7 +1279,7 @@ function bind() {
 
     const arr = e.target.closest('.arr');
     if (arr) {
-      const strip = arr.parentNode.querySelector('.strip');
+      const strip = (arr.closest('.name-block') || arr.parentNode).querySelector('.strip');
       if (strip) strip.scrollBy({ left: Number(arr.dataset.dir) * strip.clientWidth * 0.8, behavior: 'smooth' });
       return;
     }
