@@ -791,3 +791,37 @@ h2 em{font-style:italic}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   .reveal{opacity:1;transform:none}
 }
+
+/* ───────────── 12. PRIVACY POLICY & GUARDIAN CONSENT ───────────── */
+.consent{
+  display:flex;gap:11px;align-items:flex-start;margin-top:14px;padding:12px 14px;
+  border:1px solid var(--line-2);background:var(--paper-2);border-radius:10px;
+  font-family:var(--sans);font-size:12.5px;line-height:1.55;color:var(--ink-2);cursor:pointer;
+}
+.consent[hidden]{display:none}
+.consent input{margin:2px 0 0;width:15px;height:15px;accent-color:var(--accent);flex:none;cursor:pointer}
+.consent.is-alert{border-color:var(--accent);box-shadow:0 0 0 3px rgba(158,43,34,.10);animation:consentNudge .4s var(--ease)}
+@keyframes consentNudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-4px)}60%{transform:translateX(4px)}}
+.up-privacy{margin-top:7px;color:var(--muted)}
+.up-privacy .link{font-size:inherit;color:var(--accent)}
+.privacy-dlg{border:0;padding:0;background:transparent;width:min(660px,92vw);max-height:86vh;color:var(--ink)}
+.privacy-dlg::backdrop{background:rgba(17,17,17,.5);backdrop-filter:blur(4px)}
+.privacy-card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px;
+  padding:34px 36px 28px;max-height:86vh;overflow:auto;box-shadow:var(--shadow-2)}
+.privacy-card h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.15;margin:2px 0 8px}
+.privacy-card h3{font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:22px 0 7px}
+.privacy-card p,.privacy-card li{font-family:var(--sans);font-size:13px;line-height:1.62;color:var(--ink-2);margin:0}
+.privacy-card ul{margin:0 0 0 17px;padding:0;display:grid;gap:7px}
+.privacy-card a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.privacy-lead{color:var(--muted)}
+.privacy-fine{color:var(--muted-2);font-size:11px;margin-top:18px !important}
+.privacy-x{position:absolute;top:14px;right:14px;margin:0}
+.privacy-x button{width:34px;height:34px;border:1px solid var(--line);background:var(--paper);border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;padding:0}
+.privacy-x button:hover{border-color:var(--ink)}
+.privacy-x svg{width:14px;height:14px;fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round}
+@media (max-width:600px){
+  .privacy-card{padding:28px 22px 22px;border-radius:14px}
+  .privacy-card h2{font-size:25px}
+}

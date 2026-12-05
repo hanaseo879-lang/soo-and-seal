@@ -127,6 +127,7 @@
                 <p class="up-title">Drop a photo here</p>
                 <p class="up-sub">or <button type="button" class="link" id="browseBtn">browse files</button> — JPG or PNG, up to 10&nbsp;MB</p>
                 <p class="up-fine">Front-facing, daylight, no hat. A phone portrait is enough.</p>
+                <p class="up-fine up-privacy">Used only for your piece, deleted within 7 days of shipping. <button type="button" class="link" data-privacy>Privacy Policy</button></p>
               </div>
               <div class="upload-filled" id="uploadFilled" hidden>
                 <img id="photoThumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Your uploaded photograph">
@@ -158,6 +159,10 @@
               <!-- Child · Baby (0–11): 전용 아이 초상화 4점(세자·옹주·꼬마 선비·현대 믹스)으로 열려 있다. app.js 의 CHILD_AGE_ENABLED 스위치로 켜고 끈다. -->
               <button class="chip" data-age="child" role="radio" aria-checked="false">Child · Baby<small>0–11</small></button>
             </div>
+            <label class="consent" id="guardianConsent" hidden>
+              <input type="checkbox" id="guardianCheck">
+              <span>I confirm I am the parent/legal guardian or have permission to upload this photo (required for minors).</span>
+            </label>
           </section>
 
           <section class="field-group">
@@ -513,7 +518,7 @@
   <div class="wrap footer-base">
     <p>© <span data-brand="since">2026</span> <span data-brand="name">SOO &amp; SEAL</span>. All artwork made to order.</p>
     <p class="footer-pay">PayPal · Visa · Mastercard · Gumroad <em>(coming soon)</em></p>
-    <p class="footer-links"><a href="#" aria-disabled="true">Privacy</a><a href="#" aria-disabled="true">Terms</a></p>
+    <p class="footer-links"><a href="#privacy" data-privacy>Privacy Policy</a><a href="#" aria-disabled="true">Terms</a></p>
   </div>
 </footer>
 
@@ -523,6 +528,35 @@
   <div class="mbar-meta"><b id="mbarTitle">Queen</b><span id="mbarSub">소피아 · 11 × 14 framed</span></div>
   <div class="mbar-right"><b id="mbarPrice">$89</b><button class="btn btn-primary btn-sm" id="mbarBtn" type="button">Review</button></div>
 </div>
+
+<!-- ───────────── PRIVACY POLICY ───────────── -->
+<dialog class="privacy-dlg" id="privacyDlg" aria-labelledby="privacyTitle">
+  <div class="privacy-card">
+    <form method="dialog" class="privacy-x"><button type="submit" aria-label="Close privacy policy">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button></form>
+    <p class="eyebrow">Privacy</p>
+    <h2 id="privacyTitle">Privacy Policy</h2>
+    <p class="privacy-lead">Short and specific — how we treat the photograph you send us.</p>
+
+    <h3>Your photo</h3>
+    <ul>
+      <li>We use the photograph you upload <b>only to make your portrait or calligraphy</b>. It is never used for advertising, never sold, and never shown on this website.</li>
+      <li>It stays in your browser until you order; after that it is held on our server only while the piece is being made.</li>
+      <li>Original photos are <b>deleted from our servers automatically within 7 days</b> after your piece ships. Ask us to delete yours sooner at <a href="mailto:hello@sooandseal.com" data-brand="email-link">hello@sooandseal.com</a> and we remove it right away.</li>
+    </ul>
+
+    <h3>Children</h3>
+    <p>If you order a portrait of a child or baby, you must be the <b>parent or legal guardian</b>, or have their permission. We ask you to confirm this before the photo is uploaded, and the same 7-day deletion applies.</p>
+
+    <h3>What we keep</h3>
+    <p>Order details — name, shipping address, email, and the artwork we made for you — are kept to fulfil your order and meet tax rules. We do not send marketing mail unless you ask for it.</p>
+
+    <h3>Questions</h3>
+    <p>Write to <a href="mailto:hello@sooandseal.com" data-brand="email-link">hello@sooandseal.com</a> — a person answers, usually within a day.</p>
+    <p class="privacy-fine">Last updated: 5 December 2026</p>
+  </div>
+</dialog>
 
 <!-- ───────────── CHECKOUT MODAL ───────────── -->
 <div class="modal" id="checkoutModal" aria-hidden="true">

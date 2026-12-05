@@ -77,6 +77,13 @@ h3{font-size:22px;margin:40px 0 6px}
 .arr[data-dir="-1"]{left:-12px}.arr[data-dir="1"]{right:-12px}
 .picked{margin-top:4px;font-size:15px;color:var(--muted)}
 .picked b{color:var(--ink)}
+.consent{display:flex;gap:11px;align-items:flex-start;margin:14px 0 6px;padding:12px 14px;border:1px solid var(--line,rgba(0,0,0,.12));border-radius:10px;background:rgba(0,0,0,.025);font-size:14px;line-height:1.55;cursor:pointer}
+.consent[hidden]{display:none}
+.consent input{margin:3px 0 0;width:16px;height:16px;accent-color:var(--seal,#9e2b22);flex:none;cursor:pointer}
+.consent em{display:block;font-style:normal;color:var(--seal,#9e2b22);font-size:13px;margin-top:3px}
+.consent em[hidden]{display:none}
+.consent.is-alert{border-color:var(--seal,#9e2b22);box-shadow:0 0 0 3px rgba(158,43,34,.10);animation:cnudge .4s ease}
+@keyframes cnudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-4px)}60%{transform:translateX(4px)}}
 @font-face{font-family:"K-Brush";src:url(assets/fonts/k-brush.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"K-Black";src:url(assets/fonts/k-black.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"K-Myeongjo";src:url(assets/fonts/k-myeongjo.woff2) format("woff2");font-display:swap}
@@ -302,6 +309,10 @@ nav a{padding:6px 5px;font-size:13px}
 <button type="button" class="sty" data-q="age=child&amp;char=doljanchi-boy" data-cat="boy" aria-pressed="false"><img src="assets/thumbs/art-49-doljanchi-boy.webp" alt="Boy at his first birthday dolsang table" width="480" height="600" loading="lazy" onerror="this.closest('.sty').classList.add('miss')"><span>Korean 1st birthday (boy)</span></button>
 </div><button type="button" class="arr" data-dir="1" aria-label="Scroll right">›</button></div>
 <p class="picked" data-for="portrait" aria-live="polite">No character picked yet. You can also choose in the studio.</p>
+<label class="consent" id="childConsent" hidden>
+<input type="checkbox" id="childConsentCheck">
+<span>I confirm I am the parent/legal guardian or have permission to upload this photo (required for minors).<em class="consent-warn" id="childConsentWarn" hidden>Please tick the box to continue.</em></span>
+</label>
 <h3>Choose your option</h3>
 <p class="lead">Pick a format. Next, you upload your photo and see a live preview. Nothing is charged until you approve.</p>
 <div class="opts" data-tab="portrait">
@@ -408,23 +419,41 @@ nav a{padding:6px 5px;font-size:13px}
 <details><summary>How is my artwork made?</summary><p>Portraits are generated with AI from your photo and the character you choose. They are not hand-painted. Prints and frames are produced by our printing partner and shipped to you with tracking.</p></details>
 <details><summary>Will the portrait look like me?</summary><p>The face and hair come from your photo, so a sharp, front-facing photo works best. You can ask for changes on your proof before anything is printed.</p></details>
 <details><summary>How long does it take?</summary><p>Your digital proof arrives within 48 hours of your order. Prints and frames are made after you approve, then shipped with tracking. Delivery time depends on your country.</p></details>
-<details><summary>What happens to my photo?</summary><p>Your photo is used only to make your artwork. For children, please upload only with a parent or guardian's consent. To delete your photo, email hello@sooandseal.com.</p></details>
+<details><summary>What happens to my photo?</summary><p>Your photo is used only to make your artwork and is never published on this website. It is deleted from our servers automatically within 7 days after your piece ships, or right away if you ask us at hello@sooandseal.com. For children, please upload only with a parent or guardian's consent. See our <a href="#privacy">Privacy Policy</a>.</p></details>
 <details><summary>Can I get a refund?</summary><p>Each piece is made just for you, so orders are final once you approve the proof. If a print arrives damaged, we remake it.</p></details>
 </div>
 </section>
 </main>
 
+<section class="view" id="privacy">
+<div class="wrap">
+<h2>Privacy Policy</h2>
+<p class="lead">Short and specific — how we treat the photograph you send us.</p>
+<h3>Your photo</h3>
+<p>We use the photograph you upload <b>only to make your portrait or calligraphy</b>. It is never used for advertising, never sold, and never shown on this website.</p>
+<p>Original photos are <b>deleted from our servers automatically within 7 days</b> after your piece ships. Ask us to delete yours sooner at <a href="mailto:hello@sooandseal.com">hello@sooandseal.com</a> and we remove it right away.</p>
+<h3>Children</h3>
+<p>If you order a portrait of a child or baby, you must be the <b>parent or legal guardian</b>, or have their permission. We ask you to confirm this before the photo is uploaded, and the same 7-day deletion applies.</p>
+<h3>What we keep</h3>
+<p>Order details — name, shipping address, email, and the artwork we made for you — are kept to fulfil your order and meet tax rules. We do not send marketing mail unless you ask for it.</p>
+<h3>Questions</h3>
+<p>Write to <a href="mailto:hello@sooandseal.com">hello@sooandseal.com</a> — a person answers, usually within a day.</p>
+<p class="lead" style="font-size:13px;opacity:.7">Last updated: 5 December 2026</p>
+</div>
+</section>
+
 <footer>
 <div class="wrap">
 <span>© 2026 SOO &amp; SEAL</span>
 <a href="mailto:hello@sooandseal.com">hello@sooandseal.com</a>
+<a href="#privacy">Privacy Policy</a>
 </div>
 </footer>
 <script>
-(function(){var v=["portrait","name","saju","faq"];
+(function(){var v=["portrait","name","saju","faq","privacy"];
 function show(){var h=location.hash.slice(1);if(v.indexOf(h)<0)h="portrait";
-v.forEach(function(n){document.getElementById(n).classList.toggle("on",n===h);
-var a=document.querySelector('nav a[href="#'+n+'"]');if(n===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+v.forEach(function(n){var s=document.getElementById(n);if(s)s.classList.toggle("on",n===h);
+var a=document.querySelector('nav a[href="#'+n+'"]');if(!a)return;if(n===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
 window.scrollTo(0,0);}
 window.addEventListener("hashchange",show);show();})();
 </script>
@@ -453,6 +482,21 @@ st.querySelectorAll(".sty").forEach(function(c){c.hidden=!(f==="all"||(" "+c.dat
 var d1=document.querySelector('.fnt[data-q="script=brush"]'),d2=document.querySelector('.sty[data-q="bg=hanji"]');
 var d3=document.querySelector('.sealopt[data-seal="lotus"]');
 if(d1)pick(d1);if(d2)pick(d2);if(d3)pick(d3);
+})();
+</script>
+<script>
+/* 보호자 동의 — Child 캐릭터를 골랐을 때만 체크박스를 보여 주고, 동의 없이는 주문으로 넘어가지 않는다. */
+(function(){
+var box=document.getElementById("childConsent"),chk=document.getElementById("childConsentCheck"),warn=document.getElementById("childConsentWarn");
+if(!box||!chk)return;
+var child=false;
+function show(v){child=v;box.hidden=!v;if(!v)chk.checked=false;if(warn)warn.hidden=true;box.classList.remove("is-alert");}
+document.addEventListener("click",function(e){
+var c=e.target.closest(".sty");if(c){show(/age=child/.test(c.dataset.q||""));return;}
+var a=e.target.closest('.opts a.opt');if(!a||!child)return;
+if(!chk.checked){e.preventDefault();if(warn)warn.hidden=false;box.classList.add("is-alert");box.scrollIntoView({block:"center",behavior:"smooth"});}
+});
+chk.addEventListener("change",function(){if(chk.checked&&warn)warn.hidden=true;box.classList.remove("is-alert");});
 })();
 </script>
 <script>

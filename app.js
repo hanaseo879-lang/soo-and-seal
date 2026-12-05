@@ -1382,3 +1382,51 @@ document.addEventListener('DOMContentLoaded', init);
 
 /* exposed for checking the transliteration engine */
 window.SS = { transliterate, phonemize, tokensToHangul };
+
+/* ───────────── 13. PRIVACY POLICY & GUARDIAN CONSENT ───────────── */
+(function () {
+  const dlg = document.getElementById('privacyDlg');
+  if (dlg) {
+    document.querySelectorAll('[data-privacy]').forEach(b => b.addEventListener('click', e => {
+      e.preventDefault();
+      if (typeof dlg.showModal === 'function') dlg.showModal();
+      else dlg.setAttribute('open', '');
+    }));
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  }
+
+  const chips = document.getElementById('ageChips');
+  const wrap = document.getElementById('guardianConsent');
+  const tick = document.getElementById('guardianCheck');
+  if (!chips || !wrap) return;
+
+  const isChild = () => {
+    const on = chips.querySelector('.chip.is-active');
+    return !!on && on.dataset.age === 'child';
+  };
+  const sync = () => {
+    const child = isChild();
+    wrap.hidden = !child;
+    if (!child && tick) tick.checked = false;
+  };
+  /* setAge() 가 먼저 상태를 바꾸고, 이벤트가 올라온 뒤에 맞춘다. */
+  chips.addEventListener('click', () => setTimeout(sync, 0));
+  document.addEventListener('DOMContentLoaded', sync);
+  sync();
+
+  /* 아이 초상화는 보호자 확인 없이는 주문 검토로 넘어가지 않는다. */
+  const review = document.getElementById('reviewBtn');
+  const mbar = document.getElementById('mbarBtn');
+  const guard = e => {
+    if (state.tab === 'portrait' && state.age === 'child' && tick && !tick.checked) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      sync();
+      wrap.scrollIntoView({block: 'center', behavior: 'smooth'});
+      wrap.classList.add('is-alert');
+      setTimeout(() => wrap.classList.remove('is-alert'), 1600);
+      toast('Please confirm you are the parent or guardian before continuing.');
+    }
+  };
+  [review, mbar].forEach(b => { if (b) b.addEventListener('click', guard, true); });
+})();
