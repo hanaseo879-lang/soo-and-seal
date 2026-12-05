@@ -167,7 +167,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500&family=East+Sea+Dokdo&family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Yeon+Sung&family=Gugi&family=Gaegu&family=Song+Myung&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261205a">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -392,13 +392,10 @@
             </section>
 
             <section class="sblock">
-              <div class="shead"><span class="snum">02</span><div><h3>Who is it for?</h3><p>The age changes the costume and the way the portrait is composed.</p></div></div>
+              <div class="shead"><span class="snum">02</span><div><h3>Choose a character</h3><p id="charIntro">All forty-three — men, women, couples &amp; families, kids and pets. Each is painted around your own face.</p></div></div>
               <div class="sbody">
-                <div class="chips" id="ageChips" role="group" aria-label="Subject age">
-                  <button type="button" class="chip" data-age="adult" aria-pressed="true">Adult</button>
-                  <button type="button" class="chip" data-age="youth" aria-pressed="false">Youth · Teen <i class="n">12–19</i></button>
-                  <button type="button" class="chip" data-age="child" aria-pressed="false">Child · Baby <i class="n">0–11</i></button>
-                </div>
+                <div class="chips" id="stChips" role="group" aria-label="Filter characters"></div>
+                <div class="sgrid" id="stGrid" role="group" aria-label="Portrait character"></div>
                 <label class="consent" data-consent-box hidden>
                   <input type="checkbox" data-consent>
                   <span>I confirm I am the parent or legal guardian, or have their permission, to upload this child’s photo.
@@ -408,15 +405,7 @@
             </section>
 
             <section class="sblock">
-              <div class="shead"><span class="snum">03</span><div><h3>Choose a character</h3><p id="charIntro">Forty-three figures, each painted around the face in your photo.</p></div></div>
-              <div class="sbody">
-                <div class="chips" id="stChips" role="group" aria-label="Filter characters"></div>
-                <div class="sgrid" id="stGrid" role="group" aria-label="Portrait character"></div>
-              </div>
-            </section>
-
-            <section class="sblock">
-              <div class="shead"><span class="snum">04</span><div><h3>Your name</h3><p>Typed in English, brushed in Hangul on the portrait.</p></div></div>
+              <div class="shead"><span class="snum">03</span><div><h3>Your name</h3><p>Typed in English, brushed in Hangul on the portrait.</p></div></div>
               <div class="sbody">
                 <div class="nrow">
                   <div class="nfield"><span class="pfx">EN</span><input id="enName" type="text" value="Sophia" placeholder="Sophia" autocomplete="given-name" spellcheck="false" maxlength="26" aria-label="English name"></div>
@@ -426,6 +415,10 @@
                 <div class="nstyle">
                   <div><span class="nslabel">Name size</span><div class="chips chips--inline" id="sizeChipsPortrait" role="group" aria-label="Name size"></div></div>
                   <div><span class="nslabel">Placement</span><div class="chips chips--inline" id="placeChipsPortrait" role="group" aria-label="Name placement"></div></div>
+                </div>
+                <div class="sealpick">
+                  <span class="nslabel">Seal</span>
+                  <div class="fonts seals seals--compact" id="stPortraitSeals" role="group" aria-label="Name seal"></div>
                 </div>
                 <div class="giftnote">
                   <span class="nslabel">Gift note &amp; message</span>
@@ -440,7 +433,7 @@
             </section>
 
             <section class="sblock">
-              <div class="shead"><span class="snum">05</span><div><h3>Background &amp; tone</h3><p>The ground behind the figure, and the colour of the whole piece.</p></div></div>
+              <div class="shead"><span class="snum">04</span><div><h3>Background &amp; tone</h3><p>The ground behind the figure, and the colour of the whole piece.</p></div></div>
               <div class="sbody">
                 <div class="tonepick" id="pbgGrid" role="group" aria-label="Portrait background"></div>
                 <span class="nslabel" style="margin-top:18px">Colour tone</span>
@@ -449,7 +442,7 @@
             </section>
 
             <section class="sblock">
-              <div class="shead"><span class="snum">06</span><div><h3>Format</h3><p>Each piece is made to order in Seoul.</p></div></div>
+              <div class="shead"><span class="snum">05</span><div><h3>Format</h3><p>Each piece is made to order in Seoul.</p></div></div>
               <div class="sbody">
                 <div class="pkgs" id="portraitPkgs" role="radiogroup" aria-label="Portrait format"></div>
                 <div class="casemodel" data-case-box data-case-tab="portrait" hidden>
@@ -547,7 +540,7 @@
         <aside class="preview" aria-label="Live preview">
           <div class="preview-head">
             <span class="live"><i></i>Live preview</span>
-            <span class="ptag" id="previewTag">Adult</span>
+            <span class="ptag" id="previewTag">Portrait</span>
           </div>
           <div class="stage-host" id="stageMain"></div>
           <p class="preview-note" id="previewNote"></p>
@@ -699,6 +692,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js"></script>
+<script src="app.js?v=20261205a"></script>
 </body>
 </html>

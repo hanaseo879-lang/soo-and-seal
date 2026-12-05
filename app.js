@@ -195,7 +195,6 @@ const PLACEMENTS = {
   portrait:    [ { id:'tr', name:'Top right' }, { id:'tl', name:'Top left' } ],
   calligraphy: [ { id:'center', name:'Centred' }, { id:'corner', name:'Corner block' } ]
 };
-const AGE_LABEL = { adult:'Adult', youth:'Youth · Teen', child:'Child · Baby' };
 const STAGES = [
   { id:'paid',       en:'Order received',    ko:'결제 접수',        note:'Your order is in and in our queue.' },
   { id:'proof',      en:'In the atelier',        ko:'시안 제작·검수 중', note:'We are finishing your artwork and checking it before printing.' },
@@ -448,7 +447,6 @@ function transliterate(raw) {
 /* ───────────── 3. STATE ───────────── */
 const state = {
   tab: 'portrait',
-  age: 'adult',
   char: 'queen',
   cat: 'all',
   script: 'brush',
@@ -488,12 +486,15 @@ const currentTone = () => TONES.find(t => t.id === state.ctone) || TONES[0];
 const nameTone = () =>
   (state.pbg === 'indigo' || currentTone().dark) ? 'light' : 'dark';
 const currentPkg = () => PACKAGES[state.tab].find(p => p.id === state.pkg[state.tab]) || PACKAGES[state.tab][0];
-const isChildCat = c => c.cat === 'boys' || c.cat === 'girls';
+const isChildCat = c => !!c && (c.cat === 'boys' || c.cat === 'girls');
+const isChild = () => isChildCat(currentChar());
+/* 요약·미리보기용 분류 이름 — Boys/Girls 는 Kids 하나로 묶어 보여 준다. */
+const CAT_LABEL = { men:'Men', women:'Women', boys:'Kids', girls:'Kids', couple:'Couple & family', dog:'Dogs', cat:'Cats' };
+const catLabel = id => CAT_LABEL[id] || ((CATS.find(c => c.id === id) || {}).name || 'Portrait');
 const sizeK = () => (SIZES.find(s => s.id === state.nameSize) || SIZES[1]).k;
 const sealSrc = id => `assets/img/seal-${id}.png`;
-const charactersForAge = age => CHARACTERS.filter(c => age === 'child' ? isChildCat(c) : !isChildCat(c));
-const charactersFor = (age, cat) => charactersForAge(age).filter(c => cat === 'all' || c.cat === cat);
-const countCat = cat => CHARACTERS.filter(c => cat === 'all' || c.cat === cat).length;
+const charactersFor = cat => CHARACTERS.filter(c => cat === 'all' || c.cat === cat);
+const countCat = cat => charactersFor(cat).length;
 
 const el = {};
 function grab() {
@@ -514,14 +515,9 @@ function chipHTML(cat, count, pressed) {
 }
 
 function renderFilters() {
-  /* Portrait 화면: 43점 전체 기준 분류 (Men 11 · Women 11 · Boys 6 · Girls 6 · 3 · 3 · 3) */
+  /* 43점 전체 기준 분류 (Men 11 · Women 11 · Boys 6 · Girls 6 · Couple 3 · Dogs 3 · Cats 3) */
   if (el.pvChips) el.pvChips.innerHTML = CATS.map(c => chipHTML(c, countCat(c.id), state.cat === c.id)).join('');
-  /* 스튜디오: 지금 나이대에 실제로 있는 분류만 */
-  if (el.stChips) {
-    const list = charactersForAge(state.age);
-    const cats = CATS.filter(c => c.id === 'all' || list.some(x => x.cat === c.id));
-    el.stChips.innerHTML = cats.map(c => chipHTML(c, c.id === 'all' ? list.length : list.filter(x => x.cat === c.id).length, state.cat === c.id)).join('');
-  }
+  if (el.stChips) el.stChips.innerHTML = CATS.map(c => chipHTML(c, countCat(c.id), state.cat === c.id)).join('');
 }
 
 function stripHTML(c) {
@@ -542,16 +538,16 @@ function gridHTML(c) {
   </button>`;
 }
 function renderStudioGrid() {
-  const list = charactersFor(state.age, state.cat);
-  if (!list.length) { state.cat = 'all'; renderFilters(); return renderStudioGrid(); }
+  const list = charactersFor(state.cat);
   $('#stGrid').innerHTML = list.map(gridHTML).join('');
-  const c = currentChar();
-  el.charIntro.textContent = state.age === 'child'
-    ? `${list.length} figures painted for children — crown prince, royal princess, young scholar, first birthday. Each is painted around your own child’s face.`
-    : `${charactersForAge(state.age).length} figures for this age — ${['men','women','couple','dog','cat'].map(k => {
-        const n = charactersForAge(state.age).filter(x => x.cat === k).length;
-        return n ? `${n} ${({men:'men',women:'women',couple:'couples & families',dog:'pets',cat:'cats'})[k]}` : '';
-      }).filter(Boolean).join(' · ')}. Each is painted around your own face.`;
+  const n = { men:'men', women:'women', boys:'kids', girls:'kids', couple:'couples & families', dog:'pets', cat:'cats' };
+  const counts = ['men','women','boys','girls','couple','dog','cat'].map(k => {
+    const c = charactersFor(k).length;
+    return c ? `${c} ${n[k]}` : '';
+  }).filter(Boolean).join(' · ');
+  el.charIntro.textContent = state.cat === 'all'
+    ? `All ${CHARACTERS.length} — ${counts}. Each is painted around your own face.`
+    : `${list.length} in ${catLabel(state.cat)} — each is painted around your own face.`;
 }
 
 function fontHTML(b) {
@@ -577,6 +573,8 @@ function renderPickers() {
   $('#stFonts').innerHTML = fonts;
   $('#pvSeals').innerHTML = seals;
   $('#stSeals').innerHTML = seals;
+  const stPortraitSeals = document.getElementById('stPortraitSeals');
+  if (stPortraitSeals) stPortraitSeals.innerHTML = seals;
   $('#pvBgs').innerHTML = bgs;
   $('#stBgs').innerHTML = bgs;
 }
@@ -664,7 +662,6 @@ function startGift() {
 function syncSelections() {
   $$('[data-char]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.char === state.char)));
   $$('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === state.cat)));
-  $$('[data-age]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.age === state.age)));
   $$('[data-brush]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.brush === state.script)));
   $$('[data-seal]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.seal === state.seal)));
   $$('[data-bg]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.bg === state.bg)));
@@ -689,8 +686,8 @@ function syncSelections() {
   });
   $$('[data-case-model]').forEach(sel => { if (sel.value !== state.caseModel) sel.value = state.caseModel; });
 
-  /* consent */
-  const child = state.age === 'child';
+  /* consent — 아동 캐릭터를 골랐을 때만 나타난다. */
+  const child = isChild();
   syncGiftMode();
   $$('[data-consent-box]').forEach(box => {
     box.hidden = !child;
@@ -833,19 +830,17 @@ function renderStage() {
   if (el.previewPrice) el.previewPrice.textContent = money(pkg.price);
   if (el.previewTag) el.previewTag.textContent = pkg.id === 'case'
     ? state.caseModel
-    : (state.tab === 'portrait' ? AGE_LABEL[state.age] : 'Name art');
+    : (state.tab === 'portrait' ? catLabel(currentChar().cat) : 'Name art');
   if (el.previewNote) {
     if (state.tab === 'portrait') {
       const c = currentChar();
       const photoNote = state.photo
         ? `<b>Photo uploaded.</b> <span class="fname">${esc(state.photoName || 'your photo')}</span> — we paint from this reference: same features, new dynasty.`
         : '<b>No photo yet.</b> Drop one in step 01 — the preview and your order follow it.';
-      const ageNote = state.age === 'child'
+      const charNote = isChild()
         ? 'Kid-face transformation from your photo — rounder cheeks, smaller features, a child-sized hanbok.'
-        : state.age === 'youth'
-          ? 'Painted as a teenager — costume, hair and bearing follow the age in your photo.'
-          : 'The final painting follows the face, hair and build in your photograph.';
-      el.previewNote.innerHTML = `${photoNote}<br>${ageNote}`;
+        : 'The final painting follows the face, hair and build in your photograph.';
+      el.previewNote.innerHTML = `${photoNote}<br>${charNote}`;
     } else {
       el.previewNote.innerHTML = '<b>Brushed by hand.</b> The preview shows the composition; the final piece is painted on ' +
         (state.bg === 'navy' ? 'navy stock with gold leaf' : 'hanji paper') + ' and sealed in cinnabar.';
@@ -896,11 +891,14 @@ function renderSummary() {
     const c = currentChar();
     rows.push(['Commission', 'Joseon portrait']);
     rows.push(['Character', `${esc(c.name)} <em>${esc(c.ko)}</em>`]);
-    rows.push(['Subject', AGE_LABEL[state.age]]);
+    rows.push(['Collection', catLabel(c.cat)]);
     rows.push(['Background', esc((PORTRAIT_BGS.find(b => b.id === state.pbg) || PORTRAIT_BGS[0]).name)]);
     rows.push(['Photo', state.photo
       ? `<span class="sum-photo"><img src="${state.photo}" alt=""><span><span class="fn">${esc(state.photoName || 'photo')}</span><span class="fs">${esc(state.photoMeta || '')}</span></span></span>`
       : 'Not uploaded yet <em>Add it in step 01</em>']);
+    if (isChild()) rows.push(['Guardian consent', state.consent
+      ? 'Confirmed'
+      : '<b>Needed</b> <em>Tick the box under Choose a character</em>']);
   } else {
     rows.push(['Commission', 'Hangul calligraphy']);
     rows.push(['Brush', esc(currentBrush().name)]);
@@ -949,7 +947,8 @@ function summaryText() {
   const lines = [`${state.tab === 'portrait' ? 'Joseon portrait' : 'Hangul calligraphy'} — ${pkg.name} (${money(pkg.price)})`];
   if (state.tab === 'portrait') {
     const c = currentChar();
-    lines.push(`Character: ${c.name} (${c.ko}) · ${AGE_LABEL[state.age]}`);
+    lines.push(`Character: ${c.name} (${c.ko}) · ${catLabel(c.cat)}`);
+    if (isChild()) lines.push(`Guardian consent: ${state.consent ? 'confirmed' : 'not yet confirmed'}`);
     lines.push(`Background: ${(PORTRAIT_BGS.find(b => b.id === state.pbg) || PORTRAIT_BGS[0]).name}`);
   } else {
     lines.push(`Brush: ${currentBrush().name} · Ground: ${currentBg().name} · Seal: ${currentSeal().name}`);
@@ -988,7 +987,7 @@ function gumroadURL() {
     if (state.pkg[state.tab] === 'case') u.searchParams.set('case_model', state.caseModel);
     if (state.tab === 'portrait') {
       u.searchParams.set('character', currentChar().name);
-      u.searchParams.set('age', AGE_LABEL[state.age]);
+      u.searchParams.set('subject', catLabel(currentChar().cat));
     } else {
       u.searchParams.set('brush', currentBrush().name);
       u.searchParams.set('ground', currentBg().name);
@@ -1003,7 +1002,7 @@ function optionQuery(tab) {
   const q = new URLSearchParams();
   q.set('tab', tab);
   q.set('pkg', state.pkg[tab]);
-  if (tab === 'portrait') { q.set('age', state.age); q.set('char', state.char); q.set('pbg', state.pbg); }
+  if (tab === 'portrait') { q.set('char', state.char); q.set('pbg', state.pbg); q.set('seal', state.seal); }
   else { q.set('brush', state.script); q.set('seal', state.seal); q.set('bg', state.bg); }
   q.set('tone', state.ctone);
   return '?' + q.toString();
@@ -1016,7 +1015,7 @@ function refreshOptionLinks() {
         const q = new URLSearchParams();
         q.set('tab', tab);
         q.set('pkg', a.dataset.pkg);
-        if (tab === 'portrait') { q.set('age', state.age); q.set('char', state.char); q.set('pbg', state.pbg); }
+        if (tab === 'portrait') { q.set('char', state.char); q.set('pbg', state.pbg); q.set('seal', state.seal); }
         else { q.set('brush', state.script); q.set('seal', state.seal); q.set('bg', state.bg); }
         q.set('tone', state.ctone);
         if (state.name && state.name !== 'Sophia') q.set('name', state.name);
@@ -1035,7 +1034,7 @@ function writeUrl() {
   const q = new URLSearchParams();
   q.set('tab', state.tab);
   q.set('pkg', state.pkg[state.tab]);
-  if (state.tab === 'portrait') { q.set('age', state.age); q.set('char', state.char); q.set('pbg', state.pbg); }
+  if (state.tab === 'portrait') { q.set('char', state.char); q.set('pbg', state.pbg); q.set('seal', state.seal); }
   else { q.set('brush', state.script); q.set('seal', state.seal); q.set('bg', state.bg); }
   q.set('tone', state.ctone);
   if (state.name && state.name !== 'Sophia') q.set('name', state.name);
@@ -1084,10 +1083,9 @@ function readParams() {
   else if (tab === 'portrait') state.tab = 'portrait';
   const pkg = q.get('pkg');
   if (pkg && PACKAGES[state.tab].some(p => p.id === pkg)) state.pkg[state.tab] = pkg;
-  const age = q.get('age');
-  if (['adult','youth','child'].includes(age)) state.age = age;
+  /* 나이 선택은 없어졌다 — 예전 링크의 ?age= 는 무시하고 캐릭터만 따른다. */
   const ch = q.get('char');
-  if (ch && byId(ch)) { state.char = ch; if (isChildCat(byId(ch))) state.age = 'child'; }
+  if (ch && byId(ch)) state.char = ch;
   const brush = q.get('brush') || q.get('script');
   if (brush && BRUSHES.some(b => b.id === brush)) state.script = brush;
   const seal = q.get('seal');
@@ -1104,14 +1102,7 @@ function readParams() {
   const gift = (q.get('gift') || '').toLowerCase();
   if (gift === '1' || gift === 'true' || gift === 'yes' || gift === 'on') state.isGift = true;
   state.giftTo.on = state.isGift;
-  /* 나이와 캐릭터가 어긋나면 캐릭터 쪽에 맞춘다. */
-  const c = byId(state.char);
-  if (c) state.age = isChildCat(c) ? 'child' : (state.age === 'child' ? 'adult' : state.age);
-  if (state.age === 'child' && (!c || !isChildCat(c))) {
-    const firstChild = CHARACTERS.find(x => isChildCat(x));
-    if (firstChild) state.char = firstChild.id;
-  }
-  if (state.cat !== 'all' && !charactersFor(state.age, state.cat).length) state.cat = 'all';
+  if (state.cat !== 'all' && !charactersFor(state.cat).length) state.cat = 'all';
 }
 
 /* ───────────── 9. EVENTS ───────────── */
@@ -1127,26 +1118,12 @@ function selectChar(id) {
   const c = byId(id);
   if (!c) return;
   state.char = id;
-  if (isChildCat(c)) { state.age = 'child'; }
-  else if (state.age === 'child') { state.age = 'adult'; }
-  renderStudioGrid(); renderFilters(); syncSelections();
-}
-
-function setAge(age) {
-  if (!['adult','youth','child'].includes(age)) return;
-  state.age = age;
-  const cur = currentChar();
-  if (age === 'child' && !isChildCat(cur)) state.char = 'royal-prince';
-  if (age !== 'child' && isChildCat(cur)) state.char = 'queen';
-  if (state.cat !== 'all' && !charactersForAge(age).some(c => c.cat === state.cat)) state.cat = 'all';
-  renderStudioGrid(); renderFilters(); syncSelections();
+  syncSelections();
 }
 
 function setFilter(cat) {
   state.cat = cat;
-  if (cat === 'boys' || cat === 'girls') state.age = 'child';
-  else if (['men','women','couple','dog','cat'].includes(cat) && state.age === 'child') state.age = 'adult';
-  const allowed = charactersFor(state.age, state.cat);
+  const allowed = charactersFor(state.cat);
   if (allowed.length && !allowed.some(c => c.id === state.char)) state.char = allowed[0].id;
   renderFilters(); renderStudioGrid(); renderPortraitStrip(); syncSelections();
 }
@@ -1160,7 +1137,10 @@ function setSize(id) { state.nameSize = id; syncSelections(); }
 function setPlace(id, tab) { state.place[tab || state.tab] = id; syncSelections(); }
 
 function blockConsent() {
-  const box = $$('[data-consent-box]').find(b => !b.hidden) || $$('[data-consent-box]')[0];
+  const boxes = $$('[data-consent-box]');
+  const box = boxes.find(b => !b.hidden && b.offsetParent !== null)
+    || boxes.find(b => !b.hidden)
+    || boxes[0];
   toast('Please confirm you are the parent or guardian to continue.');
   if (!box) return;
   const warn = $('[data-consent-warn]', box);
@@ -1171,7 +1151,7 @@ function blockConsent() {
 }
 
 function openReview() {
-  if (state.tab === 'portrait' && state.age === 'child' && !state.consent) { blockConsent(); return; }
+  if (state.tab === 'portrait' && isChild() && !state.consent) { blockConsent(); return; }
   el.reviewModal.classList.add('is-open');
   el.reviewModal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
@@ -1223,7 +1203,7 @@ function bind() {
     if (opt) {
       e.preventDefault();
       const tab = opt.closest('.opts').dataset.tab;
-      if (tab === 'portrait' && state.age === 'child' && !state.consent) { blockConsent(); return; }
+      if (tab === 'portrait' && isChild() && !state.consent) { blockConsent(); return; }
       state.tab = tab;
       state.pkg[tab] = opt.dataset.pkg;
       syncSelections();
@@ -1236,7 +1216,6 @@ function bind() {
 
     const ch = e.target.closest('[data-char]'); if (ch) { selectChar(ch.dataset.char); return; }
     const fl = e.target.closest('[data-filter]'); if (fl) { setFilter(fl.dataset.filter); return; }
-    const ag = e.target.closest('[data-age]'); if (ag) { setAge(ag.dataset.age); return; }
     const br = e.target.closest('[data-brush]'); if (br) { setBrush(br.dataset.brush); return; }
     const sl = e.target.closest('[data-seal]'); if (sl) { setSeal(sl.dataset.seal); return; }
     const bg = e.target.closest('[data-bg]'); if (bg) { setBg(bg.dataset.bg); return; }
@@ -1271,8 +1250,6 @@ function bind() {
       $$('[data-consent]').forEach(c => { c.checked = box.checked; });
     }
   });
-
-  /* age chips use aria-pressed buttons — handled above */
 
   /* name inputs */
   [el.enName, el.enName2].forEach(input => {
@@ -1561,7 +1538,7 @@ function applyPick(kind, value, tab){
   else if (kind === 'Seal') { state.seal = value; state.tab = 'calligraphy'; }
   else if (kind === 'Portrait') {
     const c = byId(value);
-    if (c) { state.char = value; state.age = isChildCat(c) ? 'child' : 'adult'; state.tab = 'portrait'; }
+    if (c) { state.char = value; state.tab = 'portrait'; }
   }
   if (tab === 'portrait' || tab === 'calligraphy') state.tab = tab;
   syncSelections();
