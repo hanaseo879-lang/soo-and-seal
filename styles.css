@@ -407,11 +407,12 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .art-inner[data-pbg="indigo"] .art-tint::before{background-image:url(assets/bg/bg-navy.webp);background-position:50% 0%;opacity:.18;mix-blend-mode:soft-light}
 .art-tone{position:absolute;inset:0;z-index:2;pointer-events:none}
 
-.name-mark{position:absolute;top:4.6%;right:4.2%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 10px 11px;background:rgba(255,255,255,.92);backdrop-filter:blur(9px);box-shadow:0 10px 26px -20px rgba(0,0,0,.6);border-radius:2px}
+/* 이름·낙관은 폰케이스(.case-vname)처럼 그림 위 여백에 배경색 없이 작게 얹는다 — 박스 배경 금지, 그림자로만 가독성 */
+.name-mark{position:absolute;top:4.6%;right:4.2%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;background:transparent;backdrop-filter:none;box-shadow:none;border-radius:0}
 .name-mark[data-place="tl"]{left:4.2%;right:auto;top:4.6%}
-.name-mark[data-tone="light"]{background:rgba(17,17,17,.62)}
-.name-kr{writing-mode:vertical-rl;font-family:var(--kbrush);color:var(--ink);line-height:1.05;letter-spacing:.05em}
-.name-mark[data-tone="light"] .name-kr{color:#f8f4ec}
+.name-mark[data-tone="light"]{background:transparent}
+.name-kr{writing-mode:vertical-rl;font-family:var(--kbrush);color:#1b1815;text-shadow:0 1px 6px rgba(255,255,255,.55);line-height:1.05;letter-spacing:.05em}
+.name-mark[data-tone="light"] .name-kr{color:#f8f4ec;text-shadow:0 1px 6px rgba(0,0,0,.45)}
 .seal{display:block;line-height:0;flex:none}
 .ref-photo{position:absolute;left:10px;top:10px;width:62px;background:rgba(255,255,255,.95);padding:4px;box-shadow:0 8px 20px -12px rgba(0,0,0,.5);z-index:3;border-radius:2px}
 .ref-photo img{width:100%;height:54px;object-fit:cover;display:block;background:var(--soft)}

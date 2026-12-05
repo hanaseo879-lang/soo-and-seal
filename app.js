@@ -483,6 +483,10 @@ const currentBrush = () => BRUSHES.find(b => b.id === state.script) || BRUSHES[0
 const currentSeal = () => SEALS.find(s => s.id === state.seal) || SEALS[0];
 const currentBg = () => BACKGROUNDS.find(b => b.id === state.bg) || BACKGROUNDS[0];
 const currentTone = () => TONES.find(t => t.id === state.ctone) || TONES[0];
+/* 이름 글씨 톤 — 이름이 얹히는 바탕이 어두울 때만 'light'(크림 글씨), 밝은 한지 위에는 'dark'(먹글씨).
+   캐릭터의 tone 은 그림 자체의 톤이라 실제로 글씨 뒤에 깔리는 바탕(배경·색조)과 다르므로, 바탕을 보고 고른다. */
+const nameTone = () =>
+  (state.pbg === 'indigo' || currentTone().dark) ? 'light' : 'dark';
 const currentPkg = () => PACKAGES[state.tab].find(p => p.id === state.pkg[state.tab]) || PACKAGES[state.tab][0];
 const isChildCat = c => c.cat === 'boys' || c.cat === 'girls';
 const sizeK = () => (SIZES.find(s => s.id === state.nameSize) || SIZES[1]).k;
@@ -766,7 +770,7 @@ function portraitHTML() {
       <div class="art-tint" aria-hidden="true"></div>
       ${toneLayer}
       <div class="art-wm" aria-hidden="true"></div>
-      <div class="name-mark" data-tone="${c.tone}" data-place="${state.place.portrait}">
+      <div class="name-mark" data-tone="${nameTone()}" data-place="${state.place.portrait}">
         <span class="name-kr">${esc(state.ko || '이름')}</span>
         <i class="seal"><img src="${sealSrc(state.seal)}" alt="" width="48" height="48"></i>
       </div>
@@ -863,12 +867,12 @@ function fitStage(host, standalone) {
     const len = Math.max(1, kr.textContent.replace(/\s/g, '').length);
     const mark = host.querySelector('.name-mark');
     const tl = mark && mark.dataset.place === 'tl';
-    const base = Math.min(w * 0.132, (h * (tl ? 0.42 : 0.50)) / (len * 1.12));
-    const cap = Math.min(w * 0.175, Math.max(13, (h * (tl ? 0.60 : 0.74) - 16) / (len * 1.06 + 1.7)));
-    const size = Math.max(13, Math.min(base * k, cap));
+    const base = Math.min(w * 0.068, (h * (tl ? 0.42 : 0.50)) / (len * 1.12));
+    const cap = Math.min(w * 0.085, Math.max(11, (h * (tl ? 0.60 : 0.74) - 16) / (len * 1.06 + 1.7)));
+    const size = Math.max(11, Math.min(base * k, cap));
     kr.style.fontSize = size + 'px';
     const seal = host.querySelector('.name-mark .seal');
-    if (seal) { const ss = Math.max(20, Math.min(w * 0.10, size * 0.86)); seal.style.width = ss + 'px'; seal.style.height = ss + 'px'; }
+    if (seal) { const ss = Math.max(14, Math.min(w * 0.10, size * 0.95)); seal.style.width = ss + 'px'; seal.style.height = ss + 'px'; }
   }
   const strong = (host ? host.querySelector('.poster strong') : null) || (standalone && standalone.matches('.poster') ? standalone.querySelector('strong') : null);
   if (strong) {
