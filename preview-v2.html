@@ -68,7 +68,7 @@ h3{font-size:22px;margin:40px 0 6px}
 .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;-webkit-overflow-scrolling:touch}
 .sty{flex:0 0 150px;scroll-snap-align:start;border:2px solid transparent;border-radius:12px;background:none;padding:0 0 8px;cursor:pointer;font:inherit;color:inherit;text-align:center}
 .sty[hidden],.sty.miss{display:none}
-.sty img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;border-radius:10px;background:var(--soft)}
+.sty img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;border-radius:10px;background:var(--soft)}
 .sty span{display:block;margin-top:8px;font-size:15px;font-weight:500}
 .sty[aria-pressed="true"]{border-color:var(--seal)}
 .arr{display:none;position:absolute;top:38%;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;z-index:2}
@@ -95,7 +95,7 @@ h3{font-size:22px;margin:40px 0 6px}
 .fnt[aria-pressed="true"]{border-color:var(--seal)}
 .exs{gap:14px}
 .ex{flex:0 0 240px;margin:0;scroll-snap-align:start}
-.ex img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.14);background:var(--soft)}
+.ex img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.14);background:var(--soft)}
 .ex figcaption{margin-top:8px;font-size:15px;color:var(--muted);text-align:center}
 .alt-bg{background:var(--soft)}
 .steps{display:grid;gap:18px;margin-top:24px;padding:0;list-style:none;counter-reset:s}
@@ -164,7 +164,7 @@ section{padding:76px 0}
 <li><b>Approve your proof</b><span>Two rounds of changes are included.</span></li>
 </ol>
 <h3>Choose a character</h3>
-<p class="lead">Swipe sideways to see them all, then tap one. Twelve portraits: eight grown-up, four for children.</p>
+<p class="lead">Swipe sideways to see all twelve, then tap one.</p>
 <div class="chips" role="group" aria-label="Filter styles"><button type="button" class="chip" data-f="all" aria-pressed="true">All</button><button type="button" class="chip" data-f="classic" aria-pressed="false">Classic</button><button type="button" class="chip" data-f="modern" aria-pressed="false">Modern</button><button type="button" class="chip" data-f="couple" aria-pressed="false">Couple &amp; family</button><button type="button" class="chip" data-f="dog" aria-pressed="false">Dogs</button><button type="button" class="chip" data-f="cat" aria-pressed="false">Cats</button><button type="button" class="chip" data-f="girl" aria-pressed="false">Girls</button><button type="button" class="chip" data-f="boy" aria-pressed="false">Boys</button></div>
 <div class="strip-wrap"><button type="button" class="arr" data-dir="-1" aria-label="Scroll left">‹</button><div class="strip" data-tab="portrait" data-key="style" tabindex="0" role="group" aria-label="Choose a character">
 <button type="button" class="sty" data-q="age=adult&amp;char=king" data-cat="classic" aria-pressed="false"><img src="assets/thumbs/art-01-king.webp" alt="King portrait" width="480" height="720" onerror="this.closest('.sty').classList.add('miss')"><span>King</span></button>
