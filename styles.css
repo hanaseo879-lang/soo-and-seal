@@ -933,3 +933,15 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 #name .rail--bg .sty span{font-size:11px;margin-top:3px}
 #name .rail .fnt[data-seal]{flex-basis:84px;min-height:72px}
 #name .nfield input{min-height:42px}
+/* Name 섹션 — 한 화면에 더 가깝게 */
+#name .name-workbench{margin-top:4px}
+#name .name-controls{gap:7px}
+#name .opt-block{margin-top:6px}
+#name .rail .fnt{min-height:68px;padding:8px 6px}
+#name .rail .fnt span{font-size:23px}
+#name .rail .fnt[data-seal]{flex-basis:82px;min-height:62px}
+#name .rail .fnt[data-seal] .sealdemo{width:30px;height:30px}
+#name .rail--bg .sty img{height:48px}
+#name .nfield input{min-height:40px}
+#name .opts--row .opt span{-webkit-line-clamp:1}
+#name .opts--row .opt{padding:7px 9px}
