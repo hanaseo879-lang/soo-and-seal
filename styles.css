@@ -755,3 +755,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .exs-grid .ex{margin:0}
 @media (max-width:880px){.exs-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.exs-grid{grid-template-columns:1fr}}
+
+/* Review order 창 — 폰케이스 기종 선택 */
+.rv-case{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--soft);margin:0 0 16px}
+.rv-case label{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rv-case select{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-height:40px}
+.rv-case small{grid-column:1/-1;color:var(--muted);font-size:12px}
+.rv-case[hidden]{display:none}

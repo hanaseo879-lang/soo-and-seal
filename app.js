@@ -587,6 +587,7 @@ function grab() {
    'photoInput','dropZone','uploadEmpty','uploadFilled','photoThumb','photoName','photoSize',
    'reviewModal','summaryList','modalTotal','modalDelivery','giftToggle','giftPanel','giftName','giftEmail',
    'giftModeBar','giftModeOff','reviewTitle','reviewPick','rvPhotoRow','rvPhotoState','rvPhotoBtn','rvCheckout',
+   'rvCaseRow','rvCaseModel',
    'giftAddr','giftCity','giftZip','giftCountry','giftHide','payBtn','payNote',
    'trackModal','trackForm','trackOrder','trackEmail','trackBtn','trackOut',
    'toast','siteHeader','pvPoster','pvPicked','namePicked','charIntro','stChips','pvChips'
@@ -1054,6 +1055,13 @@ function renderSummary() {
     }
   }
 
+  /* 폰케이스는 기종이 곱 버전 — 이 창에서 바로 고른다 */
+  if (el.rvCaseRow) {
+    const show = pkg.id === 'case';
+    el.rvCaseRow.hidden = !show;
+    if (show && el.rvCaseModel && el.rvCaseModel.value !== state.caseModel) el.rvCaseModel.value = state.caseModel;
+  }
+
   let delivery = state.tab === 'portrait' && !state.photo
     ? 'Add your photo above to start the commission. Each piece is hand-finished and printed in 3–5 business days.'
     : pkg.delivery;
@@ -1464,6 +1472,7 @@ function bind() {
   const replace = $('#photoReplace'); if (replace) replace.addEventListener('click', openFile);
   const remove = $('#photoRemove'); if (remove) remove.addEventListener('click', removePhoto);
   if (el.rvPhotoBtn) el.rvPhotoBtn.addEventListener('click', openFile);
+  if (el.rvCaseModel) el.rvCaseModel.addEventListener('change', () => { state.caseModel = el.rvCaseModel.value; syncSelections(); });
   if (el.photoInput) el.photoInput.addEventListener('change', e => handlePhoto(e.target.files[0]));
   if (el.dropZone) {
     ['dragenter','dragover'].forEach(ev => el.dropZone.addEventListener(ev, e => { e.preventDefault(); el.dropZone.classList.add('is-drag'); }));
