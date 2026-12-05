@@ -948,3 +948,14 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 
 .name-actions{display:flex;align-items:center;gap:6px}
 .name-head{align-items:center}
+/* Name 섹션 마지막 조정 */
+#name{padding-top:8px}
+#name h2{margin-bottom:0}
+#name .name-workbench{margin-top:2px}
+#name .name-controls{gap:5px}
+#name .rail .fnt{min-height:62px}
+#name .rail .fnt[data-seal]{min-height:58px}
+#name .rail--bg .sty img{height:44px}
+#name .nfield input{min-height:38px}
+#name .opts--row .opt{padding:6px 9px;gap:5px}
+#name .opt-block{margin-top:4px}
