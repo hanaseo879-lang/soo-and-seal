@@ -559,7 +559,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
   .modal-card--track{padding:26px 20px 22px}
   .review-grid{grid-template-columns:1fr}
   .review-visual{padding:20px;border-bottom:1px solid var(--line)}
-  .review-visual .stage-host{max-width:230px}
+  .review-visual{padding:16px}
+  .review-visual .stage-host{max-width:200px}
   .review-body{padding:24px 20px 22px}
   .summary div{grid-template-columns:104px 1fr;gap:10px}
   .toast{bottom:84px}
