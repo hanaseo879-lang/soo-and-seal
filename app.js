@@ -1067,6 +1067,15 @@ function renderSummary() {
   /* payment */
   const url = gumroadURL();
   el.payBtn.textContent = url ? `Pay ${money(pkg.price)}` : 'Email this selection';
+  /* 진짜 링크로 열어야 팝업 차단 없이 새 탭에서 결제창이 열린다. */
+  if (url) {
+    el.payBtn.setAttribute('href', url);
+    el.payBtn.setAttribute('target', '_blank');
+    el.payBtn.setAttribute('rel', 'noopener');
+  } else {
+    el.payBtn.setAttribute('href', mailtoHref());
+    el.payBtn.removeAttribute('target');
+  }
   if (el.rvCheckout) {
     el.rvCheckout.innerHTML = url && entry && entry.optionName
       ? `Gumroad checkout opens with <b>${esc(entry.optionName)}</b> already chosen — ${money(pkg.price)}, ${esc(pkg.ship.toLowerCase())}. There is nothing to pick again.`
@@ -1497,12 +1506,9 @@ function bind() {
   /* gift mode banner: turn off */
   if (el.giftModeOff) el.giftModeOff.addEventListener('click', () => setGiftMode(false));
 
-  /* pay */
-  if (el.payBtn) el.payBtn.addEventListener('click', () => {
-    if (state.tab === 'portrait' && isChild() && !state.consent) { blockConsent(); return; }
-    const url = gumroadURL();
-    if (url) { window.open(url, '_blank', 'noopener'); return; }
-    window.location.href = mailtoHref();
+  /* pay — 진짜 링크(href=gumroad 결제창 직행 URL). 어린이 초상화 동의만 여기서 막는다. */
+  if (el.payBtn) el.payBtn.addEventListener('click', e => {
+    if (state.tab === 'portrait' && isChild() && !state.consent) { e.preventDefault(); blockConsent(); return; }
   });
 
   /* track */
