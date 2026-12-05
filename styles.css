@@ -786,7 +786,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .pv-controls .name-head{margin-bottom:5px}
 .pv-controls .name-head h3{font-size:15px}
 .pv-controls .name-head span{font-size:12px}
-.chips--rail{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;margin-top:0;padding:1px 1px 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips--rail{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;margin-top:0;padding:1px 2px 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:2px 28px;overscroll-behavior-x:contain}
+.chips--rail::after{content:"";flex:0 0 12px}
 .chips--rail::-webkit-scrollbar{display:none;height:0}
 .chips--rail .chip{flex:0 0 auto;scroll-snap-align:start;font-size:13.5px;padding:6px 12px;min-height:34px}
 .pv-workbench .arr{display:none;position:static;width:26px;height:26px;padding:0;font-size:16px;line-height:1;vertical-align:middle}
@@ -871,4 +872,11 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .poster-frame-wrap .poster--hero{max-width:none;margin:0}
 @media(min-width:900px){
   .poster-frame-wrap{max-width:300px}
+}
+
+/* 좁은 화면에서는 카테고리 칩을 줄바꿈해 끝까지 다 보이게 (Cats 잘림 방지) */
+@media(max-width:560px){
+  .chips--rail{flex-wrap:wrap;overflow-x:visible;gap:5px;padding:1px 0 0}
+  .chips--rail::after{display:none}
+  .chips--rail .chip{font-size:12.5px;padding:5px 10px;min-height:32px}
 }
