@@ -673,6 +673,7 @@ function stripHTML(c) {
 function renderPortraitStrip() {
   const list = CHARACTERS.filter(c => state.cat === 'all' || c.cat === state.cat);
   $('#pvStrip').innerHTML = list.map(stripHTML).join('');
+  syncRailArrows();
 }
 
 function gridHTML(c) {
@@ -1955,6 +1956,20 @@ function renderTrack(d){
   el.trackOut.innerHTML = html;
 }
 
+/* 레일 화살표: 넘길 곳이 없으면 흐리게 */
+function syncRailArrows(){
+  $$('.arr').forEach(btn => {
+    const strip = btn.dataset.rail ? document.querySelector(btn.dataset.rail)
+      : (btn.closest('.name-block') || btn.parentNode).querySelector('.strip');
+    if (!strip) return;
+    const max = strip.scrollWidth - strip.clientWidth;
+    const dir = Number(btn.dataset.dir) || 1;
+    const atEnd = max < 4 || (dir < 0 ? strip.scrollLeft < 4 : strip.scrollLeft > max - 4);
+    btn.classList.toggle('is-off', atEnd);
+    btn.setAttribute('aria-disabled', atEnd ? 'true' : 'false');
+  });
+}
+
 /* ───────────── 11. INIT ───────────── */
 function init(){
   grab();
@@ -1981,6 +1996,13 @@ function init(){
   state.ko = state.ko || transliterate(state.name);
 
   bind();
+
+  syncRailArrows();
+  window.addEventListener('resize', syncRailArrows);
+  document.addEventListener('scroll', e => {
+    const t = e.target;
+    if (t && t.scrollWidth > t.clientWidth + 2) syncRailArrows();
+  }, true);
 
   /* 모바일 하단 바 */
   if (!document.getElementById('mbar')) {
