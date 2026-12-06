@@ -1479,8 +1479,10 @@ function bind() {
   document.addEventListener('click', e => {
     const opt = e.target.closest('.opts a.opt');
     if (opt) {
-      e.preventDefault();
       const tab = opt.closest('.opts').dataset.tab;
+      /* 탭이 없는 .opts duo 는 사주 결제 버튼이다 — 가로채지 말고 Gumroad 로 그대로 보낸다. */
+      if (!tab) return;
+      e.preventDefault();
       if (tab === 'portrait' && isChild() && !state.consent) { blockConsent(); return; }
       state.tab = tab;
       state.pkg[tab] = opt.dataset.pkg;
