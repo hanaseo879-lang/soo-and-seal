@@ -1396,6 +1396,17 @@ function setFilter(cat) {
   renderFilters(); renderStudioGrid(); renderPortraitStrip(); syncSelections();
 }
 
+/* 첫 화면 Most loved — 대표작으로 바로 이동·선택 */
+function startQuick(kind) {
+  if (kind === 'name') { location.hash = 'name'; return; }
+  state.tab = 'portrait';
+  setFilter(kind === 'pet' ? 'dog' : 'men');
+  const bench = document.querySelector('.pv-workbench');
+  if (bench && window.matchMedia('(max-width:899px)').matches) {
+    requestAnimationFrame(() => bench.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
+}
+
 function setBrush(id) { state.script = id; syncSelections(); }
 function setSeal(id) { state.seal = id; syncSelections(); }
 /* 이름 없이 — 이름 글씨를 통째로 빼고 그림만 남긴다 */
@@ -1495,6 +1506,7 @@ function bind() {
     if (e.target.closest('[data-gift]')) { e.preventDefault(); startGift(); return; }
     if (e.target.closest('[data-privacy]')) { e.preventDefault(); location.hash = 'privacy'; return; }
 
+    const qs = e.target.closest('[data-start]'); if (qs) { startQuick(qs.dataset.start); return; }
     const ch = e.target.closest('[data-char]'); if (ch) { selectChar(ch.dataset.char); return; }
     const fl = e.target.closest('[data-filter]'); if (fl) { setFilter(fl.dataset.filter); return; }
     const br = e.target.closest('[data-brush]'); if (br) { setBrush(br.dataset.brush); return; }

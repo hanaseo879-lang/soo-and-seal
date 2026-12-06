@@ -167,7 +167,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500&family=East+Sea+Dokdo&family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Yeon+Sung&family=Gugi&family=Gaegu&family=Song+Myung&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261205a8">
+<link rel="stylesheet" href="styles.css?v=20261206a3">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -195,6 +195,20 @@
       <div class="work-head">
         <h2>Portrait</h2>
         <p class="lead">Turn one photo into a Joseon portrait.<span class="lead-wide"> Sixty-three figures — pick one and the frame on the left follows every choice.</span></p>
+      </div>
+
+      <div class="hero-facts" role="note" aria-label="Order at a glance">
+        <span>Digital from <b>$39</b></span>
+        <span>Framed from <b>$79</b></span>
+        <span>Free worldwide shipping</span>
+        <span>Made in <b>3–5 days</b> · Tracked</span>
+      </div>
+
+      <div class="hero-start" role="group" aria-label="Most loved pieces">
+        <span class="hs-label">Most loved</span>
+        <button type="button" class="hs-card" data-start="royal" aria-label="Royal Portrait — king and queen portraits"><b>Royal Portrait</b><em>King &amp; Queen</em></button>
+        <button type="button" class="hs-card" data-start="pet" aria-label="Pet Keepsake — dog portraits"><b>Pet Keepsake</b><em>Dogs</em></button>
+        <button type="button" class="hs-card" data-start="name" aria-label="Hangul Name Art — your name in brush"><b>Hangul Name Art</b><em>Your name in brush</em></button>
       </div>
 
       <div class="pv-workbench">
@@ -428,7 +442,7 @@
                     <span class="up-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
                     <b>Drop a photo here</b>
                     <span>or <button type="button" class="link" id="browseBtn">browse files</button> — JPG or PNG, up to 10 MB</span>
-                    <small>Front-facing, daylight, no hat. A phone portrait is enough. Deleted within 7 days of shipping. <button type="button" class="link" data-privacy>Privacy Policy</button></small>
+                    <small>A phone portrait is enough. Deleted within 7 days of shipping. <button type="button" class="link" data-privacy>Privacy Policy</button></small>
                   </div>
                   <div class="photo-added" id="uploadFilled" hidden>
                     <img id="photoThumb" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Your uploaded photograph">
@@ -438,6 +452,10 @@
                       <button type="button" class="icon-btn" id="photoRemove" aria-label="Remove photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
                     </div>
                   </div>
+                </div>
+                <div class="photo-guide" role="note" aria-label="Photo guide">
+                  <p><span class="pg-yes" aria-hidden="true">✓</span> <b>Best:</b> Front-facing, bright natural light, eyes clear</p>
+                  <p><span class="pg-no" aria-hidden="true">✕</span> <b>Avoid:</b> Side profile, heavy shadows, sunglasses</p>
                 </div>
               </div>
             </section>
@@ -771,6 +789,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261206a2"></script>
+<script src="app.js?v=20261206a3"></script>
 </body>
 </html>
