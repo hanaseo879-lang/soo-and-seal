@@ -67,6 +67,22 @@ const CONFIG = {
           framed11: '11 x 14 Framed Print'
         }
       },
+      saju: {
+        product: 'https://hanaseo4.gumroad.com/l/soo-seal-saju',
+        versions: {
+          digital:  'wzDFvW5WnJOMH9uRIL7xcA==',
+          framed11: 'ADPPZa23QnGv817O78F0zg=='
+        },
+        labels: {
+          digital:  'Digital Saju Reading + Custom Hangul Print',
+          framed11: 'Framed Saju & Name Keepsake (11×14)'
+        },
+        /* Gumroad 결제창의 입력 필드 이름. 이름이 정확히 같아야 주소로 미리 채워진다. */
+        fields: {
+          birth: 'Birth date & time (and gender)',
+          name:  'Name for Hangul calligraphy'
+        }
+      },
       case: {
         product: 'https://hanaseo4.gumroad.com/l/soo-seal-phone-case',
         versions: {
@@ -1775,17 +1791,34 @@ function renderSaju(r, y, m, d, hb, gender, unknown){
   h += `<div class="read"><div><p class="dm"><span>Day master</span> · ${STEMS[P.day.stem]} ${SROM[P.day.stem]}, ${EN[SE[P.day.stem]]}</p><p>${DM[P.day.stem]}</p></div>
     <div><p class="dm"><span>Balance</span></p><p>${bal.text}</p></div></div>`;
 
-  h += '<div><h3>Take your reading further</h3><p class="sub">A written reading of your four pillars, made to sit beside your name or your portrait.</p><div class="opts duo">';
-  h += sajuOpt('Digital Saju Reading + Custom Hangul Print', '$19', 'Your four pillars, element balance and a personal reading, with your name set in Hangul as a print-ready file.', true, y, m, d, hb, gender, unknown, pl);
-  h += sajuOpt('Framed Saju & Name Keepsake', '$69', 'Your reading, your name in Hangul and a hand-finished seal, framed in walnut and shipped to you.', false, y, m, d, hb, gender, unknown, pl);
+  const birthText = `${d} ${MO[m-1]} ${y}, ${unknown ? 'birth time unknown' : hourRange(hb) + ' (' + BR[hb] + ' hour)'}, ${gender === 'Prefer not to say' ? 'gender not given' : gender}`;
+  h += '<div><h3>Take your reading further</h3><p class="sub">A written reading of your four pillars, made to sit beside your name or your portrait. Checkout opens with your birth details already filled in.</p><div class="opts duo">';
+  h += sajuOpt('Digital Saju Reading + Custom Hangul Print', '$19', 'Your four pillars, element balance and a personal reading, with your name set in Hangul as a print-ready file.', true, 'digital', birthText);
+  h += sajuOpt('Framed Saju & Name Keepsake', '$69', 'Your reading, your name in Hangul and a hand-finished seal, framed in walnut and shipped to you.', false, 'framed11', birthText);
   h += '</div></div>';
   out.innerHTML = h;
 }
-function sajuOpt(title, price, desc, lead, y, m, d, hb, gender, unknown, pl){
-  const dv = `${y}-${pad2(m)}-${pad2(d)}`;
-  const sub = 'Saju reading — ' + title;
-  const body = `Birth date: ${dv}\nBirth time: ${unknown?'Unknown':BR[hb]+' ('+hourRange(hb)+')'}\nGender: ${gender}\nFour pillars: ${pl}\n\nI would like: ${title} (${price}).`;
-  return `<a class="opt" href="mailto:${CONFIG.brand.email}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}"><div><b>${title}${lead?' <small>Most chosen</small>':''}</b><span>${desc}</span></div><p><em>${price}</em><u>Enquire</u></p></a>`;
+/* 사주 결제 버튼이 여는 주소 — 그 버전이 담긴 Gumroad 결제창으로 직행하고,
+   생년월일·시간·성별은 결제창의 'Birth date & time (and gender)' 칸에 미리 채워 보낸다. */
+function sajuCheckoutURL(key, birthText){
+  const s = CONFIG.payment.gumroad.saju;
+  if (!s || !s.product) return '';
+  try {
+    const u = new URL(s.product);
+    const opt = (s.versions || {})[key] || '';
+    if (opt) u.searchParams.set('option', opt);
+    u.searchParams.set('wanted', 'true');
+    u.searchParams.set('quantity', '1');
+    if (s.fields && s.fields.birth && birthText) u.searchParams.set(s.fields.birth, birthText);
+    u.searchParams.set('format', key === 'framed11' ? '11x14-framed' : 'digital-300dpi');
+    return u.toString();
+  } catch (e) { return s.product; }
+}
+function sajuOpt(title, price, desc, lead, key, birthText){
+  const url = sajuCheckoutURL(key, birthText);
+  const href = url || `mailto:${CONFIG.brand.email}?subject=${encodeURIComponent('Saju reading — ' + title)}`;
+  const attrs = url ? ' target="_blank" rel="noopener"' : '';
+  return `<a class="opt" href="${href}"${attrs}><div><b>${title}${lead?' <small>Most chosen</small>':''}</b><span>${desc}</span></div><p><em>${price}</em><u>${url ? 'Order' : 'Enquire'}</u></p></a>`;
 }
 function analyzeSaju(){
   const inp = document.getElementById('sbDate'), out = document.getElementById('sajuOut');
