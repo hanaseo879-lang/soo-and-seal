@@ -1840,8 +1840,8 @@ function sajuCheckoutURL(key, birthText){
 function sajuOpt(title, price, desc, lead, key, birthText){
   const url = sajuCheckoutURL(key, birthText);
   const href = url || `mailto:${CONFIG.brand.email}?subject=${encodeURIComponent('Saju reading — ' + title)}`;
-  const attrs = url ? ' target="_blank" rel="noopener"' : '';
-  return `<a class="opt" href="${href}"${attrs}><div><b>${title}${lead?' <small>Most chosen</small>':''}</b><span>${desc}</span></div><p><em>${price}</em><u>${url ? 'Order' : 'Enquire'}</u></p></a>`;
+  /* 같은 창에서 바로 넘긴다 — 모바일·인앱 브라우저의 새 창 차단에 막히지 않게. */
+  return `<a class="opt" href="${href}"><div><b>${title}${lead?' <small>Most chosen</small>':''}</b><span>${desc}</span></div><p><em>${price}</em><u>${url ? 'Order' : 'Enquire'}</u></p></a>`;
 }
 function analyzeSaju(){
   const inp = document.getElementById('sbDate'), out = document.getElementById('sajuOut');
