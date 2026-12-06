@@ -119,8 +119,8 @@ const CATS = [
   { id: 'cat',    name: 'Cats' }
 ];
 
-/* 초상화 63점 — 한 점은 정확히 한 분류에만 들어간다.
-   Men 12 · Women 17 · Boys 7 · Girls 9 · Couple & family 4 · Dogs 7 · Cats 7 = 63 */
+/* 초상화 68점 — 한 점은 정확히 한 분류에만 들어간다.
+   Men 12 · Women 17 · Boys 7 · Girls 9 · Couple & family 4 · Dogs 12 · Cats 7 = 68 */
 const CHARACTERS = [
   { id:'king',              cat:'men',    name:'King',                ko:'왕',            art:'art-01-king',              alt:'King in a red dragon robe and royal hat', tone:'light' },
   { id:'artist-scholar',    cat:'men',    name:'Artist scholar',      ko:'묵화 선비',     art:'art-53-artist-scholar',    alt:'Scholar painting an orchid with an ink brush', tone:'light' },
@@ -183,6 +183,11 @@ const CHARACTERS = [
   { id:'haetae-folk-retriever', cat:'dog',name:'Haetae folk retriever', ko:'민화 해태 리트리버', art:'art-76-haetae-folk-retriever', alt:'Golden retriever in a folk painting with a haetae statue', tone:'light' },
   { id:'pine-moon-jindo',   cat:'dog',    name:'Pine & moon jindo',   ko:'민화 백구',     art:'art-77-pine-moon-jindo',   alt:'White jindo dog under a pine and red moon, folk painting', tone:'light' },
   { id:'folk-painting-corgi', cat:'dog',  name:'Folk painting corgi', ko:'민화 웰시코기', art:'art-70-folk-painting-corgi', alt:'Corgi in a folk painting with lotus flowers', tone:'light' },
+  { id:'birthday-maltese',  cat:'dog',    name:'Birthday maltese',    ko:'돌상 말티즈',   art:'art-78-birthday-maltese',  alt:'Cream maltese in a rainbow hanbok beside a first birthday table', tone:'light' },
+  { id:'birthday-retriever',cat:'dog',    name:'Birthday golden retriever', ko:'돌상 골든 리트리버', art:'art-79-birthday-retriever', alt:'Golden retriever in a blue royal robe behind a first birthday table', tone:'light' },
+  { id:'birthday-shiba',    cat:'dog',    name:'Birthday shiba',      ko:'돌상 시바',     art:'art-80-saekdong-shiba',    alt:'Shiba inu in a striped saekdong collar beside a rice cake birthday table', tone:'light' },
+  { id:'rice-cake-poodle',  cat:'dog',    name:'Rice cake poodle',    ko:'떡케이크 푸들', art:'art-81-rice-cake-poodle',  alt:'White poodle in a pink hanbok beside a rice cake tower with a candle', tone:'light' },
+  { id:'lotus-lantern-corgi', cat:'dog',  name:'Lotus lantern corgi', ko:'연등 웰시코기', art:'art-82-lotus-lantern-corgi', alt:'Corgi in a floral collar under lotus lanterns with a rice cake', tone:'light' },
 
   { id:'pet-cat',           cat:'cat',    name:'Noble cat',           ko:'한복 반려묘',   art:'art-24-pet-cat',           alt:'Noble cat portrait', tone:'light' },
   { id:'pet-tabby',         cat:'cat',    name:'Royal tabby',         ko:'왕실 태비',     art:'art-35-royal-tabby',       alt:'Tabby cat in royal robes', tone:'light' },
@@ -599,6 +604,9 @@ const ART_LUM = {
   'art-71-folk-painting-princess':[0.29,0.28], 'art-72-plum-blossom-folk-cat':[0.43,0.26], 'art-73-chaekgado-white-cat':[0.32,0.24],
   'art-74-chaekgado-ginger-tabby':[0.37,0.34], 'art-75-ten-symbols-empress':[0.26,0.24], 'art-76-haetae-folk-retriever':[0.3,0.25],
   'art-77-pine-moon-jindo':[0.46,0.24],
+  'art-78-birthday-maltese':[0.41,0.39], 'art-79-birthday-retriever':[0.4,0.34],
+  'art-80-saekdong-shiba':[0.43,0.3], 'art-81-rice-cake-poodle':[0.31,0.33],
+  'art-82-lotus-lantern-corgi':[0.39,0.35],
 };
 const nameTone = (place) => {
   const m = ART_LUM[currentChar().art];
@@ -647,7 +655,7 @@ function chipHTML(cat, count, pressed) {
 }
 
 function renderFilters() {
-  /* 63점 전체 기준 분류 (Men 12 · Women 17 · Boys 7 · Girls 9 · Couple 4 · Dogs 7 · Cats 7) */
+  /* 68점 전체 기준 분류 (Men 12 · Women 17 · Boys 7 · Girls 9 · Couple 4 · Dogs 12 · Cats 7) */
   if (el.pvChips) el.pvChips.innerHTML = CATS.map(c => chipHTML(c, countCat(c.id), state.cat === c.id)).join('');
   if (el.stChips) el.stChips.innerHTML = CATS.map(c => chipHTML(c, countCat(c.id), state.cat === c.id)).join('');
   if (el.pvCatCount) el.pvCatCount.textContent = `${CHARACTERS.length} portraits`;
