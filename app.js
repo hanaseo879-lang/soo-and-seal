@@ -1077,7 +1077,7 @@ function renderSummary() {
   const rows = [];
   if (state.tab === 'portrait') {
     const c = currentChar();
-    rows.push(['Commission', 'Joseon portrait']);
+    rows.push(['Commission', 'Korean royal portrait']);
     rows.push(['Character', `${esc(c.name)} <em>${esc(c.ko)}</em>`]);
     rows.push(['Collection', catLabel(c.cat)]);
     rows.push(['Photo', state.photo
@@ -1177,7 +1177,7 @@ function renderSummary() {
 
 function summaryText() {
   const pkg = currentPkg();
-  const lines = [`${state.tab === 'portrait' ? 'Joseon portrait' : 'Hangul calligraphy'} — ${pkg.name} (${money(pkg.price)})`];
+  const lines = [`${state.tab === 'portrait' ? 'Korean royal portrait' : 'Hangul calligraphy'} — ${pkg.name} (${money(pkg.price)})`];
   if (state.tab === 'portrait') {
     const c = currentChar();
     lines.push(`Character: ${c.name} (${c.ko}) · ${catLabel(c.cat)}`);
