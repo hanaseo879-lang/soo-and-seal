@@ -1161,16 +1161,16 @@ function renderSummary() {
 
   /* payment */
   const url = gumroadURL();
-  el.payBtn.textContent = url ? `Pay ${money(pkg.price)}` : 'Email this selection';
-  /* 진짜 링크로 열어야 팝업 차단 없이 새 탭에서 결제창이 열린다. */
-  if (url) {
-    el.payBtn.setAttribute('href', url);
-    el.payBtn.setAttribute('target', '_blank');
-    el.payBtn.setAttribute('rel', 'noopener');
-  } else {
-    el.payBtn.setAttribute('href', mailtoHref());
-    el.payBtn.removeAttribute('target');
-  }
+  /* 문구: 실물은 배송·결제, 디지털은 결제로 바로. Gumroad 주소가 없으면 기존 메일 안내. */
+  el.payBtn.textContent = url
+    ? (pkg.id === 'digital'
+        ? `Continue to checkout · ${money(pkg.price)}`
+        : `Continue to shipping & payment · ${money(pkg.price)}`)
+    : 'Email this selection';
+  /* 같은 창에서 바로 넘긴다 — 모바일·인앱 브라우저의 새 창 차단에 막히지 않게. */
+  el.payBtn.removeAttribute('target');
+  el.payBtn.removeAttribute('rel');
+  el.payBtn.setAttribute('href', url || mailtoHref());
   if (el.rvCheckout) {
     el.rvCheckout.innerHTML = url && entry && entry.optionName
       ? `Gumroad checkout opens with <b>${esc(entry.optionName)}</b> already chosen — ${money(pkg.price)}, ${esc(pkg.ship.toLowerCase())}. There is nothing to pick again.`
