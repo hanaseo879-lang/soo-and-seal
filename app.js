@@ -937,8 +937,9 @@ function portraitHTML(forceFrame) {
   const sealOn = state.seal !== 'none';
   const nameOn = !state.noName && !!String(state.ko || '').trim();
   return `<div class="art-frame" data-frame="${forceFrame || frameStyle()}">
-    <div class="art-mat"><div class="art-inner" data-pbg="hanji">
+    <div class="art-mat"><div class="art-inner" data-pbg="${esc(state.pbg)}">
       <img src="assets/art/${c.art}.webp" alt="${esc(c.name)} portrait"${imgFilter}>
+      <div class="art-tint" aria-hidden="true"></div>
       ${toneLayer}
       <div class="art-wm" aria-hidden="true"></div>
       ${(nameOn || sealOn) ? `<div class="name-mark" data-tone="${nameTone(state.place.portrait)}"${ncolorAttr()} data-place="${state.place.portrait}">
@@ -1258,11 +1259,14 @@ function gumroadURL() {
     if (state.tab === 'portrait') {
       u.searchParams.set('character', currentChar().name);
       u.searchParams.set('subject', catLabel(currentChar().cat));
+      u.searchParams.set('pbg', state.pbg);
+      u.searchParams.set('placement', state.place.portrait);
       u.searchParams.set('seal', currentSeal().id === 'none' ? 'None' : currentSeal().name);
       if (currentSeal().id === 'none') u.searchParams.set('seal_option', 'none');
     } else {
       u.searchParams.set('brush', currentBrush().name);
       u.searchParams.set('ground', currentBg().name);
+      u.searchParams.set('placement', state.place.calligraphy);
       u.searchParams.set('seal', currentSeal().id === 'none' ? 'None' : currentSeal().name);
       if (currentSeal().id === 'none') u.searchParams.set('seal_option', 'none');
     }
@@ -1838,6 +1842,13 @@ function sajuCheckoutURL(key, birthText){
     u.searchParams.set('wanted', 'true');
     u.searchParams.set('quantity', '1');
     if (s.fields && s.fields.birth && birthText) u.searchParams.set(s.fields.birth, birthText);
+    /* 스튜디오에서 이미 정한 이름을 사주 결제로도 보낸다 — 결제창에서 다시 적지 않아도 되고,
+       서버가 한글 이름(ko)을 그대로 받아 그림에 새긴다. */
+    const nm = state.noName ? '' : String(state.name || '').trim();
+    const ko = state.noName ? '' : String(state.ko || '').trim();
+    if (nm) u.searchParams.set('name', nm);
+    if (ko) u.searchParams.set('ko', ko);
+    if (nm && s.fields && s.fields.name) u.searchParams.set(s.fields.name, nm);
     u.searchParams.set('format', key === 'framed11' ? '11x14-framed' : 'digital-300dpi');
     return u.toString();
   } catch (e) { return base || s.product; }
