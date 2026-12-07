@@ -39,8 +39,9 @@ const CONFIG = {
     gumroad: {
       portrait: {
         product: 'https://hanaseo4.gumroad.com/l/soo-seal-portrait',
+        /* 디지털은 배송 주소가 필요 없어 별도 상품으로 분리했다(2026-12-07). */
+        digitalProduct: 'https://hanaseo4.gumroad.com/l/soo-seal-portrait-digital',
         versions: {
-          digital:  'xT31qvBQOPbirzzKZqNxWg==',
           print8:   'KUywAUEK1YUKc0Y9b2MjPg==',
           framed8:  'fmdbryU0dW7EFiiWBAoYww==',
           framed11: 'WLV35HM0Dr_EtSwTNPTXdQ=='
@@ -54,8 +55,8 @@ const CONFIG = {
       },
       calligraphy: {
         product: 'https://hanaseo4.gumroad.com/l/soo-seal-calligraphy',
+        digitalProduct: 'https://hanaseo4.gumroad.com/l/soo-seal-calligraphy-digital',
         versions: {
-          digital:  'ncg3S0wUWmLrLz44LnaXZQ==',
           print8:   'Bfjk1uFJ79O7HY6oG8dJ8g==',
           framed8:  'SYsJh27lmmReSMK4S6ffWg==',
           framed11: 'aojPZQGYuNnx-aXF82e8nA=='
@@ -69,8 +70,8 @@ const CONFIG = {
       },
       saju: {
         product: 'https://hanaseo4.gumroad.com/l/soo-seal-saju',
+        digitalProduct: 'https://hanaseo4.gumroad.com/l/soo-seal-saju-digital',
         versions: {
-          digital:  'wzDFvW5WnJOMH9uRIL7xcA==',
           framed11: 'ADPPZa23QnGv817O78F0zg=='
         },
         labels: {
@@ -1225,7 +1226,10 @@ function gumroadEntry() {
   }
   const t = gum[state.tab];
   if (!t) return null;
-  return { product: t.product, option: (t.versions || {})[pkgId] || '', optionName: (t.labels || {})[pkgId] || '' };
+  const label = (t.labels || {})[pkgId] || '';
+  /* 디지털은 전용 상품으로 — 그 상품에는 버전이 하나뿐이라 option 을 붙이지 않는다. */
+  if (pkgId === 'digital' && t.digitalProduct) return { product: t.digitalProduct, option: '', optionName: label };
+  return { product: t.product, option: (t.versions || {})[pkgId] || '', optionName: label };
 }
 /* 결제 버튼이 여는 주소 — Gumroad 상품 소개 페이지를 건너뛰고 그 버전이 선택된 결제창으로 직행한다.
    ?wanted=true 가 "바로 결제창", ?option=<버전 ID> 가 "그 버전 미리 선택"이다(공식 URL 파라미터).
@@ -1825,9 +1829,10 @@ function renderSaju(r, y, m, d, hb, gender, unknown){
    생년월일·시간·성별은 결제창의 'Birth date & time (and gender)' 칸에 미리 채워 보낸다. */
 function sajuCheckoutURL(key, birthText){
   const s = CONFIG.payment.gumroad.saju;
-  if (!s || !s.product) return '';
+  if (!s || !(s.product || s.digitalProduct)) return '';
+  const base = (key === 'digital' && s.digitalProduct) ? s.digitalProduct : s.product;
   try {
-    const u = new URL(s.product);
+    const u = new URL(base);
     const opt = (s.versions || {})[key] || '';
     if (opt) u.searchParams.set('option', opt);
     u.searchParams.set('wanted', 'true');
@@ -1835,7 +1840,7 @@ function sajuCheckoutURL(key, birthText){
     if (s.fields && s.fields.birth && birthText) u.searchParams.set(s.fields.birth, birthText);
     u.searchParams.set('format', key === 'framed11' ? '11x14-framed' : 'digital-300dpi');
     return u.toString();
-  } catch (e) { return s.product; }
+  } catch (e) { return base || s.product; }
 }
 function sajuOpt(title, price, desc, lead, key, birthText){
   const url = sajuCheckoutURL(key, birthText);
