@@ -1281,6 +1281,7 @@ function optionQuery(tab) {
   q.set('pkg', state.pkg[tab]);
   if (tab === 'portrait') { q.set('char', state.char); q.set('pbg', state.pbg); q.set('seal', state.seal); }
   else { q.set('brush', state.script); q.set('seal', state.seal); q.set('bg', state.bg); }
+  q.set('place', state.place[tab]);
   q.set('tone', state.ctone);
   return '?' + q.toString();
 }
@@ -1294,6 +1295,7 @@ function refreshOptionLinks() {
         q.set('pkg', a.dataset.pkg);
         if (tab === 'portrait') { q.set('char', state.char); q.set('pbg', state.pbg); q.set('seal', state.seal); }
         else { q.set('brush', state.script); q.set('seal', state.seal); q.set('bg', state.bg); }
+        q.set('place', state.place[tab]);
         q.set('tone', state.ctone);
         if (state.nameSize !== 'md') q.set('size', state.nameSize);
         if (state.nameColor !== 'auto') q.set('ncolor', state.nameColor);
@@ -1315,6 +1317,7 @@ function writeUrl() {
   q.set('pkg', state.pkg[state.tab]);
   if (state.tab === 'portrait') { q.set('char', state.char); q.set('pbg', state.pbg); q.set('seal', state.seal); }
   else { q.set('brush', state.script); q.set('seal', state.seal); q.set('bg', state.bg); }
+  q.set('place', state.place[state.tab]);
   q.set('tone', state.ctone);
   if (state.nameSize !== 'md') q.set('size', state.nameSize);
   if (state.nameColor !== 'auto') q.set('ncolor', state.nameColor);
@@ -1377,6 +1380,15 @@ function readParams() {
   if (tone && TONES.some(t => t.id === tone)) state.ctone = tone;
   const pbg = q.get('pbg');
   if (pbg && PORTRAIT_BGS.some(b => b.id === pbg)) state.pbg = pbg;
+  /* 이름 위치 — Top right/left(초상화), Centred/Corner block(캘리그라피). 링크로도 그대로 이어진다. */
+  const place = q.get('place') || q.get('placement');
+  if (place) {
+    const list = PLACEMENTS[state.tab] || [];
+    const hit = list.find(p => p.id === place) ||
+                list.find(p => (place === 'topright' || place === 'top-right' || place === 'tr') && p.id === 'tr') ||
+                list.find(p => (place === 'topleft' || place === 'top-left' || place === 'tl') && p.id === 'tl');
+    if (hit) state.place[state.tab] = hit.id;
+  }
   const size = q.get('size') || q.get('name_size');
   if (size && SIZES.some(s => s.id === size)) state.nameSize = size;
   const ncolor = q.get('ncolor') || q.get('name_color');
