@@ -260,14 +260,14 @@ const PORTRAIT_BGS = [
 const FORMATS = [
   { id:'digital',  name:'Digital 300 dpi',      price:39, desc:'300 dpi print-ready file, 4:5 and 2:3 crops', tag:'',
     delivery:'High-resolution files by email within 3–5 business days.', ship:'Digital delivery · included' },
-  { id:'print8',   name:'8 × 10 fine art print', price:59, desc:'Archival matte museum paper, unframed, free worldwide shipping', tag:'',
-    delivery:'Printed on archival matte paper in 3–5 business days, then free tracked shipping (5–10 days worldwide).', ship:'Free worldwide shipping' },
-  { id:'framed8',  name:'8 × 10 framed',         price:79, desc:'Walnut or black solid wood frame, ready to hang, free worldwide shipping', tag:'',
-    delivery:'Printed, framed and checked in 3–5 business days, then free tracked shipping (5–10 days worldwide).', ship:'Free worldwide shipping' },
-  { id:'framed11', name:'11 × 14 framed',        price:99, desc:'Walnut or black gallery frame, ready to hang, free worldwide shipping', tag:'Most gifted',
-    delivery:'Printed, framed and checked in 3–5 business days, then free tracked shipping (5–10 days worldwide).', ship:'Free worldwide shipping' },
-  { id:'case',     name:'iPhone Tough Case',     price:49, desc:'Dual-layer glossy/matte protective case, free worldwide shipping · Select your iPhone model below', tag:'',
-    delivery:'Printed and sealed in 3–5 business days, then free tracked shipping (5–10 days worldwide).', ship:'Free worldwide shipping' }
+  { id:'print8',   name:'8 × 10 fine art print', price:59, desc:'Archival matte museum paper, unframed. Free shipping to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee', tag:'',
+    delivery:'Printed on archival matte paper in 3–5 business days, then tracked shipping (free to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee; 5–10 days worldwide).', ship:'Free to US · CA · UK · EU · AU · NZ' },
+  { id:'framed8',  name:'8 × 10 framed',         price:79, desc:'Walnut or black solid wood frame, ready to hang. Free shipping to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee', tag:'',
+    delivery:'Printed, framed and checked in 3–5 business days, then tracked shipping (free to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee; 5–10 days worldwide).', ship:'Free to US · CA · UK · EU · AU · NZ' },
+  { id:'framed11', name:'11 × 14 framed',        price:99, desc:'Walnut or black gallery frame, ready to hang. Free shipping to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee', tag:'Most gifted',
+    delivery:'Printed, framed and checked in 3–5 business days, then tracked shipping (free to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee; 5–10 days worldwide).', ship:'Free to US · CA · UK · EU · AU · NZ' },
+  { id:'case',     name:'iPhone Tough Case',     price:49, desc:'Dual-layer glossy/matte protective case. Free shipping to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee · Select your iPhone model below', tag:'',
+    delivery:'Printed and sealed in 3–5 business days, then tracked shipping (free to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee; 5–10 days worldwide).', ship:'Free to US · CA · UK · EU · AU · NZ' }
 ];
 const PACKAGES = { portrait: FORMATS, calligraphy: FORMATS };
 const CASE_MODELS = ['iPhone 18 Pro Max','iPhone 18 Pro','iPhone 17 Pro Max','iPhone 17 Pro','iPhone 17 Air','iPhone 17','iPhone 16 Pro Max','iPhone 16 Pro','iPhone 16','iPhone 15 Pro Max','iPhone 15 Pro','iPhone 15'];
