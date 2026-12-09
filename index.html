@@ -167,7 +167,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500&family=East+Sea+Dokdo&family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Yeon+Sung&family=Gugi&family=Gaegu&family=Song+Myung&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261208c">
+<link rel="stylesheet" href="styles.css?v=20261209a">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -760,6 +760,39 @@
           </select>
           <small>Every case is $49. Free shipping to the US, Canada, the UK, the EU, Australia &amp; NZ; other countries add a shipping fee.</small>
         </div>
+        <section class="rv-ship" id="rvShip" aria-labelledby="rvShipTitle">
+          <div class="rv-ship-head">
+            <h3 id="rvShipTitle">Shipping address <em>entered once</em></h3>
+            <p>We ship your piece from Seoul. Enter the address once here — Gumroad will not ask for it again.</p>
+          </div>
+          <div class="ship-grid">
+            <label class="ship-row ship-row--wide" for="shipCountry"><span>Country</span>
+              <select id="shipCountry" required autocomplete="country"></select>
+            </label>
+            <label class="ship-row" for="shipState" id="shipStateRow"><span>State / Province</span>
+              <select id="shipState" autocomplete="address-level1"></select>
+            </label>
+            <label class="ship-row" for="shipStateText" id="shipStateTextRow"><span>State / Province</span>
+              <input id="shipStateText" type="text" placeholder="State, province or region" autocomplete="address-level1">
+            </label>
+            <label class="ship-row ship-row--wide" for="shipName"><span>Recipient full name</span>
+              <input id="shipName" type="text" placeholder="Sophia Bennett" autocomplete="name">
+            </label>
+            <label class="ship-row ship-row--wide" for="shipAddr"><span>Street address (Apt/Suite)</span>
+              <input id="shipAddr" type="text" placeholder="215 West 92nd Street, Apt 4B" autocomplete="address-line1">
+            </label>
+            <label class="ship-row" for="shipCity"><span>City</span>
+              <input id="shipCity" type="text" placeholder="New York" autocomplete="address-level2">
+            </label>
+            <label class="ship-row" for="shipZip"><span>ZIP / Postal code</span>
+              <input id="shipZip" type="text" placeholder="10025" autocomplete="postal-code">
+            </label>
+            <label class="ship-row ship-row--wide" for="shipPhone"><span>Phone number (for delivery)</span>
+              <input id="shipPhone" type="tel" placeholder="+1 212 555 0134" autocomplete="tel">
+            </label>
+          </div>
+          <p class="ship-notice" id="shipNotice" role="status"></p>
+        </section>
         <label class="gift-toggle" for="giftToggle">
           <input type="checkbox" id="giftToggle">
           <span class="gt-box" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
@@ -768,13 +801,13 @@
         <div class="gift-panel" id="giftPanel" hidden>
           <div class="gf-row"><label for="giftName">Recipient name</label><input id="giftName" type="text" placeholder="Sophia Bennett" autocomplete="off"></div>
           <div class="gf-row"><label for="giftEmail">Recipient email</label><input id="giftEmail" type="email" placeholder="sophia@example.com" autocomplete="off"><small>Digital gift card and tracking go here — not to you.</small></div>
-          <div class="gf-row"><label for="giftAddr">Shipping address</label><input id="giftAddr" type="text" placeholder="Street address" autocomplete="off"></div>
-          <div class="gf-grid"><input id="giftCity" type="text" placeholder="City" aria-label="City"><input id="giftZip" type="text" placeholder="Postal code" aria-label="Postal code"></div>
-          <div class="gf-row"><label for="giftCountry">Country</label>
+          <div class="gf-row gf-addr" hidden><label for="giftAddr">Shipping address</label><input id="giftAddr" type="text" placeholder="Street address" autocomplete="off"></div>
+          <div class="gf-grid gf-addr" hidden><input id="giftCity" type="text" placeholder="City" aria-label="City"><input id="giftZip" type="text" placeholder="Postal code" aria-label="Postal code"></div>
+          <div class="gf-row gf-addr" hidden><label for="giftCountry">Country</label>
             <select id="giftCountry"><option>United States</option><option>Canada</option><option>United Kingdom</option><option>Australia</option><option>Germany</option><option>France</option><option>Netherlands</option><option>Sweden</option><option>Japan</option><option>Singapore</option><option>South Korea</option><option>Other</option></select>
           </div>
           <label class="gift-check"><input type="checkbox" id="giftHide" checked> Hide price on the packing slip</label>
-          <p class="gf-note">We deliver straight to your recipient with no receipt or price inside. At Gumroad checkout, enter the recipient's address as the delivery address.</p>
+          <p class="gf-note">We deliver straight to your recipient with no receipt or price inside. The delivery address is the shipping address above — put the recipient's name and address there.</p>
         </div>
         <dl class="summary" id="summaryList"></dl>
         <div class="modal-total"><span>Total</span><b id="modalTotal">$99</b></div>
@@ -791,6 +824,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261208c"></script>
+<script src="app.js?v=20261209a"></script>
 </body>
 </html>

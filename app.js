@@ -46,6 +46,12 @@ const CONFIG = {
           framed8:  'fmdbryU0dW7EFiiWBAoYww==',
           framed11: 'WLV35HM0Dr_EtSwTNPTXdQ=='
         },
+        /* 무료 배송 구간이 아닌 나라용 — 같은 작품·형식에 추가 배송료가 붙은 버전(2026-12-09). */
+        intlVersions: {
+          print8:   'RaL3cW7H-YoPZtFTWWzdtA==',
+          framed8:  'eZ1TZGQdMsyx8a5lyiJWww==',
+          framed11: 'dQslwy9tUWhSXifOSEishQ=='
+        },
         labels: {
           digital:  'Digital Portrait (300 dpi)',
           print8:   '8 x 10 Fine Art Print (Unframed)',
@@ -61,6 +67,11 @@ const CONFIG = {
           framed8:  'SYsJh27lmmReSMK4S6ffWg==',
           framed11: 'aojPZQGYuNnx-aXF82e8nA=='
         },
+        intlVersions: {
+          print8:   '0iTC4NOjrRM-tMjuVrwHZw==',
+          framed8:  'RUHiNvGx5l8w3CZwixHUKA==',
+          framed11: '0p8YcFDrQVR_k-VIghnXjg=='
+        },
         labels: {
           digital:  'Digital Calligraphy (300 dpi)',
           print8:   '8 x 10 Fine Art Print (Unframed)',
@@ -73,6 +84,9 @@ const CONFIG = {
         digitalProduct: 'https://hanaseo4.gumroad.com/l/soo-seal-saju-digital',
         versions: {
           framed11: 'ADPPZa23QnGv817O78F0zg=='
+        },
+        intlVersions: {
+          framed11: 'kApYiekDHVE1H46g9vqC5Q=='
         },
         labels: {
           digital:  'Digital Saju Reading + Custom Hangul Print',
@@ -99,13 +113,110 @@ const CONFIG = {
           'iPhone 15 Pro Max': 'BrQgTivi8s8rURJFxyJ74g==',
           'iPhone 15 Pro':     '4KsrKLGMLn8Y22C8QkKOlQ==',
           'iPhone 15':         'pkkKWeJSEMX3dNYRsp5ZXw=='
+        },
+        intlVersions: {
+          'iPhone 16 Pro Max': 'JIL_kwcOfCKqVnFqWF--5Q==',
+          'iPhone 16 Pro':     'KPM1Elt4VNwhAizIuOCnRA==',
+          'iPhone 16':         '0kRkUHMYsKXZDyjmzPxTWQ==',
+          'iPhone 15 Pro Max': 'X2XUZDijBMU-A08QRloL_g==',
+          'iPhone 15 Pro':     '5VwBDB2ZUDnsRZL2a2tOnA==',
+          'iPhone 15':         'faFCT5mPoPRSpbcTaGUq7g==',
+          'iPhone 18 Pro Max': '499fd7FOnwXQNaGpaSloRg==',
+          'iPhone 18 Pro':     '57cV54cRXOhnu-iuhW_Scw==',
+          'iPhone 17 Pro Max': '7EpxYgf_KjzGcnB-mVdF0A==',
+          'iPhone 17 Pro':     'F8WrCe7gIc4CKiZm_JQQ5w==',
+          'iPhone 17 Air':     'DQLj69zsx0Iv3wm3aTK_Rg==',
+          'iPhone 17':         'Lfv0lZ6IZIJFmodgR0YAuw=='
         }
       }
     }
   },
   tracking: {
     endpoint: 'https://soo-and-seal-automation-production.up.railway.app/api/track'
+  },
+  /* 배송지 한 번 입력 + 국가별 추가 배송료 (2026-12-09)
+     · 실물은 Review order 안에서 주소를 1번만 받고, 국가에 따라 배송료를 더한다.
+     · 무료 구간이면 그대로, 아니면 'Other countries (+$X)' 버전으로 결제를 넘긴다.
+     · 주소는 서버(/api/checkout-intent)에 ship_id 로 맡기고 URL 에는 ship_id 만 붙인다. */
+  shipping: {
+    endpoint: 'https://soo-and-seal-automation-production.up.railway.app/api/checkout-intent',
+    fees: { print8: 7, framed8: 10, framed11: 15, case: 5 },
+    labels: { print8: '8 × 10 print', framed8: '8 × 10 framed', framed11: '11 × 14 framed', case: 'iPhone case' },
+    blocked: ['KR', 'JP', 'SG'],
+    caseBlocked: ['KR', 'JP', 'SG', 'HK', 'TW'],
+    stateCountries: ['US', 'CA', 'AU'],
+    storeKey: 'ssShipV1'
   }
+};
+
+/* 무료 배송 구간 — 미국·캐나다·영국·EU 27개국·EFTA·호주·뉴질랜드 */
+const FREE_COUNTRIES = [
+  ['US','United States'], ['CA','Canada'], ['GB','United Kingdom'],
+  ['AT','Austria'], ['BE','Belgium'], ['BG','Bulgaria'], ['HR','Croatia'], ['CY','Cyprus'],
+  ['CZ','Czechia'], ['DK','Denmark'], ['EE','Estonia'], ['FI','Finland'], ['FR','France'],
+  ['DE','Germany'], ['GR','Greece'], ['HU','Hungary'], ['IE','Ireland'], ['IT','Italy'],
+  ['LV','Latvia'], ['LT','Lithuania'], ['LU','Luxembourg'], ['MT','Malta'], ['NL','Netherlands'],
+  ['PL','Poland'], ['PT','Portugal'], ['RO','Romania'], ['SK','Slovakia'], ['SI','Slovenia'],
+  ['ES','Spain'], ['SE','Sweden'],
+  ['CH','Switzerland'], ['NO','Norway'], ['IS','Iceland'], ['LI','Liechtenstein'],
+  ['AU','Australia'], ['NZ','New Zealand']
+];
+/* 그 밖의 나라 — 추가 배송료가 붙는다(한국·일본·싱가포르는 선택 시 안내 후 결제 차단). */
+const OTHER_COUNTRIES = (
+  'AF Afghanistan|AX Åland Islands|AL Albania|DZ Algeria|AS American Samoa|AD Andorra|AO Angola|' +
+  'AI Anguilla|AQ Antarctica|AG Antigua and Barbuda|AR Argentina|AM Armenia|AW Aruba|AZ Azerbaijan|' +
+  'BS Bahamas|BH Bahrain|BD Bangladesh|BB Barbados|BY Belarus|BZ Belize|BJ Benin|BM Bermuda|BT Bhutan|' +
+  'BO Bolivia|BQ Caribbean Netherlands|BA Bosnia and Herzegovina|BW Botswana|BV Bouvet Island|' +
+  'IO British Indian Ocean Territory|VG British Virgin Islands|BN Brunei|BF Burkina Faso|BI Burundi|' +
+  'CV Cabo Verde|KH Cambodia|CM Cameroon|KY Cayman Islands|CF Central African Republic|TD Chad|' +
+  'CL Chile|CN China|CX Christmas Island|CC Cocos (Keeling) Islands|CO Colombia|KM Comoros|CG Congo|' +
+  'CD Congo (DRC)|CK Cook Islands|CR Costa Rica|CI Côte d\'Ivoire|CU Cuba|CW Curaçao|DJ Djibouti|' +
+  'DM Dominica|DO Dominican Republic|EC Ecuador|EG Egypt|SV El Salvador|GQ Equatorial Guinea|' +
+  'ER Eritrea|SZ Eswatini|ET Ethiopia|FK Falkland Islands|FO Faroe Islands|FJ Fiji|GF French Guiana|' +
+  'PF French Polynesia|TF French Southern Territories|GA Gabon|GM Gambia|GE Georgia|GH Ghana|' +
+  'GI Gibraltar|GL Greenland|GD Grenada|GP Guadeloupe|GU Guam|GT Guatemala|GG Guernsey|GN Guinea|' +
+  'GW Guinea-Bissau|GY Guyana|HT Haiti|HM Heard & McDonald Islands|HN Honduras|HK Hong Kong|' +
+  'IN India|ID Indonesia|IR Iran|IQ Iraq|IM Isle of Man|IL Israel|JM Jamaica|JP Japan|JE Jersey|' +
+  'JO Jordan|KZ Kazakhstan|KE Kenya|KI Kiribati|KP North Korea|KW Kuwait|KG Kyrgyzstan|LA Laos|' +
+  'LB Lebanon|LS Lesotho|LR Liberia|LY Libya|MO Macao|MG Madagascar|MW Malawi|MY Malaysia|MV Maldives|' +
+  'ML Mali|MH Marshall Islands|MQ Martinique|MR Mauritania|MU Mauritius|YT Mayotte|MX Mexico|' +
+  'FM Micronesia|MD Moldova|MC Monaco|MN Mongolia|ME Montenegro|MS Montserrat|MA Morocco|MZ Mozambique|' +
+  'MM Myanmar|NA Namibia|NR Nauru|NP Nepal|NC New Caledonia|NI Nicaragua|NE Niger|NG Nigeria|NU Niue|' +
+  'NF Norfolk Island|MK North Macedonia|MP Northern Mariana Islands|OM Oman|PK Pakistan|PW Palau|' +
+  'PS Palestine|PA Panama|PG Papua New Guinea|PY Paraguay|PE Peru|PH Philippines|PN Pitcairn Islands|' +
+  'PR Puerto Rico|QA Qatar|RE Réunion|RU Russia|RW Rwanda|BL Saint Barthélemy|SH Saint Helena|' +
+  'KN Saint Kitts and Nevis|LC Saint Lucia|MF Saint Martin|PM Saint Pierre and Miquelon|' +
+  'VC Saint Vincent and the Grenadines|WS Samoa|SM San Marino|ST São Tomé and Príncipe|SA Saudi Arabia|' +
+  'SN Senegal|RS Serbia|SC Seychelles|SL Sierra Leone|SX Sint Maarten|SB Solomon Islands|SO Somalia|' +
+  'ZA South Africa|GS South Georgia|KR South Korea|SS South Sudan|LK Sri Lanka|SD Sudan|SR Suriname|' +
+  'SJ Svalbard and Jan Mayen|SY Syria|TW Taiwan|TJ Tajikistan|TZ Tanzania|TH Thailand|TL Timor-Leste|' +
+  'TG Togo|TK Tokelau|TO Tonga|TT Trinidad and Tobago|TN Tunisia|TR Turkey|TM Turkmenistan|' +
+  'TC Turks and Caicos Islands|TV Tuvalu|UG Uganda|UA Ukraine|AE United Arab Emirates|' +
+  'UM U.S. Minor Outlying Islands|UY Uruguay|UZ Uzbekistan|VU Vanuatu|VA Vatican City|VE Venezuela|' +
+  'VN Vietnam|VI U.S. Virgin Islands|WF Wallis and Futuna|EH Western Sahara|YE Yemen|ZM Zambia|ZW Zimbabwe'
+).split('|').map(row => [row.slice(0, 2), row.slice(3)]);
+const FREE_CODES = new Set(FREE_COUNTRIES.map(c => c[0]));
+
+/* 주/도 드롭박스 — US·CA·AU 에서만 */
+const STATE_LISTS = {
+  US: [['AL','Alabama'],['AK','Alaska'],['AZ','Arizona'],['AR','Arkansas'],['CA','California'],
+       ['CO','Colorado'],['CT','Connecticut'],['DE','Delaware'],['DC','District of Columbia'],
+       ['FL','Florida'],['GA','Georgia'],['HI','Hawaii'],['ID','Idaho'],['IL','Illinois'],
+       ['IN','Indiana'],['IA','Iowa'],['KS','Kansas'],['KY','Kentucky'],['LA','Louisiana'],
+       ['ME','Maine'],['MD','Maryland'],['MA','Massachusetts'],['MI','Michigan'],['MN','Minnesota'],
+       ['MS','Mississippi'],['MO','Missouri'],['MT','Montana'],['NE','Nebraska'],['NV','Nevada'],
+       ['NH','New Hampshire'],['NJ','New Jersey'],['NM','New Mexico'],['NY','New York'],
+       ['NC','North Carolina'],['ND','North Dakota'],['OH','Ohio'],['OK','Oklahoma'],['OR','Oregon'],
+       ['PA','Pennsylvania'],['RI','Rhode Island'],['SC','South Carolina'],['SD','South Dakota'],
+       ['TN','Tennessee'],['TX','Texas'],['UT','Utah'],['VT','Vermont'],['VA','Virginia'],
+       ['WA','Washington'],['WV','West Virginia'],['WI','Wisconsin'],['WY','Wyoming']],
+  CA: [['AB','Alberta'],['BC','British Columbia'],['MB','Manitoba'],['NB','New Brunswick'],
+       ['NL','Newfoundland and Labrador'],['NT','Northwest Territories'],['NS','Nova Scotia'],
+       ['NU','Nunavut'],['ON','Ontario'],['PE','Prince Edward Island'],['QC','Quebec'],
+       ['SK','Saskatchewan'],['YT','Yukon']],
+  AU: [['ACT','Australian Capital Territory'],['NSW','New South Wales'],['NT','Northern Territory'],
+       ['QLD','Queensland'],['SA','South Australia'],['TAS','Tasmania'],['VIC','Victoria'],
+       ['WA','Western Australia']]
 };
 
 /* ───────────── 2. DATA ───────────── */
@@ -644,6 +755,8 @@ function grab() {
    'giftModeBar','giftModeOff','reviewTitle','reviewPick','rvPhotoRow','rvPhotoState','rvPhotoBtn','rvCheckout',
    'rvCaseRow','rvCaseModel',
    'giftAddr','giftCity','giftZip','giftCountry','giftHide','payBtn','payNote',
+   'rvShip','shipCountry','shipState','shipStateRow','shipStateText','shipStateTextRow',
+   'shipName','shipAddr','shipCity','shipZip','shipPhone','shipNotice',
    'trackModal','trackForm','trackOrder','trackEmail','trackBtn','trackOut',
    'toast','siteHeader','pvPoster','pvPicked','namePicked','charIntro','stChips','pvChips',
    'pvStageMain','pvCharCount','pvCatCount'
@@ -1081,6 +1194,236 @@ function fitStage(host, standalone) {
   }
 }
 
+/* ───────────── 6-b. SHIPPING — 배송지 한 번 입력 ─────────────
+   실물 상품은 Review order 안에서 국가·주소 6칸을 딱 한 번 받는다.
+   · 무료 배송 구간(US·CA·UK·EU·EFTA·AU·NZ)이면 배송료 $0, Gumroad 기존 버전으로 넘긴다.
+   · 그 밖의 나라는 형식별 추가 배송료를 더하고 'Other countries (+$X)' 버전으로 넘긴다.
+   · 한국·일본·싱가포르(폰케이스는 홍콩·대만 포함)는 안내를 띄우고 결제 버튼을 막는다.
+   · 입력값은 localStorage 에 남겨 다른 상품을 골라도 다시 적지 않는다. */
+const ship = { country: 'US', state: '', stateText: '', name: '', addr: '', city: '', zip: '', phone: '' };
+const SHIP_FIELDS = ['name', 'addr', 'city', 'zip', 'phone'];
+
+function loadShip() {
+  try {
+    const raw = localStorage.getItem(CONFIG.shipping.storeKey);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    ['country', 'state', 'stateText', 'name', 'addr', 'city', 'zip', 'phone'].forEach(k => {
+      if (saved && typeof saved[k] === 'string') ship[k] = saved[k];
+    });
+    if (!ship.country) ship.country = 'US';
+  } catch (e) { /* 저장소를 못 쓰면 빈 값으로 시작 */ }
+}
+function saveShip() {
+  try { localStorage.setItem(CONFIG.shipping.storeKey, JSON.stringify(ship)); } catch (e) {}
+}
+
+function countryName(code) {
+  const hit = FREE_COUNTRIES.find(c => c[0] === code) || OTHER_COUNTRIES.find(c => c[0] === code);
+  return hit ? hit[1] : code;
+}
+function shipBlockedFor(pkgId) {
+  const list = pkgId === 'case' ? CONFIG.shipping.caseBlocked : CONFIG.shipping.blocked;
+  return list.includes(ship.country);
+}
+/* 지금 고른 형식·국가의 추가 배송료($). 디지털·차단 국가는 0 으로 두고 따로 판단한다. */
+function shipFeeNow() {
+  const pkg = currentPkg();
+  if (pkg.id === 'digital') return 0;
+  if (shipBlockedFor(pkg.id)) return 0;
+  if (FREE_CODES.has(ship.country)) return 0;
+  return CONFIG.shipping.fees[pkg.id] || CONFIG.shipping.fees.framed11;
+}
+function shipNeedsState() { return CONFIG.shipping.stateCountries.includes(ship.country); }
+
+function fillCountryOptions() {
+  if (!el.shipCountry) return;
+  const free = FREE_COUNTRIES.map(([code, name]) => `<option value="${code}">${esc(name)}</option>`).join('');
+  const blocked = new Set([...CONFIG.shipping.blocked, ...CONFIG.shipping.caseBlocked]);
+  const other = OTHER_COUNTRIES.map(([code, name]) =>
+    `<option value="${code}">${esc(name)}${blocked.has(code) ? ' — not available' : ''}</option>`).join('');
+  el.shipCountry.innerHTML =
+    `<optgroup label="Free shipping">${free}</optgroup>` +
+    `<optgroup label="Other countries — extra shipping">${other}</optgroup>`;
+}
+function fillStateOptions() {
+  if (!el.shipState) return;
+  const list = STATE_LISTS[ship.country] || [];
+  el.shipState.innerHTML = `<option value="">Select…</option>` +
+    list.map(([code, name]) => `<option value="${code}">${esc(name)}</option>`).join('');
+}
+
+/* 폼 값을 state 로 읽어 저장한다(입력할 때마다). */
+function readShipField(key, node) {
+  if (!node) return;
+  ship[key] = node.value;
+  saveShip();
+  updateCheckoutUI();
+}
+
+/* 폼에 저장값을 채운다 — 창을 열 때·국가를 바꿀 때만(타이핑 중 커서가 튀지 않게). */
+function syncShipForm() {
+  const pkg = currentPkg();
+  const physical = pkg.id !== 'digital';
+  if (el.rvShip) el.rvShip.hidden = !physical;
+  if (!physical) { updateCheckoutUI(); return; }
+  if (el.shipCountry) {
+    if (!el.shipCountry.options.length) fillCountryOptions();
+    el.shipCountry.value = ship.country;
+  }
+  const needsState = shipNeedsState();
+  if (el.shipStateRow) el.shipStateRow.hidden = !needsState;
+  if (el.shipStateTextRow) el.shipStateTextRow.hidden = needsState;
+  if (needsState) { fillStateOptions(); if (el.shipState) el.shipState.value = ship.state; }
+  else if (el.shipStateText) el.shipStateText.value = ship.stateText;
+  if (el.shipName) el.shipName.value = ship.name;
+  if (el.shipAddr) el.shipAddr.value = ship.addr;
+  if (el.shipCity) el.shipCity.value = ship.city;
+  if (el.shipZip) el.shipZip.value = ship.zip;
+  if (el.shipPhone) el.shipPhone.value = ship.phone;
+  updateCheckoutUI();
+}
+
+/* 배송료·차단 안내와 결제 버튼 문구/상태를 한곳에서 갱신한다. */
+function updateCheckoutUI() {
+  const pkg = currentPkg();
+  const physical = pkg.id !== 'digital';
+  if (!el.payBtn) return;
+  /* Gumroad 주소가 없을 때는 기존 메일 안내 문구를 그대로 둔다. */
+  if ((el.payBtn.getAttribute('href') || '').startsWith('mailto:')) {
+    el.payBtn.textContent = 'Email this selection';
+    el.payBtn.classList.remove('is-disabled');
+    if (el.modalTotal) el.modalTotal.textContent = money(pkg.price + (physical ? shipFeeNow() : 0));
+    return;
+  }
+  let fee = 0, blocked = false, total = pkg.price, label = '';
+  if (physical) {
+    blocked = shipBlockedFor(pkg.id);
+    fee = shipFeeNow();
+    total = pkg.price + fee;
+    if (blocked) {
+      label = `Shipping not available to ${countryName(ship.country)}`;
+    } else if (fee > 0) {
+      label = `Continue to checkout · ${money(total)} (${money(pkg.price)} + ${money(fee)} shipping)`;
+    } else {
+      label = `Continue to checkout · ${money(pkg.price)}`;
+    }
+  } else {
+    label = `Continue to checkout · ${money(pkg.price)}`;
+  }
+  el.payBtn.textContent = label;
+  el.payBtn.classList.toggle('is-disabled', blocked);
+  if (blocked) el.payBtn.setAttribute('aria-disabled', 'true');
+  else el.payBtn.removeAttribute('aria-disabled');
+  if (el.modalTotal) el.modalTotal.textContent = money(total);
+
+  if (el.shipNotice) {
+    if (!physical) {
+      el.shipNotice.textContent = '';
+    } else if (blocked) {
+      el.shipNotice.className = 'ship-notice is-block';
+      el.shipNotice.textContent = 'Physical items cannot ship to this country. Digital files are available worldwide.';
+    } else if (fee > 0) {
+      el.shipNotice.className = 'ship-notice is-fee';
+      el.shipNotice.textContent = `Shipping to ${countryName(ship.country)}: +${money(fee)} — added to your total.`;
+    } else {
+      el.shipNotice.className = 'ship-notice';
+      el.shipNotice.textContent = `Free shipping to ${countryName(ship.country)}.`;
+    }
+  }
+}
+
+/* 결제 전 주소 검증 — 서버와 같은 규칙(6칸 필수, US/CA/AU 는 주/도 필수). */
+function validateShip() {
+  const pkg = currentPkg();
+  if (pkg.id === 'digital') return true;
+  const missing = [];
+  const checks = [
+    ['name', el.shipName, 'your full name'],
+    ['addr', el.shipAddr, 'your street address'],
+    ['city', el.shipCity, 'your city'],
+    ['zip', el.shipZip, 'your ZIP / postal code'],
+    ['phone', el.shipPhone, 'a phone number for delivery']
+  ];
+  checks.forEach(([key, node, label]) => {
+    if (!String(ship[key] || '').trim()) missing.push({ node, label });
+  });
+  if (shipNeedsState() && !String(ship.state || '').match(/\S/)) {
+    missing.push({ node: el.shipState, label: 'your state / province' });
+  }
+  if (missing.length) {
+    toast(`Add ${missing[0].label} in the shipping address, then continue.`);
+    const node = missing[0].node;
+    if (node) {
+      node.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      try { node.focus({ preventScroll: true }); } catch (e) { node.focus(); }
+      node.classList.add('is-alert');
+      setTimeout(() => node.classList.remove('is-alert'), 1600);
+    }
+    return false;
+  }
+  return true;
+}
+
+function checkoutPayload(intl) {
+  const pkg = currentPkg();
+  const entry = gumroadEntry(intl);
+  return {
+    country: ship.country,
+    state: shipNeedsState() ? ship.state : ship.stateText,
+    name: ship.name,
+    address1: ship.addr,
+    address2: '',
+    city: ship.city,
+    zip: ship.zip,
+    phone: ship.phone,
+    package: pkg.id,
+    package_label: pkg.name,
+    product_type: pkg.id === 'case' ? 'case' : state.tab,
+    price: pkg.price,
+    option: entry ? entry.option : '',
+    intl: !!intl
+  };
+}
+
+/* 결제 버튼 — 실물은 주소를 서버에 맡겨 ship_id 를 받고, 그 ship_id 만 붙여 Gumroad 로 넘긴다.
+   (주소·개인정보는 URL 에 넣지 않는다.) */
+async function startPhysicalCheckout(ev) {
+  const pkg = currentPkg();
+  if (pkg.id === 'digital') return;              // 디지털은 링크 그대로 이동
+  ev.preventDefault();
+  if (state.tab === 'portrait' && isChild() && !state.consent) { blockConsent(); return; }
+  if (shipBlockedFor(pkg.id)) { toast('Physical items cannot ship to this country. Digital files are available worldwide.'); return; }
+  if (!validateShip()) return;
+  const fee = shipFeeNow();
+  const intl = fee > 0;
+  const btn = el.payBtn;
+  const previous = btn.textContent;
+  btn.classList.add('is-busy');
+  btn.textContent = 'Saving your address…';
+  let shipId = '';
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 9000);
+    const res = await fetch(CONFIG.shipping.endpoint, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(checkoutPayload(intl)), signal: ctrl.signal
+    });
+    clearTimeout(timer);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ship_id) throw new Error(data.error || 'Checkout is briefly unavailable. Please try again.');
+    shipId = data.ship_id;
+  } catch (err) {
+    btn.classList.remove('is-busy');
+    btn.textContent = previous;
+    toast(err && err.message ? err.message : 'We could not save your address. Please try again.');
+    return;
+  }
+  const dest = gumroadURL({ intl, shipId });
+  if (!dest) { btn.classList.remove('is-busy'); btn.textContent = previous; return; }
+  location.href = dest;                          // 같은 창에서 Gumroad 결제창으로
+}
+
 /* ───────────── 7. SUMMARY / REVIEW ───────────── */
 function renderSummary() {
   if (!el.summaryList) return;
@@ -1121,11 +1464,14 @@ function renderSummary() {
   }
   if (pkg.id === 'case') rows.push(['iPhone model', esc(state.caseModel)]);
   rows.push(['Format', `${esc(pkg.name)} <em>${money(pkg.price)}</em>`]);
-  rows.push(['Shipping', pkg.ship]);
-  const entry = gumroadEntry();
+  const intlNow = pkg.id !== 'digital' && !shipBlockedFor(pkg.id) && shipFeeNow() > 0;
+  if (pkg.id === 'digital') rows.push(['Shipping', pkg.ship]);
+  else if (shipBlockedFor(pkg.id)) rows.push(['Shipping', `<b>Not available to ${esc(countryName(ship.country))}</b> <em>digital files only</em>`]);
+  else if (intlNow) rows.push(['Shipping', `+${money(shipFeeNow())} to ${esc(countryName(ship.country))} <em>added automatically</em>`]);
+  else rows.push(['Shipping', `Free to ${esc(countryName(ship.country))} <em>included</em>`]);
+  const entry = gumroadEntry(intlNow);
   if (entry && entry.optionName) rows.push(['At checkout', `${esc(entry.optionName)} <em>Already selected for you</em>`]);
   el.summaryList.innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
-  el.modalTotal.textContent = money(pkg.price);
 
   /* 방금 고른 작품과 형식을 창 맨 위에 한 줄로 */
   if (el.reviewPick) el.reviewPick.innerHTML = `<b>${esc(pkg.name)}</b> · ${money(pkg.price)} · ${esc(pkg.ship)}`;
@@ -1162,20 +1508,22 @@ function renderSummary() {
   el.modalDelivery.textContent = delivery;
 
   /* payment */
-  const url = gumroadURL();
-  /* 문구: 실물은 배송·결제, 디지털은 결제로 바로. Gumroad 주소가 없으면 기존 메일 안내. */
-  el.payBtn.textContent = url
-    ? (pkg.id === 'digital'
-        ? `Continue to checkout · ${money(pkg.price)}`
-        : `Continue to shipping & payment · ${money(pkg.price)}`)
-    : 'Email this selection';
+  const url = gumroadURL({ intl: intlNow });
+  if (!url) el.payBtn.textContent = 'Email this selection';
   /* 같은 창에서 바로 넘긴다 — 모바일·인앱 브라우저의 새 창 차단에 막히지 않게. */
   el.payBtn.removeAttribute('target');
   el.payBtn.removeAttribute('rel');
   el.payBtn.setAttribute('href', url || mailtoHref());
+  /* 배송지 폼·배송료·결제 버튼 문구·금액은 한곳(updateCheckoutUI)에서 맞춘다. */
+  syncShipForm();
   if (el.rvCheckout) {
+    const tail = pkg.id === 'digital'
+      ? `${money(pkg.price)}, digital files by email.`
+      : intlNow
+        ? `${money(pkg.price + shipFeeNow())} — ${money(pkg.price)} + ${money(shipFeeNow())} shipping to ${esc(countryName(ship.country))}.`
+        : `${money(pkg.price)}, free shipping to ${esc(countryName(ship.country))}.`;
     el.rvCheckout.innerHTML = url && entry && entry.optionName
-      ? `Gumroad checkout opens with <b>${esc(entry.optionName)}</b> already chosen — ${money(pkg.price)}, ${esc(pkg.ship.toLowerCase())}. There is nothing to pick again.`
+      ? `Gumroad checkout opens with <b>${esc(entry.optionName)}</b> already chosen — ${tail} Your address is saved here, so Gumroad will not ask for it again.`
       : '';
   }
   const giftLine = state.giftTo.on
@@ -1218,31 +1566,48 @@ function pkgCode(id) {
   return ({ digital:'digital-300dpi', print8:'8x10-print', framed8:'8x10-framed', framed11:'11x14-framed', case:'iphone-case' })[id] || id;
 }
 /* 지금 고른 작품·형식이 Gumroad 에서 어느 상품의 어느 버전인지. */
-function gumroadEntry() {
+function gumroadEntry(intl) {
   const gum = CONFIG.payment.gumroad;
   const pkgId = state.pkg[state.tab];
   if (pkgId === 'case') {
     const c = gum.case;
-    return c ? { product: c.product, option: c.versions[state.caseModel] || '', optionName: state.caseModel } : null;
+    if (!c) return null;
+    const intlOpt = intl && (c.intlVersions || {})[state.caseModel];
+    return {
+      product: c.product,
+      option: intlOpt || c.versions[state.caseModel] || '',
+      optionName: intlOpt ? `${state.caseModel} — Other countries (+$5)` : state.caseModel,
+      intl: !!intlOpt
+    };
   }
   const t = gum[state.tab];
   if (!t) return null;
   const label = (t.labels || {})[pkgId] || '';
   /* 디지털은 전용 상품으로 — 그 상품에는 버전이 하나뿐이라 option 을 붙이지 않는다. */
   if (pkgId === 'digital' && t.digitalProduct) return { product: t.digitalProduct, option: '', optionName: label };
-  return { product: t.product, option: (t.versions || {})[pkgId] || '', optionName: label };
+  const intlOpt = intl && (t.intlVersions || {})[pkgId];
+  const fee = (CONFIG.shipping.fees || {})[pkgId] || 0;
+  return {
+    product: t.product,
+    option: intlOpt || (t.versions || {})[pkgId] || '',
+    optionName: intlOpt ? `${label} — Other countries (+$${fee})` : label,
+    intl: !!intlOpt
+  };
 }
 /* 결제 버튼이 여는 주소 — Gumroad 상품 소개 페이지를 건너뛰고 그 버전이 선택된 결제창으로 직행한다.
    ?wanted=true 가 "바로 결제창", ?option=<버전 ID> 가 "그 버전 미리 선택"이다(공식 URL 파라미터).
    나머지 사이트 파라미터(name·ko·format·character …)는 결제창에서 무시되는 메모용으로 함께 넘긴다. */
-function gumroadURL() {
-  const t = gumroadEntry();
+function gumroadURL(opts) {
+  opts = opts || {};
+  const t = gumroadEntry(!!opts.intl);
   if (!t || !t.product) return '';
   try {
     const u = new URL(t.product);
     if (t.option) u.searchParams.set('option', t.option);
     u.searchParams.set('wanted', 'true');
     u.searchParams.set('quantity', '1');
+    /* 주소는 서버에 있고, 결제 링크에는 ship_id 만 — 개인정보를 URL 에 싣지 않는다. */
+    if (opts.shipId) u.searchParams.set('ship_id', opts.shipId);
     const named = !state.noName && !!String(state.ko || '').trim();
     u.searchParams.set('name', named ? (state.name || '') : 'None');
     u.searchParams.set('ko', named ? state.ko : '');
@@ -1661,10 +2026,23 @@ function bind() {
   /* gift mode banner: turn off */
   if (el.giftModeOff) el.giftModeOff.addEventListener('click', () => setGiftMode(false));
 
-  /* pay — 진짜 링크(href=gumroad 결제창 직행 URL). 어린이 초상화 동의만 여기서 막는다. */
-  if (el.payBtn) el.payBtn.addEventListener('click', e => {
-    if (state.tab === 'portrait' && isChild() && !state.consent) { e.preventDefault(); blockConsent(); return; }
+  /* pay — 실물은 배송지를 서버에 맡겨 ship_id 만 붙여 넘긴다. 디지털은 링크 그대로 이동. */
+  if (el.payBtn) el.payBtn.addEventListener('click', startPhysicalCheckout);
+
+  /* 배송지 — 국가를 바꾸면 주/도 드롭박스와 배송료가 함께 바뀐다. 입력값은 즉시 저장. */
+  if (el.shipCountry) el.shipCountry.addEventListener('change', () => {
+    ship.country = el.shipCountry.value;
+    if (!STATE_LISTS[ship.country]) ship.state = '';
+    saveShip(); syncShipForm();
   });
+  if (el.shipState) el.shipState.addEventListener('change', () => readShipField('state', el.shipState));
+  [[el.shipName, 'name'], [el.shipAddr, 'addr'], [el.shipCity, 'city'],
+   [el.shipZip, 'zip'], [el.shipPhone, 'phone'], [el.shipStateText, 'stateText']]
+    .forEach(([node, key]) => {
+      if (!node) return;
+      node.addEventListener('input', () => readShipField(key, node));
+      node.addEventListener('change', () => readShipField(key, node));
+    });
 
   /* track */
   if (el.trackForm) el.trackForm.addEventListener('submit', submitTrack);
@@ -2001,6 +2379,10 @@ function syncRailArrows(){
 /* ───────────── 11. INIT ───────────── */
 function init(){
   grab();
+
+  /* 배송지 — 지난번에 적은 주소를 그대로 이어 쓰고, 국가 드롭박스를 채운다. */
+  loadShip();
+  fillCountryOptions();
 
   /* brand contact links */
   $$('a[href^="mailto:hello@sooandseal.com"]').forEach(a => {

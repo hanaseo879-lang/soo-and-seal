@@ -463,10 +463,12 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .art-inner[data-pbg="indigo"] .art-tint::before{background-image:url(assets/bg/bg-navy.webp);background-position:50% 0%;opacity:.18;mix-blend-mode:soft-light}
 .art-tone{position:absolute;inset:0;z-index:2;pointer-events:none}
 
-/* 이름·낙관은 폰케이스(.case-vname)처럼 그림 위 여백에 배경색 없이 작게 얹는다 — 박스 배경 금지, 그림자로만 가독성 */
-.name-mark{position:absolute;top:4.6%;right:4.2%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;background:transparent;backdrop-filter:none;box-shadow:none;border-radius:0}
+/* 이름·낙관은 폰케이스(.case-vname)처럼 그림 위 여백에 은은한 반투명 판 위로 작게 얹는다 — 배경이 비치면서도 글씨가 읽힌다 */
+.name-mark{position:absolute;top:4.6%;right:4.2%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 6px;border-radius:8px;background:rgba(250,246,238,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:none}
 .name-mark[data-place="tl"]{left:4.2%;right:auto;top:4.6%}
-.name-mark[data-tone="light"]{background:transparent}
+/* 낙관(도장)은 이름 옆의 작은 도장 크기로 — width/height 가 없으면 SVG 원본 크기로 그려져 그림을 덮는다 */
+.name-mark .seal{width:24px;height:24px}
+.name-mark[data-tone="light"]{background:rgba(20,16,12,.48)}
 .name-kr{writing-mode:vertical-rl;font-family:var(--kbrush);color:#171310;text-shadow:0 0 14px rgba(250,246,238,1),0 0 7px rgba(250,246,238,1),0 0 3px rgba(255,255,255,1),0 0 1px rgba(255,255,255,1);line-height:1.05;letter-spacing:.05em}
 .name-mark[data-tone="light"] .name-kr{color:#f8f4ec;text-shadow:0 0 12px rgba(14,10,6,.82),0 0 5px rgba(14,10,6,.88),0 0 2px rgba(6,4,2,.92)}
 .name-mark[data-tone="light"] .seal img{filter:brightness(1.4) saturate(1.05)}
@@ -514,8 +516,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .case-cam b:nth-child(3){width:41%;aspect-ratio:1;left:10%;bottom:10%}
 .case-cam::after{content:"";position:absolute;right:17%;bottom:21%;width:13%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff7e2,#d8c79a 55%,#9c8a5e);opacity:.85}
 /* 초상화 케이스 이름 — 초상화 안 오른쪽 위 여백에 배경·테두리 없이 세로로 작게 */
-.case-vname{position:absolute;top:3.2%;right:7%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:.34em;pointer-events:none;font-size:min(calc(7cqw * var(--k,1)),calc(34.6cqw * var(--k,1) / var(--n,3)))}
+.case-vname{position:absolute;top:3.2%;right:7%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:.34em;pointer-events:none;padding:4px 3px;border-radius:5px;background:rgba(250,246,238,.68);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font-size:min(calc(7cqw * var(--k,1)),calc(34.6cqw * var(--k,1) / var(--n,3)))}
 .case-kr{writing-mode:vertical-rl;font-family:var(--kbrush);line-height:1.06;letter-spacing:.2em;color:#171310;text-shadow:0 0 12px rgba(250,246,238,1),0 0 6px rgba(250,246,238,1),0 0 3px rgba(255,255,255,1),0 0 1px rgba(255,255,255,1)}
+.case-vname[data-tone="light"]{background:rgba(20,16,12,.45)}
 .case-vname[data-tone="light"] .case-kr{color:#f8f4ec;text-shadow:0 0 10px rgba(14,10,6,.82),0 0 5px rgba(14,10,6,.88),0 0 2px rgba(6,4,2,.92)}
 .case-vname[data-tone="light"] .seal img{filter:brightness(1.4) saturate(1.05)}
 .case-vname .seal{width:.86em;height:.86em}
@@ -732,6 +735,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .case-vname[data-ncolor="seal"] .case-kr,
 .poster[data-ncolor="seal"] strong{color:#9e2a2b;text-shadow:0 0 12px rgba(250,246,238,.9),0 0 5px rgba(250,246,238,.8)}
 .name-mark[data-ncolor="gold"] .seal img,.case-vname[data-ncolor="gold"] .seal img{filter:saturate(1.05)}
+/* 고른 글씨색에 맞춰 판 밝기를 뒤집는다 — 밝은 글씨는 짙은 판, 먹·인장색 글씨는 밝은 판 */
+.name-mark[data-ncolor="cream"],.name-mark[data-ncolor="gold"],.case-vname[data-ncolor="cream"],.case-vname[data-ncolor="gold"]{background:rgba(20,16,12,.5)}
+.name-mark[data-ncolor="ink"],.name-mark[data-ncolor="seal"],.case-vname[data-ncolor="ink"],.case-vname[data-ncolor="seal"]{background:rgba(250,246,238,.72)}
 
 /* 색 칩 */
 .chip--color{padding-left:10px}
@@ -768,6 +774,28 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .rv-case select{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-height:40px}
 .rv-case small{grid-column:1/-1;color:var(--muted);font-size:12px}
 .rv-case[hidden]{display:none}
+
+/* 배송지 한 번 입력 — Review order 안의 국가 드롭박스 + 6칸 (2026-12-09) */
+.rv-ship{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--soft);margin:0 0 16px}
+.rv-ship[hidden]{display:none}
+.rv-ship-head{margin:0 0 10px}
+.rv-ship-head h3{margin:0 0 4px;display:flex;align-items:baseline;gap:8px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.rv-ship-head h3 em{font-style:normal;text-transform:none;letter-spacing:.03em;font-size:11px;color:var(--ink);padding:1px 7px;border:1px solid var(--line);border-radius:999px;background:#fff;white-space:nowrap}
+.rv-ship-head p{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.ship-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.ship-row{display:grid;gap:4px}
+.ship-row--wide{grid-column:1/-1}
+.ship-row[hidden]{display:none}
+.ship-row span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ship-row input,.ship-row select{width:100%;border:1.5px solid var(--line);border-radius:8px;background:#fff;padding:9px 11px;font:inherit;font-size:14px;color:var(--ink);min-height:40px}
+.ship-row input:focus,.ship-row select:focus{outline:none;border-color:var(--ink)}
+.ship-notice{margin:9px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.ship-notice.is-fee{color:var(--ink)}
+.ship-notice.is-block{color:#9e2a2b;font-weight:600}
+#payBtn.is-disabled{opacity:.45;pointer-events:none;cursor:not-allowed}
+@media(max-width:640px){
+  .ship-grid{grid-template-columns:1fr}
+}
 
 /* Review order — 결제 버튼을 창 아래에 고정해 스크롤 없이 보이게 */
 .review-cta{position:sticky;bottom:0;margin:6px -34px -30px;padding:12px 34px 18px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 24px -18px rgba(0,0,0,.35)}
