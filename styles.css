@@ -70,6 +70,11 @@ section{padding:56px 0}
 .js .view.on{display:block}
 
 /* ───────────── 3. NOTICE & HEADER ───────────── */
+/* Holiday ribbon — Christmas & year-end gifts (2026-12) */
+.holiday{background:var(--ink);color:#f3ede2;text-align:center;padding:10px 20px;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;line-height:1.7}
+.holiday p{margin:0}
+.holiday b{color:#e6c98c;font-weight:600;letter-spacing:.15em}
+.holiday .dot{color:#8d94a8;margin:0 9px}
 .notice{background:var(--soft);font-size:14px;text-align:center;padding:8px 20px;color:var(--muted)}
 .notice b{color:var(--seal);font-weight:500}
 header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:40}
@@ -892,6 +897,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
   .pv-controls{gap:10px}
 }
 @media(max-width:899px){
+  .holiday{padding:8px 14px;font-size:10px;letter-spacing:.06em;line-height:1.6}
+  .holiday .dot{margin:0 5px}
   .hero-facts{grid-template-columns:1fr 1fr;margin-top:9px}
   .hero-facts span{padding:7px 12px;font-size:10.5px;letter-spacing:.08em;line-height:1.5;text-align:left}
   .hero-facts span:nth-child(odd){border-left:0;padding-left:0;padding-right:12px}
