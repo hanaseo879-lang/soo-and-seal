@@ -619,6 +619,26 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .track-ship{display:inline-flex;margin-top:12px}
 .tones{color:var(--muted);font-size:13px}
 
+/* ───────────── 9-B. CONTACT FORM ───────────── */
+.inq-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;margin-top:24px;align-items:start}
+.inquiry-form{display:grid;gap:16px;position:relative;max-width:560px}
+.inquiry-form .fld textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:150px;width:100%;resize:vertical;line-height:1.55}
+.inquiry-form .fld textarea:focus{border-color:var(--ink);outline:none}
+.inquiry-form .fld textarea::placeholder{color:var(--muted)}
+.inquiry-form .btn{justify-self:start;margin-top:4px;min-width:180px}
+.inq-opt{text-transform:none;letter-spacing:0;font-size:12px;color:var(--muted)}
+.inq-hp{position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden}
+.inq-note{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+.inq-out:empty{display:none}
+.inq-out p{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.55;margin:0}
+.inq-out p.ok{border-color:rgba(31,107,63,.35);background:rgba(31,107,63,.05)}
+.inq-out p.bad{border-color:rgba(184,48,42,.35);background:rgba(184,48,42,.04)}
+.inq-side{display:grid;gap:14px}
+.inq-side-card{border:1.5px solid var(--line);border-radius:12px;padding:18px}
+.inq-side-card .tt{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.inq-side-card p{font-size:14px;color:var(--muted);line-height:1.6;margin:6px 0 0}
+@media(max-width:820px){.inq-grid{grid-template-columns:1fr;gap:26px}.inquiry-form{max-width:none}}
+
 /* ───────────── 10. TOAST / MOBILE BAR ───────────── */
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:150;background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:min(92vw,520px);text-align:center;line-height:1.45}
 .toast.is-on{opacity:1;transform:translate(-50%,0)}

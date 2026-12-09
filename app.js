@@ -23,9 +23,14 @@
 const CONFIG = {
   brand: {
     name: 'SOO & SEAL',
-    email: 'hello@sooandseal.com',
     city: 'Seoul, Korea',
     since: '2026'
+  },
+  /* 문의는 메일 주소를 노출하지 않고 사이트 안 폼으로 받는다(2026-12-09).
+     폼 → 자동화 서버(/api/inquiry) → 운영자 사서함 + 고객 이메일을 Reply-To 로. */
+  contact: {
+    endpoint: 'https://soo-and-seal-automation-production.up.railway.app/api/inquiry',
+    page: 'https://hanaseo879-lang.github.io/soo-and-seal/#contact'
   },
   payment: {
     /* Gumroad 상품 + 버전(옵션) 직행 설정.
@@ -1289,9 +1294,9 @@ function updateCheckoutUI() {
   const pkg = currentPkg();
   const physical = pkg.id !== 'digital';
   if (!el.payBtn) return;
-  /* Gumroad 주소가 없을 때는 기존 메일 안내 문구를 그대로 둔다. */
-  if ((el.payBtn.getAttribute('href') || '').startsWith('mailto:')) {
-    el.payBtn.textContent = 'Email this selection';
+  /* Gumroad 주소가 없을 때는 문의 폼으로 안내한다. */
+  if ((el.payBtn.getAttribute('href') || '').startsWith('#contact')) {
+    el.payBtn.textContent = 'Ask about this selection';
     el.payBtn.classList.remove('is-disabled');
     if (el.modalTotal) el.modalTotal.textContent = money(pkg.price + (physical ? shipFeeNow() : 0));
     return;
@@ -1552,11 +1557,11 @@ function renderSummary() {
 
   /* payment */
   const url = gumroadURL({ intl: intlNow });
-  if (!url) el.payBtn.textContent = 'Email this selection';
+  if (!url) el.payBtn.textContent = 'Ask about this selection';
   /* 같은 창에서 바로 넘긴다 — 모바일·인앱 브라우저의 새 창 차단에 막히지 않게. */
   el.payBtn.removeAttribute('target');
   el.payBtn.removeAttribute('rel');
-  el.payBtn.setAttribute('href', url || mailtoHref());
+  el.payBtn.setAttribute('href', url || '#contact');
   /* 배송지 폼·배송료·결제 버튼 문구·금액은 한곳(updateCheckoutUI)에서 맞춘다. */
   syncShipForm();
 
@@ -1565,7 +1570,7 @@ function renderSummary() {
     : '';
   el.payNote.innerHTML = url
     ? `Payment is handled by Gumroad. Your order number arrives by email, and you can follow it under <button type="button" class="link" data-track>Track order</button>. A secure photo upload link comes with your receipt if you have not added a photo here.${giftLine}`
-    : `Ordering opens soon. Send us this selection and we will take it from here — <a href="${mailtoHref()}">${esc(CONFIG.brand.email)}</a>. Nothing is charged.`;
+    : `Ordering opens soon. Send us this selection on our <a href="#contact">Contact page</a> and we will take it from here. Nothing is charged.`;
 }
 
 function summaryText() {
@@ -1592,9 +1597,6 @@ function summaryText() {
     lines.push(g.hide ? 'Price hidden on the packing slip' : 'Packing slip shows the price');
   }
   return lines.join('\n');
-}
-function mailtoHref() {
-  return `mailto:${CONFIG.brand.email}?subject=${encodeURIComponent('SOO & SEAL order — ' + (state.name || 'my piece'))}&body=${encodeURIComponent(summaryText())}`;
 }
 function pkgCode(id) {
   return ({ digital:'digital-300dpi', print8:'8x10-print', framed8:'8x10-framed', framed11:'11x14-framed', case:'iphone-case' })[id] || id;
@@ -1726,7 +1728,7 @@ function writeUrl() {
   if (next !== location.pathname + location.search + location.hash) history.replaceState(null, '', next);
 }
 
-const VIEWS = ['portrait','name','saju','studio','faq','privacy'];
+const VIEWS = ['portrait','name','saju','studio','faq','contact','privacy'];
 function showView(v) {
   if (!VIEWS.includes(v)) v = 'portrait';
   $$('.view').forEach(s => s.classList.toggle('on', s.id === v));
@@ -1905,7 +1907,7 @@ function bind() {
   document.addEventListener('contextmenu', e => {
     if (!protectTarget(e)) return;
     e.preventDefault();
-    toast('© SOO & SEAL — this preview is protected. For a clean copy, write to ' + CONFIG.brand.email + '.');
+    toast('© SOO & SEAL — this preview is protected. For a clean copy, send us a note on the Contact page.');
   });
   document.addEventListener('dragstart', e => {
     if (protectTarget(e)) e.preventDefault();
@@ -2081,6 +2083,10 @@ function bind() {
 
   /* track */
   if (el.trackForm) el.trackForm.addEventListener('submit', submitTrack);
+
+  /* contact / inquiry */
+  const inqForm = document.getElementById('inquiryForm');
+  if (inqForm) inqForm.addEventListener('submit', submitInquiry);
 
   /* resize */
   let rz;
@@ -2280,7 +2286,7 @@ function sajuCheckoutURL(key, birthText){
 }
 function sajuOpt(title, price, desc, lead, key, birthText){
   const url = sajuCheckoutURL(key, birthText);
-  const href = url || `mailto:${CONFIG.brand.email}?subject=${encodeURIComponent('Saju reading — ' + title)}`;
+  const href = url || '#contact';
   /* 같은 창에서 바로 넘긴다 — 모바일·인앱 브라우저의 새 창 차단에 막히지 않게. */
   return `<a class="opt" href="${href}"><div><b>${title}${lead?' <small>Most chosen</small>':''}</b><span>${desc}</span></div><p><em>${price}</em><u>${url ? 'Order' : 'Enquire'}</u></p></a>`;
 }
@@ -2326,6 +2332,48 @@ function fmtWhen(v){
 function trackState(html, bad){
   el.trackOut.innerHTML = `<div class="tstate${bad ? ' bad' : ''}">${html}</div>`;
 }
+/* ───────────── CONTACT FORM ───────────── */
+async function submitInquiry(e){
+  e.preventDefault();
+  const out = document.getElementById('inqOut');
+  const btn = document.getElementById('inqSend');
+  const nameEl = document.getElementById('inqName');
+  const mailEl = document.getElementById('inqEmail');
+  const orderEl = document.getElementById('inqOrder');
+  const msgEl = document.getElementById('inqMessage');
+  const hpEl = document.getElementById('inqCompany');
+  if (!out || !btn) return;
+  const name = (nameEl.value || '').trim();
+  const email = (mailEl.value || '').trim();
+  const order = (orderEl.value || '').trim();
+  const message = (msgEl.value || '').trim();
+  const say = (cls, html) => { out.innerHTML = `<p class="${cls}">${html}</p>`; };
+  if (name.length < 2) { say('bad', 'Please enter your name.'); nameEl.focus(); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('bad', 'Please enter a valid email address so we can reply.'); mailEl.focus(); return; }
+  if (message.length < 5) { say('bad', 'Please write a little more so we can help.'); msgEl.focus(); return; }
+  btn.disabled = true;
+  const old = btn.textContent;
+  btn.textContent = 'Sending…';
+  try {
+    const res = await fetch(CONFIG.contact.endpoint, {
+      method: 'POST',
+      mode: 'cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, order_id: order, message, page: 'site contact form', company: hpEl ? hpEl.value : '' })
+    });
+    let data = null;
+    try { data = await res.json(); } catch (_) { data = null; }
+    if (!res.ok || !data || data.ok === false) throw new Error((data && data.error) || 'send failed');
+    say('ok', 'Thank you — your message is on its way. A reply comes to <b>' + esc(email) + '</b>, usually within a day.');
+    e.currentTarget.reset();
+  } catch (err) {
+    say('bad', 'Sorry, your message did not go through. Please try again in a moment — or send it again in an hour if it keeps failing.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = old;
+  }
+}
+
 async function submitTrack(e){
   e.preventDefault();
   const order = (el.trackOrder.value || '').trim();
@@ -2351,13 +2399,13 @@ async function submitTrack(e){
       const msg = raw && raw.length > 16 ? raw : '';
       trackState(`<h4>We couldn’t find that order</h4>
         <p>${msg ? esc(msg) : `No order matches <b>${esc(order)}</b> with that email. Check the order number in your confirmation email — it usually starts with GUM-.`}</p>
-        <p>Placed it in the last hour? The status can take a few minutes to appear. Or write to <a href="mailto:${CONFIG.brand.email}">${CONFIG.brand.email}</a> with your order number.</p>`, true);
+        <p>Placed it in the last hour? The status can take a few minutes to appear. Or send us a note on our <a href="#contact">Contact page</a> with your order number.</p>`, true);
       return;
     }
     renderTrack(data);
   } catch (err) {
     trackState(`<h4>We couldn’t reach the tracking service</h4>
-      <p>Please check your connection and try again in a moment. If it keeps failing, email <a href="mailto:${CONFIG.brand.email}?subject=${encodeURIComponent('Order status — ' + order)}">${CONFIG.brand.email}</a> with your order number and we will answer with the current stage.</p>`, true);
+      <p>Please check your connection and try again in a moment. If it keeps failing, send us a note on our <a href="#contact">Contact page</a> with your order number and we will answer with the current stage.</p>`, true);
   } finally {
     el.trackBtn.disabled = false;
     el.trackBtn.textContent = old;
@@ -2418,12 +2466,6 @@ function init(){
   /* 배송지 — 지난번에 적은 주소를 그대로 이어 쓰고, 국가 드롭박스를 채운다. */
   loadShip();
   fillCountryOptions();
-
-  /* brand contact links */
-  $$('a[href^="mailto:hello@sooandseal.com"]').forEach(a => {
-    a.setAttribute('href', 'mailto:' + CONFIG.brand.email);
-    if (/hello@sooandseal\.com/.test(a.textContent)) a.textContent = CONFIG.brand.email;
-  });
 
   readParams();
 

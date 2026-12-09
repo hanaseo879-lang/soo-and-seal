@@ -43,7 +43,12 @@
       },
       "image": "https://hanaseo879-lang.github.io/soo-and-seal/assets/img/example-hanji.webp",
       "description": "SOO & SEAL is a Seoul art studio making custom Korean royal portraits, personalized Hangul calligraphy, Korean saju birth chart art and custom iPhone cases from your photo.",
-      "email": "hello@sooandseal.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "url": "https://hanaseo879-lang.github.io/soo-and-seal/#contact",
+        "availableLanguage": ["English", "Korean"]
+      },
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Seoul",
@@ -167,7 +172,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500&family=East+Sea+Dokdo&family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Yeon+Sung&family=Gugi&family=Gaegu&family=Song+Myung&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261209c">
+<link rel="stylesheet" href="styles.css?v=20261209d">
 <script>document.documentElement.className="js"</script>
 </head>
 <body>
@@ -182,6 +187,7 @@
       <a href="#name">Name</a>
       <a href="#saju">Saju</a>
       <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
       <a href="#" class="nav-track" data-track>Track order</a>
     </nav>
   </div>
@@ -645,8 +651,57 @@
       <details><summary>Which countries can't you ship to?</summary><p>Physical items can't be shipped to South Korea, Japan or Singapore. Phone cases also can't be shipped to Hong Kong or Taiwan. Digital files are available worldwide.</p></details>
       <details><summary>How long does delivery take?</summary><p>Digital files arrive by email in 3–5 business days. Physical pieces are printed and framed in 5–7 business days, then shipped with tracking — about 7–20 days depending on your region.</p></details>
       <details><summary>How do I enter my shipping address?</summary><p>At checkout you choose your country from the list, then enter your address. Please check the country before you pay, because the shipping fee and delivery options depend on it.</p></details>
-      <details><summary>What happens to my photo?</summary><p>Your photo is used only to make your artwork and is never published on this website. It is deleted from our servers automatically within 7 days after your piece ships, or right away if you ask us at hello@sooandseal.com. For children, please upload only with a parent or guardian's consent. See our <a href="#privacy">Privacy Policy</a>.</p></details>
+      <details><summary>What happens to my photo?</summary><p>Your photo is used only to make your artwork and is never published on this website. It is deleted from our servers automatically within 7 days after your piece ships, or right away if you ask us on our <a href="#contact">Contact page</a>. For children, please upload only with a parent or guardian's consent. See our <a href="#privacy">Privacy Policy</a>.</p></details>
       <details><summary>Can I get a refund?</summary><p>Each piece is made just for you, so orders are final once production begins. If a print arrives damaged, we remake it.</p></details>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CONTACT ═══════════════ -->
+  <section class="view" id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="lead">A question about a piece, your order, or a custom request? Send a note below — a person answers by email, usually within a day.</p>
+      <div class="inq-grid">
+        <form id="inquiryForm" class="inquiry-form" novalidate>
+          <div class="fld">
+            <label for="inqName">Your name</label>
+            <input id="inqName" name="name" type="text" autocomplete="name" placeholder="Emma Carter" maxlength="80" required>
+          </div>
+          <div class="fld">
+            <label for="inqEmail">Email for our reply</label>
+            <input id="inqEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="160" required>
+          </div>
+          <div class="fld">
+            <label for="inqOrder">Order number <span class="inq-opt">(optional)</span></label>
+            <input id="inqOrder" name="order_id" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="GUM-1042" maxlength="60">
+          </div>
+          <div class="fld">
+            <label for="inqMessage">Message</label>
+            <textarea id="inqMessage" name="message" rows="6" maxlength="4000" placeholder="Tell us what you need — a piece, your order, a gift, anything." required></textarea>
+          </div>
+          <div class="inq-hp" aria-hidden="true">
+            <label for="inqCompany">Company</label>
+            <input id="inqCompany" name="company" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn main" type="submit" id="inqSend">Send message</button>
+          <p class="inq-note">Your email is used only to answer you. We do not send marketing mail.</p>
+          <div class="inq-out" id="inqOut" role="status" aria-live="polite"></div>
+        </form>
+        <aside class="inq-side">
+          <div class="inq-side-card">
+            <span class="tt">Order questions</span>
+            <p>Include your order number (it starts with <b>GUM-</b>) and the email you used at checkout — we can answer faster.</p>
+          </div>
+          <div class="inq-side-card">
+            <span class="tt">Custom &amp; bulk</span>
+            <p>Weddings, family portraits, corporate gifts — tell us the date you need it and how many pieces.</p>
+          </div>
+          <div class="inq-side-card">
+            <span class="tt">Your photo</span>
+            <p>Ask us to delete a photo you uploaded and we remove it right away — no need to explain why.</p>
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
 
@@ -657,13 +712,13 @@
       <p class="lead">Short and specific — how we treat the photograph you send us.</p>
       <h3>Your photo</h3>
       <p>We use the photograph you upload <b>only to make your portrait or calligraphy</b>. It is never used for advertising, never sold, and never shown on this website.</p>
-      <p>Original photos are <b>deleted from our servers automatically within 7 days</b> after your piece ships. Ask us to delete yours sooner at <a href="mailto:hello@sooandseal.com">hello@sooandseal.com</a> and we remove it right away.</p>
+      <p>Original photos are <b>deleted from our servers automatically within 7 days</b> after your piece ships. Ask us to delete yours sooner on our <a href="#contact">Contact page</a> and we remove it right away.</p>
       <h3>Children</h3>
       <p>If you order a portrait of a child or baby, you must be the <b>parent or legal guardian</b>, or have their permission. We ask you to confirm this before the photo is uploaded, and the same 7-day deletion applies.</p>
       <h3>What we keep</h3>
       <p>Order details — name, shipping address, email, and the artwork we made for you — are kept to fulfil your order and meet tax rules. We do not send marketing mail unless you ask for it.</p>
       <h3>Questions</h3>
-      <p>Write to <a href="mailto:hello@sooandseal.com">hello@sooandseal.com</a> — a person answers, usually within a day.</p>
+      <p>Use the <a href="#contact">Contact page</a> — a person answers by email, usually within a day.</p>
       <p class="lead" style="font-size:13px;opacity:.7">Last updated: 5 December 2026</p>
     </div>
   </section>
@@ -687,8 +742,8 @@
         <span>Help</span>
         <a href="#faq">FAQ</a>
         <a href="#" data-track>Track order</a>
+        <a href="#contact">Contact</a>
         <a href="#privacy">Privacy Policy</a>
-        <a href="mailto:hello@sooandseal.com">hello@sooandseal.com</a>
       </nav>
       <div class="foot-col">
         <span>Atelier</span>
@@ -828,6 +883,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261209c"></script>
+<script src="app.js?v=20261209d"></script>
 </body>
 </html>
