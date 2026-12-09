@@ -233,11 +233,13 @@ const CATS = [
   { id: 'girls',  name: 'Girls' },
   { id: 'couple', name: 'Couple & family' },
   { id: 'dog',    name: 'Dogs' },
-  { id: 'cat',    name: 'Cats' }
+  { id: 'cat',    name: 'Cats' },
+  { id: 'xmas',   name: 'Christmas' }
 ];
 
-/* 초상화 68점 — 한 점은 정확히 한 분류에만 들어간다.
-   Men 12 · Women 17 · Boys 7 · Girls 9 · Couple & family 4 · Dogs 12 · Cats 7 = 68 */
+/* 초상화 목록 — 한 점은 기본 분류(cat) 하나를 갖고, 계절·기획 분류는 tags 로 더 붙는다.
+   기본: Men 12 · Women 17 · Boys 7 · Girls 9 · Couple & family 4 · Dogs 12 · Cats 7 = 68
+   기획: Christmas 3 (개는 Dogs, 여성은 Women, 고양이는 Cats 에서도 보인다) */
 const CHARACTERS = [
   { id:'king',              cat:'men',    name:'King',                ko:'왕',            art:'art-01-king',              alt:'King in a red dragon robe and royal hat', tone:'light' },
   { id:'artist-scholar',    cat:'men',    name:'Artist scholar',      ko:'묵화 선비',     art:'art-53-artist-scholar',    alt:'Scholar painting an orchid with an ink brush', tone:'light' },
@@ -312,7 +314,12 @@ const CHARACTERS = [
   { id:'blossom-noble-cat', cat:'cat',    name:'Blossom noble cat',   ko:'화관 반려묘',   art:'art-62-blossom-noble-cat', alt:'Fluffy cat in a blossom crown and pink hanbok', tone:'light' },
   { id:'plum-blossom-folk-cat', cat:'cat',name:'Plum blossom folk cat', ko:'매화 까치 민화묘', art:'art-72-plum-blossom-folk-cat', alt:'Black and white cat under blossoming plum branches with a magpie', tone:'light' },
   { id:'chaekgado-white-cat', cat:'cat',  name:'Chaekgado white cat', ko:'책가도 백묘',   art:'art-73-chaekgado-white-cat', alt:'White cat in a bookcase still life painting', tone:'light' },
-  { id:'chaekgado-ginger-tabby', cat:'cat', name:'Chaekgado ginger tabby', ko:'책가도 치즈묘', art:'art-74-chaekgado-ginger-tabby', alt:'Ginger tabby cat in a bookcase still life painting', tone:'light' }
+  { id:'chaekgado-ginger-tabby', cat:'cat', name:'Chaekgado ginger tabby', ko:'책가도 치즈묘', art:'art-74-chaekgado-ginger-tabby', alt:'Ginger tabby cat in a bookcase still life painting', tone:'light' },
+
+  /* ── Christmas edition (2026-12-09) — 겨울 기획. 기본 분류(Dogs·Women·Cats)에서도 보인다. ── */
+  { id:'xmas-dog',   cat:'dog',   tags:['xmas'], name:'Christmas shiba',  ko:'크리스마스 시바',    art:'art-83-xmas-dog',   alt:'Shiba inu in a red dragon robe and black royal hat with Santa trim beside a Christmas tree', tone:'dark' },
+  { id:'xmas-queen', cat:'women', tags:['xmas'], name:'Christmas queen',  ko:'크리스마스 중전',    art:'art-84-xmas-queen', alt:'Queen in a red and gold phoenix robe with white fur trim beside a Christmas tree', tone:'dark' },
+  { id:'xmas-cat',   cat:'cat',   tags:['xmas'], name:'Christmas cat',    ko:'크리스마스 고양이',  art:'art-85-xmas-cat',   alt:'Long-haired ginger cat in a red quilted robe with a pearl bow beside a Christmas tree', tone:'dark' }
 ];
 
 const BRUSHES = [
@@ -724,6 +731,7 @@ const ART_LUM = {
   'art-78-birthday-maltese':[0.41,0.39], 'art-79-birthday-retriever':[0.4,0.34],
   'art-80-saekdong-shiba':[0.43,0.3], 'art-81-rice-cake-poodle':[0.31,0.33],
   'art-82-lotus-lantern-corgi':[0.39,0.35],
+  'art-83-xmas-dog':[0.36,0.3], 'art-84-xmas-queen':[0.3,0.28], 'art-85-xmas-cat':[0.34,0.3],
 };
 const nameTone = (place) => {
   const m = ART_LUM[currentChar().art];
@@ -748,7 +756,7 @@ const currentNameColor = () => NAME_COLORS.find(c => c.id === state.nameColor) |
 /* 미리보기 요소에 붙일 이름 글씨색 속성 — auto 는 기존 휘도 판정(data-tone)을 그대로 쓴다. */
 const ncolorAttr = () => ` data-ncolor="${state.nameColor || 'auto'}"`;
 const sealSrc = id => `assets/img/seal-${id}.png`;
-const charactersFor = cat => CHARACTERS.filter(c => cat === 'all' || c.cat === cat);
+const charactersFor = cat => CHARACTERS.filter(c => cat === 'all' || c.cat === cat || (c.tags || []).includes(cat));
 const countCat = cat => charactersFor(cat).length;
 
 const el = {};
@@ -774,7 +782,7 @@ function chipHTML(cat, count, pressed) {
 }
 
 function renderFilters() {
-  /* 68점 전체 기준 분류 (Men 12 · Women 17 · Boys 7 · Girls 9 · Couple 4 · Dogs 12 · Cats 7) */
+  /* 전체 분류 수 (Men 12 · Women 17 · Boys 7 · Girls 9 · Couple 4 · Dogs 12 · Cats 7 · Christmas 3) */
   if (el.pvChips) el.pvChips.innerHTML = CATS.map(c => chipHTML(c, countCat(c.id), state.cat === c.id)).join('');
   if (el.stChips) el.stChips.innerHTML = CATS.map(c => chipHTML(c, countCat(c.id), state.cat === c.id)).join('');
   if (el.pvCatCount) el.pvCatCount.textContent = `${CHARACTERS.length} portraits`;
@@ -790,7 +798,7 @@ function stripHTML(c) {
   </button>`;
 }
 function renderPortraitStrip() {
-  const list = CHARACTERS.filter(c => state.cat === 'all' || c.cat === state.cat);
+  const list = charactersFor(state.cat);
   $('#pvStrip').innerHTML = list.map(stripHTML).join('');
   syncRailArrows();
 }
