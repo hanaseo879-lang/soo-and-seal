@@ -1327,7 +1327,8 @@ function updateCheckoutUI() {
         : fee > 0
           ? `${money(total)} — ${money(pkg.price)} + ${money(fee)} shipping to ${esc(countryName(ship.country))}.`
           : `${money(pkg.price)}, free shipping to ${esc(countryName(ship.country))}.`;
-    el.rvCheckout.innerHTML = entry && entry.optionName
+    /* 배송 불가 국가에서는 결제로 넘어가지 않으므로 안내 문단을 비운다. */
+    el.rvCheckout.innerHTML = entry && entry.optionName && !blocked
       ? `Gumroad checkout opens with <b>${esc(entry.optionName)}</b> already chosen — ${tail} Your address is saved here, so Gumroad will not ask for it again.`
       : '';
   }
