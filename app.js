@@ -1317,6 +1317,21 @@ function updateCheckoutUI() {
   else el.payBtn.removeAttribute('aria-disabled');
   if (el.modalTotal) el.modalTotal.textContent = money(total);
 
+  refreshShipmentRows();
+  if (el.rvCheckout) {
+    const entry = gumroadEntry(!blocked && fee > 0);
+    const tail = !physical
+      ? `${money(pkg.price)}, digital files by email.`
+      : blocked
+        ? 'this country is not available for physical items.'
+        : fee > 0
+          ? `${money(total)} — ${money(pkg.price)} + ${money(fee)} shipping to ${esc(countryName(ship.country))}.`
+          : `${money(pkg.price)}, free shipping to ${esc(countryName(ship.country))}.`;
+    el.rvCheckout.innerHTML = entry && entry.optionName
+      ? `Gumroad checkout opens with <b>${esc(entry.optionName)}</b> already chosen — ${tail} Your address is saved here, so Gumroad will not ask for it again.`
+      : '';
+  }
+
   if (el.shipNotice) {
     if (!physical) {
       el.shipNotice.textContent = '';
@@ -1331,6 +1346,33 @@ function updateCheckoutUI() {
       el.shipNotice.textContent = `Free shipping to ${countryName(ship.country)}.`;
     }
   }
+}
+
+/* 요약의 Shipping·At checkout 행만 새로 쓴다 — 배송료가 바뀔 때마다 호출. */
+function refreshShipmentRows() {
+  const dl = el.summaryList;
+  if (!dl) return;
+  Array.from(dl.querySelectorAll('dt')).forEach(dt => {
+    const label = dt.textContent.trim();
+    if (label === 'Shipping' || label === 'At checkout') {
+      const row = dt.parentElement;
+      if (row) row.remove();
+    }
+  });
+  const pkg = currentPkg();
+  if (pkg.id === 'digital') return;
+  const intl = !shipBlockedFor(pkg.id) && shipFeeNow() > 0;
+  const entry = gumroadEntry(intl);
+  const rows = [];
+  if (shipBlockedFor(pkg.id)) {
+    rows.push(['Shipping', `<b>Not available to ${esc(countryName(ship.country))}</b> <em>digital files only</em>`]);
+  } else if (intl) {
+    rows.push(['Shipping', `+${money(shipFeeNow())} to ${esc(countryName(ship.country))} <em>added automatically</em>`]);
+  } else {
+    rows.push(['Shipping', `Free to ${esc(countryName(ship.country))} <em>included</em>`]);
+  }
+  if (entry && entry.optionName) rows.push(['At checkout', `${esc(entry.optionName)} <em>Already selected for you</em>`]);
+  dl.insertAdjacentHTML('beforeend', rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join(''));
 }
 
 /* 결제 전 주소 검증 — 서버와 같은 규칙(6칸 필수, US/CA/AU 는 주/도 필수). */
@@ -1516,16 +1558,7 @@ function renderSummary() {
   el.payBtn.setAttribute('href', url || mailtoHref());
   /* 배송지 폼·배송료·결제 버튼 문구·금액은 한곳(updateCheckoutUI)에서 맞춘다. */
   syncShipForm();
-  if (el.rvCheckout) {
-    const tail = pkg.id === 'digital'
-      ? `${money(pkg.price)}, digital files by email.`
-      : intlNow
-        ? `${money(pkg.price + shipFeeNow())} — ${money(pkg.price)} + ${money(shipFeeNow())} shipping to ${esc(countryName(ship.country))}.`
-        : `${money(pkg.price)}, free shipping to ${esc(countryName(ship.country))}.`;
-    el.rvCheckout.innerHTML = url && entry && entry.optionName
-      ? `Gumroad checkout opens with <b>${esc(entry.optionName)}</b> already chosen — ${tail} Your address is saved here, so Gumroad will not ask for it again.`
-      : '';
-  }
+
   const giftLine = state.giftTo.on
     ? ` It ships as a gift to ${esc(state.giftTo.name || 'your recipient')} — use their address as the delivery address at checkout; no price goes on the packing slip.`
     : '';
