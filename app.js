@@ -2033,7 +2033,8 @@ function bind() {
   if (el.shipCountry) el.shipCountry.addEventListener('change', () => {
     ship.country = el.shipCountry.value;
     if (!STATE_LISTS[ship.country]) ship.state = '';
-    saveShip(); syncShipForm();
+    saveShip();
+    renderSummary();            // 요약의 Shipping 행·At checkout 금액까지 함께 갱신
   });
   if (el.shipState) el.shipState.addEventListener('change', () => readShipField('state', el.shipState));
   [[el.shipName, 'name'], [el.shipAddr, 'addr'], [el.shipCity, 'city'],
