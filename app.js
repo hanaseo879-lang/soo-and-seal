@@ -2335,6 +2335,7 @@ function trackState(html, bad){
 /* ───────────── CONTACT FORM ───────────── */
 async function submitInquiry(e){
   e.preventDefault();
+  const form = document.getElementById('inquiryForm') || e.target;
   const out = document.getElementById('inqOut');
   const btn = document.getElementById('inqSend');
   const nameEl = document.getElementById('inqName');
@@ -2365,7 +2366,7 @@ async function submitInquiry(e){
     try { data = await res.json(); } catch (_) { data = null; }
     if (!res.ok || !data || data.ok === false) throw new Error((data && data.error) || 'send failed');
     say('ok', 'Thank you — your message is on its way. A reply comes to <b>' + esc(email) + '</b>, usually within a day.');
-    e.currentTarget.reset();
+    if (form && form.reset) form.reset();
   } catch (err) {
     say('bad', 'Sorry, your message did not go through. Please try again in a moment — or send it again in an hour if it keeps failing.');
   } finally {
