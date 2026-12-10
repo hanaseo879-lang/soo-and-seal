@@ -965,7 +965,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
   .ge{margin-top:22px;padding-top:18px}
   .ge-head h3{font-size:17px}
   .ge-head .lead{font-size:13px}
-  .ge-grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -20px 0;padding:0 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .ge-grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:12px -20px 0;padding:0 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .ge-grid::-webkit-scrollbar{display:none;height:0}
   .ge-item{flex:0 0 78%;scroll-snap-align:start}
   .ge-card:hover,.ge-card:focus-visible{transform:none}
