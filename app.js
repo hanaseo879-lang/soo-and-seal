@@ -1904,12 +1904,22 @@ function setFilter(cat) {
 }
 
 /* 첫 화면 Most loved — 대표작으로 바로 이동·선택 */
+/* 가장 사랑받는 카드 · 선물 연출컷 → 캐릭터 필터 */
+const QUICK_FILTERS = { pet: 'dog', dog: 'dog', royal: 'men', king: 'men', queen: 'women', women: 'women', men: 'men' };
 function startQuick(kind) {
   if (kind === 'name') { location.hash = 'name'; return; }
   state.tab = 'portrait';
-  setFilter(kind === 'pet' ? 'dog' : 'men');
+  /* 폰케이스 연출컷 — 케이스 형식으로 스튜디오를 열어 바로 보여준다 */
+  if (kind === 'case') {
+    state.pkg.portrait = 'case';
+    syncSelections();
+    if (location.hash === '#studio') showView('studio');
+    else location.hash = '#studio';
+    return;
+  }
+  setFilter(QUICK_FILTERS[kind] || 'men');
   const bench = document.querySelector('.pv-workbench');
-  if (bench && window.matchMedia('(max-width:899px)').matches) {
+  if (bench) {
     requestAnimationFrame(() => bench.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
 }

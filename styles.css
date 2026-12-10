@@ -945,6 +945,36 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 }
 .opt-note{margin:2px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
 
+/* ── 선물 연출컷 (Gift edit) — 실제 방·손에 든 모습 3컷 [2026-12-10] ── */
+.ge{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.ge-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:4px 24px}
+.ge-head h3{margin:0;font-size:19px}
+.ge-head .lead{margin:0;font-size:13.5px;max-width:54ch}
+.ge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.ge-item{margin:0;min-width:0}
+.ge-card{display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;border-radius:7px;transition:transform .25s ease}
+.ge-card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:var(--soft);box-shadow:0 6px 20px -14px rgba(24,32,58,.55);transition:box-shadow .25s ease}
+.ge-card:hover,.ge-card:focus-visible{transform:translateY(-2px)}
+.ge-card:hover img,.ge-card:focus-visible img{box-shadow:0 18px 36px -22px rgba(24,32,58,.6)}
+.ge-cap{display:block;margin-top:9px;line-height:1.4}
+.ge-cap b{display:block;font-family:var(--serif);font-weight:700;font-size:15px}
+.ge-cap em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:1px}
+.ge-cap u{display:inline-block;margin-top:5px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--seal);opacity:.8}
+.ge-card:hover .ge-cap u,.ge-card:focus-visible .ge-cap u{opacity:1;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){
+  .ge{margin-top:22px;padding-top:18px}
+  .ge-head h3{font-size:17px}
+  .ge-head .lead{font-size:13px}
+  .ge-grid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -20px 0;padding:0 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .ge-grid::-webkit-scrollbar{display:none;height:0}
+  .ge-item{flex:0 0 78%;scroll-snap-align:start}
+  .ge-card:hover,.ge-card:focus-visible{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .ge-card,.ge-card img{transition:none}
+  .ge-card:hover,.ge-card:focus-visible{transform:none}
+}
+
 /* ── 액자 미리보기 (Portrait 좌측 · Name 좌측) ───────────── */
 .pv-seg{gap:2px}
 .pv-seg button{white-space:nowrap}
