@@ -458,6 +458,10 @@ const NAME_DICT = {
   mary:'메리', mason:'메이슨', mateo:'마테오', matilda:'마틸다', matt:'매트', matteo:'마테오', matthew:'매슈',
   maverick:'매버릭', max:'맥스', maximilian:'막시밀리안', may:'메이', mei:'메이', melissa:'멜리사', mia:'미아',
   michael:'마이클', michelle:'미셸', mick:'믹', miguel:'미겔', mike:'마이크', miles:'마일스', molly:'몰리',
+  /* 2026-12-10 — 같은 이름을 다르게 적어도 같은 한글 (Micle·Micheal 등) */
+  micle:'마이클', micheal:'마이클', mikle:'마이클', mikel:'마이클', mickle:'마이클',
+  mykel:'마이클', maikel:'마이클', mickael:'마이클', mikael:'미카엘',
+  mikey:'미키', maggie:'매기', maddie:'매디', kyle:'카일', kylie:'카일리', kyler:'카일러',
   nancy:'낸시', naomi:'나오미', natalia:'나탈리아', natalie:'내털리', nate:'네이트', nathan:'네이선',
   nicholas:'니컬러스', nick:'닉', nils:'닐스', nina:'니나', noah:'노아', nolan:'놀란', nora:'노라', olaf:'올라프',
   oliver:'올리버', olivia:'올리비아', oscar:'오스카', owen:'오언', parker:'파커', patrick:'패트릭', paula:'파울라',
@@ -493,6 +497,9 @@ const ONSET_JAMO = { G:'ㄱ', K:'ㅋ', N:'ㄴ', D:'ㄷ', T:'ㅌ', R:'ㄹ', L:'�
   S:'ㅅ', Z:'ㅈ', J:'ㅈ', CH:'ㅊ', H:'ㅎ', F:'ㅍ', V:'ㅂ', SH:'ㅅ', ZH:'ㅈ', TH:'ㅅ', DH:'ㄷ', W:'ㅇ', Y:'ㅇ', NG:'ㅇ' };
 const CODA_JAMO = { K:'ㄱ', G:'ㄱ', N:'ㄴ', M:'ㅁ', L:'ㄹ', P:'ㅂ', B:'ㅂ', NG:'ㅇ' };
 const EPEN_VOWEL = { CH:'I', J:'I', SH:'I' };
+/* 어말 `-Cle` 에서 c·g 는 뒤가 l 이라 각각 /k/·/g/ (센 c·g 규칙과 무관). */
+const SIMPLE_CONS = { b:'B', c:'K', d:'D', f:'F', g:'G', k:'K', l:'L', m:'M', n:'N',
+  p:'P', r:'R', s:'S', t:'T', v:'V', z:'Z' };
 const ON_LIST = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
 const VO_LIST = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
 const CO_LIST = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
@@ -519,6 +526,8 @@ function phonemize(word) {
   const isV = ch => 'aeiou'.includes(ch);
   const at = k => s[k] || '';
   const magic = k => !!at(k + 1) && !isV(at(k + 1)) && at(k + 2) === 'e' && k + 2 === n - 1;
+  /* `i`/`y` + 자음 + `le` 로 끝나는 철자(micle·bible·title·cycle) — /aɪ/ */
+  const longBeforeCle = k => !!at(k + 1) && !isV(at(k + 1)) && at(k + 2) === 'l' && at(k + 3) === 'e' && k + 3 === n - 1;
   while (i < n) {
     const rest = s.slice(i), c = s[i];
     if (i === n - 1 && c === 'e' && n > 2) { i++; continue; }
@@ -540,6 +549,11 @@ function phonemize(word) {
     if (rest.startsWith('wr') && i === 0) { out.push('R'); i += 2; continue; }
     if (rest.startsWith('mb') && i + 2 === n) { out.push('M'); i += 2; continue; }
     if (rest.startsWith('mn') && i + 2 === n) { out.push('M'); i += 2; continue; }
+    /* 어말 `-Cle` — 자음 + 묵음 e 로 끝나는 l 은 받침이 아니라 '클'·'블'·'틀'
+       (micle→마이클, bible→바이블, title→타이틀). 예전에는 믹르·빕르가 나왔다. */
+    if (at(i + 1) === 'l' && at(i + 2) === 'e' && i + 2 === n - 1 && SIMPLE_CONS[c]) {
+      out.push(SIMPLE_CONS[c], 'EU', 'L'); i += 3; continue;
+    }
     if (rest.startsWith('eau')) { out.push('O'); i += 3; continue; }
     if (rest.startsWith('ee')) { out.push('EE'); i += 2; continue; }
     if (rest.startsWith('ea')) { out.push('EE'); i += 2; continue; }
@@ -572,6 +586,7 @@ function phonemize(word) {
     if (c === 'i') {
       if (at(i + 1) === 'r' && !isV(at(i + 2))) { out.push('ER'); i += 2; continue; }
       if (magic(i)) { out.push('A', 'I'); i++; continue; }
+      if (longBeforeCle(i)) { out.push('A', 'I'); i++; continue; }
       out.push('I'); i++; continue;
     }
     if (c === 'o') {
@@ -588,6 +603,7 @@ function phonemize(word) {
       if (i === 0) out.push('Y');
       else if (i === n - 1) out.push('I');
       else if (isV(at(i + 1))) out.push('Y');
+      else if (longBeforeCle(i)) out.push('A', 'I');
       else out.push('I');
       i++; continue;
     }
