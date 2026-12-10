@@ -1911,8 +1911,15 @@ function startQuick(kind) {
   state.tab = 'portrait';
   /* 폰케이스 연출컷 — 케이스 형식으로 스튜디오를 열어 바로 보여준다 */
   if (kind === 'case') {
-    state.pkg.portrait = 'case';
-    syncSelections();
+    /* 라디오를 실제로 체크해 형식 선택 UI와 상태를 함께 맞춘다 */
+    const radio = document.querySelector('#portraitPkgs input[value="case"]');
+    if (radio) {
+      radio.checked = true;
+      radio.dispatchEvent(new Event('change', { bubbles: true }));
+    } else {
+      state.pkg.portrait = 'case';
+      syncSelections();
+    }
     if (location.hash === '#studio') showView('studio');
     else location.hash = '#studio';
     return;
