@@ -568,6 +568,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .sum-photo .fs{display:block;font-size:12px;color:var(--muted)}
 .sum-sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
 .gift-toggle{display:flex;align-items:flex-start;gap:11px;cursor:pointer;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;margin-top:4px}
+.gift-toggle[hidden]{display:none}
 .gift-toggle:hover{border-color:var(--line-2)}
 .gift-toggle input{position:absolute;opacity:0;width:0;height:0}
 .gt-box{width:18px;height:18px;flex:none;margin-top:2px;border:1.5px solid var(--line-2);border-radius:4px;background:#fff;display:grid;place-items:center}
@@ -582,7 +583,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .gf-row{display:grid;gap:4px}
 .gf-row label{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .gf-row small{font-size:12px;color:var(--muted)}
-.gf-row input,.gift-panel select,.gf-grid input{width:100%;border:1.5px solid var(--line);border-radius:8px;background:#fff;padding:9px 11px;font:inherit;font-size:14px;color:var(--ink)}
+.gf-row input,.gift-panel select,.gf-grid input{width:100%;border:1.5px solid var(--line);border-radius:8px;background:#fff;padding:9px 11px;font:inherit;font-size:16px;color:var(--ink)}
 .gf-row input:focus,.gift-panel select:focus,.gf-grid input:focus{outline:none;border-color:var(--ink)}
 .gf-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:8px}
 .gift-check{display:flex;align-items:center;gap:8px;font-size:13.5px}
@@ -812,7 +813,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 28px;font-size:14px;color
 .ship-row--wide{grid-column:1/-1}
 .ship-row[hidden]{display:none}
 .ship-row span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.ship-row input,.ship-row select{width:100%;border:1.5px solid var(--line);border-radius:8px;background:#fff;padding:9px 11px;font:inherit;font-size:14px;color:var(--ink);min-height:40px}
+.ship-row input,.ship-row select{width:100%;border:1.5px solid var(--line);border-radius:8px;background:#fff;padding:9px 11px;font:inherit;font-size:16px;color:var(--ink);min-height:40px}
+/* iOS 는 입력 글자가 16px 보다 작으면 화면을 자동으로 확대한다 — 배송지·선물 칸은 16px 고정. */
 .ship-row input:focus,.ship-row select:focus{outline:none;border-color:var(--ink)}
 .ship-notice{margin:9px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .ship-notice.is-fee{color:var(--ink)}

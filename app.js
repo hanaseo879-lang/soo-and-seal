@@ -145,7 +145,8 @@ const CONFIG = {
      · 주소는 서버(/api/checkout-intent)에 ship_id 로 맡기고 URL 에는 ship_id 만 붙인다. */
   shipping: {
     endpoint: 'https://soo-and-seal-automation-production.up.railway.app/api/checkout-intent',
-    fees: { print8: 7, framed8: 10, framed11: 15, case: 5 },
+    /* 사주 액자는 Gumroad 국제판이 +$10 이라 다른 액자(+$15)와 따로 적는다 (2026-12-11 결제창 확인). */
+    fees: { print8: 7, framed8: 10, framed11: 15, 'saju-framed11': 10, case: 5 },
     labels: { print8: '8 × 10 print', framed8: '8 × 10 framed', framed11: '11 × 14 framed', case: 'iPhone case' },
     blocked: ['KR', 'JP', 'SG'],
     caseBlocked: ['KR', 'JP', 'SG', 'HK', 'TW'],
@@ -392,7 +393,18 @@ const FORMATS = [
   { id:'case',     name:'iPhone Tough Case',     price:49, desc:'Dual-layer glossy/matte protective case. Free shipping to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee · Select your iPhone model below', tag:'',
     delivery:'Printed and sealed in 3–5 business days, then tracked shipping (free to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee; 5–10 days worldwide).', ship:'Free to US · CA · UK · EU · AU · NZ' }
 ];
-const PACKAGES = { portrait: FORMATS, calligraphy: FORMATS };
+/* 사주 형식 2종 — 초상화·캘리와 같은 Review order 동선을 타지만 가격과 국제판 금액이 다르다. */
+const SAJU_FORMATS = [
+  { id:'digital',  name:'Digital Saju Reading + Custom Hangul Print', price:19,
+    desc:'Your four pillars, element balance and a personal reading, with your name set in Hangul as a print-ready file.',
+    delivery:'The reading and your Hangul name arrive as print-ready files by email within 3–5 business days.',
+    ship:'Digital delivery · included' },
+  { id:'framed11', name:'Framed Saju & Name Keepsake', price:69,
+    desc:'Your reading, your name in Hangul and a hand-finished seal, framed in walnut and shipped to you.',
+    delivery:'Printed, framed and checked in 3–5 business days, then tracked shipping (free to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee; 5–10 days worldwide).',
+    ship:'11 × 14 framed · free to US · CA · UK · EU · AU · NZ' }
+];
+const PACKAGES = { portrait: FORMATS, calligraphy: FORMATS, saju: SAJU_FORMATS };
 const CASE_MODELS = ['iPhone 18 Pro Max','iPhone 18 Pro','iPhone 17 Pro Max','iPhone 17 Pro','iPhone 17 Air','iPhone 17','iPhone 16 Pro Max','iPhone 16 Pro','iPhone 16','iPhone 15 Pro Max','iPhone 15 Pro','iPhone 15'];
 
 const SIZES = [ { id:'sm', name:'Small', k:.8 }, { id:'md', name:'Medium', k:1 }, { id:'lg', name:'Large', k:1.25 } ];
@@ -742,12 +754,12 @@ const state = {
   gift: '',
   from: '',
   isGift: false,
-  pkg: { portrait: 'framed11', calligraphy: 'digital' },
+  pkg: { portrait: 'framed11', calligraphy: 'digital', saju: 'framed11' },
   caseModel: 'iPhone 16 Pro Max',
   nameSize: 'md',
   pvFrame: 'walnut',
   noName: false,
-  place: { portrait: 'tr', calligraphy: 'center' },
+  place: { portrait: 'tr', calligraphy: 'center', saju: 'center' },
   photo: null,
   photoName: '',
   photoMeta: '',
@@ -994,12 +1006,17 @@ function setHangulText() {
    state.isGift 하나로 'Send as a gift' 체크박스·수령인 입력·스튜디오 배너를 함께 맞춘다. */
 function syncGiftMode() {
   state.giftTo.on = state.isGift;
+  /* 디지털은 '다른 주소로 배송'이 맞지 않는다 — 선물 토글·수령인 주소 칸을 숨긴다. */
+  const digital = !!(PACKAGES[state.tab] && currentPkg().id === 'digital');
   if (el.giftToggle) {
     el.giftToggle.checked = state.isGift;
     const wrap = el.giftToggle.closest('.gift-toggle');
-    if (wrap) wrap.classList.toggle('is-on', state.isGift);
+    if (wrap) {
+      wrap.hidden = digital;
+      wrap.classList.toggle('is-on', state.isGift);
+    }
   }
-  if (el.giftPanel) el.giftPanel.hidden = !state.isGift;
+  if (el.giftPanel) el.giftPanel.hidden = !state.isGift || digital;
   if (el.giftModeBar) el.giftModeBar.hidden = !state.isGift;
   document.body.classList.toggle('is-gift-mode', state.isGift);
 }
@@ -1091,6 +1108,7 @@ function frameStyle() {
   if (id === 'digital') return 'digital';
   if (id === 'print8') return 'print';       /* 액자 없이 종이만 */
   if (id === 'framed8') return 'walnut';     /* 월넛 8×10 */
+  if (state.tab === 'saju') return 'walnut'; /* 사주 키프세이크는 월넛 11×14 고정 */
   if (id === 'case') return 'case';          /* 아이폰 케이스 목업 */
   return 'museum';                            /* 검정 갤러리 프레임 11×14 */
 }
@@ -1308,13 +1326,22 @@ function shipBlockedFor(pkgId) {
   const list = pkgId === 'case' ? CONFIG.shipping.caseBlocked : CONFIG.shipping.blocked;
   return list.includes(ship.country);
 }
-/* 지금 고른 형식·국가의 추가 배송료($). 디지털·차단 국가는 0 으로 두고 따로 판단한다. */
+/* 지금 고른 형식·국가의 추가 배송료($). 디지털·차단 국가는 0 으로 두고 따로 판단한다.
+   배송료·패키지 키 — 사주는 국제판 금액(+$10)이 액자(+$15)와 달라 'saju-framed11' 로 적는다.
+   서버(config.ADDITIONAL_SHIPPING_USD)도 같은 키를 써서 저장되는 배송료·합계가 실제 청구액과 같다. */
+function shipPackageId() {
+  const pkg = currentPkg();
+  return state.tab === 'saju' ? 'saju-' + pkg.id : pkg.id;
+}
+function shipFee() {
+  return CONFIG.shipping.fees[shipPackageId()] || CONFIG.shipping.fees[currentPkg().id] || CONFIG.shipping.fees.framed11;
+}
 function shipFeeNow() {
   const pkg = currentPkg();
   if (pkg.id === 'digital') return 0;
   if (shipBlockedFor(pkg.id)) return 0;
   if (FREE_CODES.has(ship.country)) return 0;
-  return CONFIG.shipping.fees[pkg.id] || CONFIG.shipping.fees.framed11;
+  return shipFee();
 }
 function shipNeedsState() { return CONFIG.shipping.stateCountries.includes(ship.country); }
 
@@ -1410,8 +1437,9 @@ function updateCheckoutUI() {
           ? `${money(total)} — ${money(pkg.price)} + ${money(fee)} shipping to ${esc(countryName(ship.country))}.`
           : `${money(pkg.price)}, free shipping to ${esc(countryName(ship.country))}.`;
     /* 배송 불가 국가에서는 결제로 넘어가지 않으므로 안내 문단을 비운다. */
+    /* 결제창은 실제로 이름·국가만 묻는다(주소는 이 화면에서 받아 서버에 저장한다) — 그대로 적는다. */
     el.rvCheckout.innerHTML = entry && entry.optionName && !blocked
-      ? `Gumroad checkout opens with <b>${esc(entry.optionName)}</b> already chosen — ${tail} Your address is saved here, so Gumroad will not ask for it again.`
+      ? `Gumroad checkout opens with <b>${esc(entry.optionName)}</b> already chosen — ${tail} Your street address is saved here and we ship from Seoul with it. Gumroad only asks for your name and country at checkout, for payment and tax.`
       : '';
   }
 
@@ -1502,7 +1530,7 @@ function checkoutPayload(intl) {
     city: ship.city,
     zip: ship.zip,
     phone: ship.phone,
-    package: pkg.id,
+    package: shipPackageId(),
     package_label: pkg.name,
     product_type: pkg.id === 'case' ? 'case' : state.tab,
     price: pkg.price,
@@ -1554,7 +1582,11 @@ function renderSummary() {
   if (!el.summaryList) return;
   const pkg = currentPkg();
   const rows = [];
-  if (state.tab === 'portrait') {
+  if (state.tab === 'saju') {
+    rows.push(['Commission', 'Saju reading & name keepsake']);
+    rows.push(['Birth', esc(sajuMetaText())]);
+    rows.push(['Reading', 'Four pillars · five elements · day master']);
+  } else if (state.tab === 'portrait') {
     const c = currentChar();
     rows.push(['Commission', 'Korean royal portrait']);
     rows.push(['Character', `${esc(c.name)} <em>${esc(c.ko)}</em>`]);
@@ -1579,7 +1611,9 @@ function renderSummary() {
   if (named) rows.push(['Name size', (SIZES.find(s => s.id === state.nameSize) || SIZES[1]).name]);
   if (named) {
     rows.push(['Name colour', `${esc(currentNameColor().name)} <em>${esc(state.nameColor === 'auto' ? 'follows the artwork' : currentNameColor().ko)}</em>`]);
-    rows.push(['Placement', (PLACEMENTS[state.tab].find(p => p.id === state.place[state.tab]) || PLACEMENTS[state.tab][0]).name]);
+    /* 사주는 이름이 가운데 고정이라 위치 선택이 없다 — 목록이 없는 탭은 건너뛴다. */
+    const places = PLACEMENTS[state.tab];
+    if (places) rows.push(['Placement', (places.find(p => p.id === state.place[state.tab]) || places[0]).name]);
   }
   rows.push(['Gift note', state.gift ? `${esc(state.gift)}${state.from ? ` <em>— ${esc(state.from)}</em>` : ''}` : 'None']);
   if (state.giftTo.on) {
@@ -1600,7 +1634,8 @@ function renderSummary() {
 
   /* 방금 고른 작품과 형식을 창 맨 위에 한 줄로 */
   if (el.reviewPick) el.reviewPick.innerHTML = `<b>${esc(pkg.name)}</b> · ${money(pkg.price)} · ${esc(pkg.ship)}`;
-  if (el.reviewTitle) el.reviewTitle.textContent = state.tab === 'portrait' ? 'Your portrait' : 'Your name piece';
+  if (el.reviewTitle) el.reviewTitle.textContent = state.tab === 'portrait' ? 'Your portrait'
+    : (state.tab === 'saju' ? 'Your saju keepsake' : 'Your name piece');
 
   /* 초상화는 사진이 있어야 제작이 시작된다 — 이 창에서 바로 올릴 수 있게 */
   if (el.rvPhotoRow) {
@@ -1662,7 +1697,7 @@ function summaryText() {
     lines.push(`Brush: ${currentBrush().name} · Ground: ${currentBg().name} · Seal: ${currentSeal().name}`);
   }
   lines.push((!state.noName && String(state.ko || '').trim())
-    ? `Name: ${state.name || '—'} (${state.ko}) · ${state.nameSize} · ${(PLACEMENTS[state.tab].find(p => p.id === state.place[state.tab]) || {}).name || ''} · ${currentNameColor().name} lettering`
+    ? `Name: ${state.name || '—'} (${state.ko}) · ${state.nameSize} · ${((PLACEMENTS[state.tab] || []).find(p => p.id === state.place[state.tab]) || {}).name || ''} · ${currentNameColor().name} lettering`
     : 'Name: None');
   if (state.pkg[state.tab] === 'case') lines.push(`iPhone model: ${state.caseModel}`);
   if (state.gift) lines.push(`Gift note: ${state.gift}${state.from ? ` — ${state.from}` : ''}`);
@@ -1699,7 +1734,7 @@ function gumroadEntry(intl) {
   /* 디지털은 전용 상품으로 — 그 상품에는 버전이 하나뿐이라 option 을 붙이지 않는다. */
   if (pkgId === 'digital' && t.digitalProduct) return { product: t.digitalProduct, option: '', optionName: label };
   const intlOpt = intl && (t.intlVersions || {})[pkgId];
-  const fee = (CONFIG.shipping.fees || {})[pkgId] || 0;
+  const fee = (CONFIG.shipping.fees || {})[state.tab === 'saju' ? 'saju-' + pkgId : pkgId] || 0;
   return {
     product: t.product,
     option: intlOpt || (t.versions || {})[pkgId] || '',
@@ -1728,6 +1763,11 @@ function gumroadURL(opts) {
     u.searchParams.set('name_size', state.nameSize);
     u.searchParams.set('name_color', state.nameColor);
     u.searchParams.set('format', pkgCode(currentPkg().id));
+    /* 사주는 결제창 'Birth date & time (and gender)' 칸을 미리 채운다 — 서버가 이 값으로 원국을 새긴다. */
+    if (state.tab === 'saju') {
+      const f = (CONFIG.payment.gumroad.saju || {}).fields || {};
+      if (f.birth && saju.birthText) u.searchParams.set(f.birth, saju.birthText);
+    }
     if (state.giftTo.on) {
       u.searchParams.set('gift', '1');
       if (state.giftTo.name) u.searchParams.set('gift_to', state.giftTo.name);
@@ -1741,13 +1781,15 @@ function gumroadURL(opts) {
       u.searchParams.set('placement', state.place.portrait);
       u.searchParams.set('seal', currentSeal().id === 'none' ? 'None' : currentSeal().name);
       if (currentSeal().id === 'none') u.searchParams.set('seal_option', 'none');
-    } else {
+    }
+    if (state.tab === 'calligraphy') {
       u.searchParams.set('brush', currentBrush().name);
       u.searchParams.set('ground', currentBg().name);
       u.searchParams.set('placement', state.place.calligraphy);
       u.searchParams.set('seal', currentSeal().id === 'none' ? 'None' : currentSeal().name);
       if (currentSeal().id === 'none') u.searchParams.set('seal_option', 'none');
     }
+    /* 사주는 이름·생년월일만 보낸다 — 붓·바탕·위치는 사주 원본이 따로 정한다. */
     return u.toString();
   } catch (e) { return t.product; }
 }
@@ -1790,6 +1832,8 @@ function queueUrl() {
   urlTimer = setTimeout(writeUrl, 220);
 }
 function writeUrl() {
+  /* 사주는 스튜디오 탭이 아니다 — 주소에 tab=saju 를 남기지 않는다(새로 고치면 초상화로 돌아간다). */
+  if (state.tab !== 'portrait' && state.tab !== 'calligraphy') return;
   const q = new URLSearchParams();
   q.set('tab', state.tab);
   q.set('pkg', state.pkg[state.tab]);
@@ -1963,6 +2007,8 @@ function blockConsent() {
   setTimeout(() => box.classList.remove('is-alert'), 1800);
 }
 
+/* 사주 Review 를 열기 전에 보던 스튜디오 탭 — 창을 닫으면 그 탭으로 되돌린다. */
+let preSajuTab = 'portrait';
 function openReview() {
   if (state.tab === 'portrait' && isChild() && !state.consent) { blockConsent(); return; }
   el.reviewModal.classList.add('is-open');
@@ -1976,6 +2022,11 @@ function closeReview() {
   el.reviewModal.classList.remove('is-open');
   el.reviewModal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  /* 사주에서 열었던 창은 스튜디오 탭 상태를 그대로 돌려놓는다. */
+  if (state.tab === 'saju') {
+    state.tab = PACKAGES[preSajuTab] ? preSajuTab : 'portrait';
+    syncSelections();
+  }
 }
 
 function openTrack(prefill) {
@@ -2014,11 +2065,14 @@ function bind() {
   document.addEventListener('click', e => {
     const opt = e.target.closest('.opts a.opt');
     if (opt) {
-      const tab = opt.closest('.opts').dataset.tab;
-      /* 탭이 없는 .opts duo 는 사주 결제 버튼이다 — 가로채지 말고 Gumroad 로 그대로 보낸다. */
+      /* 일반 형식 카드는 data-tab, 사주 카드는 data-order-tab — 둘 다 Review order 로 간다. */
+      const group = opt.closest('.opts');
+      const tab = group.dataset.tab || group.dataset.orderTab;
       if (!tab) return;
       e.preventDefault();
       if (tab === 'portrait' && isChild() && !state.consent) { blockConsent(); return; }
+      /* 사주에서 열었으면 창을 닫을 때 돌아갈 스튜디오 탭을 기억해 둔다. */
+      if (tab === 'saju' && state.tab !== 'saju') preSajuTab = state.tab;
       state.tab = tab;
       state.pkg[tab] = opt.dataset.pkg;
       syncSelections();
@@ -2348,7 +2402,9 @@ function renderSaju(r, y, m, d, hb, gender, unknown){
     <div><p class="dm"><span>Balance</span></p><p>${bal.text}</p></div></div>`;
 
   const birthText = `${d} ${MO[m-1]} ${y}, ${unknown ? 'birth time unknown' : hourRange(hb) + ' (' + BR[hb] + ' hour)'}, ${gender === 'Prefer not to say' ? 'gender not given' : gender}`;
-  h += '<div><h3>Take your reading further</h3><p class="sub">A written reading of your four pillars, made to sit beside your name or your portrait. Checkout opens with your birth details already filled in.</p><div class="opts duo">';
+  /* Review order 요약·Gumroad 결제창 미리 채움에 쓸 마지막 입력값을 남긴다. */
+  Object.assign(saju, { y, m, d, hb, gender, unknown, birthText });
+  h += '<div><h3>Take your reading further</h3><p class="sub">A written reading of your four pillars, made to sit beside your name or your portrait. Checkout opens with your birth details already filled in.</p><div class="opts duo" data-order-tab="saju">';
   h += sajuOpt('Digital Saju Reading + Custom Hangul Print', '$19', 'Your four pillars, element balance and a personal reading, with your name set in Hangul as a print-ready file.', true, 'digital', birthText);
   h += sajuOpt('Framed Saju & Name Keepsake', '$69', 'Your reading, your name in Hangul and a hand-finished seal, framed in walnut and shipped to you.', false, 'framed11', birthText);
   h += '</div></div>';
@@ -2381,8 +2437,17 @@ function sajuCheckoutURL(key, birthText){
 function sajuOpt(title, price, desc, lead, key, birthText){
   const url = sajuCheckoutURL(key, birthText);
   const href = url || '#contact';
-  /* 같은 창에서 바로 넘긴다 — 모바일·인앱 브라우저의 새 창 차단에 막히지 않게. */
-  return `<a class="opt" href="${href}"><div><b>${title}${lead?' <small>Most chosen</small>':''}</b><span>${desc}</span></div><p><em>${price}</em><u>${url ? 'Order' : 'Enquire'}</u></p></a>`;
+  /* 누르면 Review order — 배송지를 한 번 받고 국가별 배송료를 붙인 뒤 결제창으로 간다.
+     JS 가 없으면 이 href(Gumroad)로 곧장 가고, 같은 창에서 열려 새 창 차단에 막히지 않는다. */
+  return `<a class="opt" href="${href}" data-pkg="${key}"><div><b>${title}${lead?' <small>Most chosen</small>':''}</b><span>${desc}</span></div><p><em>${price}</em><u>${url ? 'Order' : 'Enquire'}</u></p></a>`;
+}
+/* 사주 탭에서 마지막으로 분석한 입력 — Review order 요약과 결제창 미리 채움에 쓴다.  */
+const saju = { y:0, m:0, d:0, hb:0, gender:'', unknown:true, birthText:'' };
+function sajuMetaText(){
+  if (!saju.y) return 'Birth details entered on the Saju tab';
+  return `${saju.d} ${MO[saju.m-1]} ${saju.y} · `
+    + (saju.unknown ? 'hour unknown' : BR[saju.hb] + ' hour, ' + hourRange(saju.hb))
+    + (saju.gender === 'Prefer not to say' ? '' : ` · ${saju.gender}`);
 }
 function analyzeSaju(){
   const inp = document.getElementById('sbDate'), out = document.getElementById('sajuOut');
