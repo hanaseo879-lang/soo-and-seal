@@ -1767,6 +1767,8 @@ function gumroadURL(opts) {
     if (state.tab === 'saju') {
       const f = (CONFIG.payment.gumroad.saju || {}).fields || {};
       if (f.birth && saju.birthText) u.searchParams.set(f.birth, saju.birthText);
+      /* 이 창에서 보여 준 이름 그대로 결제창 'Name for Hangul calligraphy' 칸을 채운다. */
+      if (f.name && named) u.searchParams.set(f.name, state.name || '');
     }
     if (state.giftTo.on) {
       u.searchParams.set('gift', '1');
