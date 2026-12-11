@@ -383,25 +383,25 @@ const PORTRAIT_BGS = [
 /* 형식 4종 — 초상화와 이름 모두 같은 구성·가격을 쓴다. */
 const FORMATS = [
   { id:'digital',  name:'Digital 300 dpi',      price:39, desc:'300 dpi print-ready file, 4:5 and 2:3 crops', tag:'',
-    delivery:'High-resolution files by email within 3–5 business days.', ship:'Digital delivery · included' },
+    delivery:'High-resolution files by email within 24 hours.', ship:'Digital delivery · included' },
   { id:'print8',   name:'8 × 10 fine art print', price:59, desc:'Archival matte museum paper, unframed. Free shipping to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee', tag:'',
-    delivery:'Printed on archival matte paper in 3–5 business days, then tracked shipping (free to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee; 5–10 days worldwide).', ship:'Free to US · CA · UK · EU · AU · NZ' },
+    delivery:'Printed on archival matte paper in 3–5 business days, then tracked shipping (free to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee; 5–10 days worldwide). Orders placed now arrive in early January — a gift for the new year.', ship:'Free to US · CA · UK · EU · AU · NZ' },
   { id:'framed8',  name:'8 × 10 framed',         price:79, desc:'Walnut or black solid wood frame, ready to hang. Free shipping to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee', tag:'',
-    delivery:'Printed, framed and checked in 3–5 business days, then tracked shipping (free to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee; 5–10 days worldwide).', ship:'Free to US · CA · UK · EU · AU · NZ' },
+    delivery:'Printed, framed and checked in 3–5 business days, then tracked shipping (free to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee; 5–10 days worldwide). Orders placed now arrive in early January — a gift for the new year.', ship:'Free to US · CA · UK · EU · AU · NZ' },
   { id:'framed11', name:'11 × 14 framed',        price:99, desc:'Walnut or black gallery frame, ready to hang. Free shipping to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee', tag:'Most gifted',
-    delivery:'Printed, framed and checked in 3–5 business days, then tracked shipping (free to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee; 5–10 days worldwide).', ship:'Free to US · CA · UK · EU · AU · NZ' },
+    delivery:'Printed, framed and checked in 3–5 business days, then tracked shipping (free to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee; 5–10 days worldwide). Orders placed now arrive in early January — a gift for the new year.', ship:'Free to US · CA · UK · EU · AU · NZ' },
   { id:'case',     name:'iPhone Tough Case',     price:49, desc:'Dual-layer glossy/matte protective case. Free shipping to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee · Select your iPhone model below', tag:'',
-    delivery:'Printed and sealed in 3–5 business days, then tracked shipping (free to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee; 5–10 days worldwide).', ship:'Free to US · CA · UK · EU · AU · NZ' }
+    delivery:'Printed and sealed in 3–5 business days, then tracked shipping (free to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee; 5–10 days worldwide). Orders placed now arrive in early January — a gift for the new year.', ship:'Free to US · CA · UK · EU · AU · NZ' }
 ];
 /* 사주 형식 2종 — 초상화·캘리와 같은 Review order 동선을 타지만 가격과 국제판 금액이 다르다. */
 const SAJU_FORMATS = [
   { id:'digital',  name:'Digital Saju Reading + Custom Hangul Print', price:19,
     desc:'Your four pillars, element balance and a personal reading, with your name set in Hangul as a print-ready file.',
-    delivery:'The reading and your Hangul name arrive as print-ready files by email within 3–5 business days.',
+    delivery:'The reading and your Hangul name arrive as print-ready files by email within 24 hours.',
     ship:'Digital delivery · included' },
   { id:'framed11', name:'Framed Saju & Name Keepsake', price:69,
     desc:'Your reading, your name in Hangul and a hand-finished seal, framed in walnut and shipped to you.',
-    delivery:'Printed, framed and checked in 3–5 business days, then tracked shipping (free to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee; 5–10 days worldwide).',
+    delivery:'Printed, framed and checked in 3–5 business days, then tracked shipping (free to the US, Canada, the UK, the EU, Australia & NZ; other countries add a fee; 5–10 days worldwide). Orders placed now arrive in early January — a gift for the new year.',
     ship:'11 × 14 framed · free to US · CA · UK · EU · AU · NZ' }
 ];
 const PACKAGES = { portrait: FORMATS, calligraphy: FORMATS, saju: SAJU_FORMATS };
@@ -1657,7 +1657,7 @@ function renderSummary() {
   }
 
   let delivery = state.tab === 'portrait' && !state.photo
-    ? 'Add your photo above to start the commission. Each piece is hand-finished and printed in 3–5 business days.'
+    ? pkg.delivery + ' Add your photo above to start the commission.'
     : pkg.delivery;
   if (state.giftTo.on) {
     const g = state.giftTo, who = g.name || 'your recipient', digital = pkg.id === 'digital';
