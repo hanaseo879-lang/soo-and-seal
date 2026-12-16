@@ -239,8 +239,8 @@ const CATS = [
 ];
 
 /* 초상화 목록 — 한 점은 기본 분류(cat) 하나를 갖고, 계절·기획 분류는 tags 로 더 붙는다.
-   기본: Men 12 · Women 17 · Boys 7 · Girls 9 · Couple & family 4 · Dogs 12 · Cats 7 = 68
-   기획: Christmas 3 (개는 Dogs, 여성은 Women, 고양이는 Cats 에서도 보인다) */
+   기본: Men 13 · Women 18 · Boys 8 · Girls 10 · Couple & family 4 · Dogs 13 · Cats 8 = 74
+   기획: Christmas 3 (개는 Dogs, 여성은 Women, 고양이는 Cats 에서도 보인다) → All 77 */
 const CHARACTERS = [
   { id:'king',              cat:'men',    name:'King',                ko:'왕',            art:'art-01-king',              alt:'King in a red dragon robe and royal hat', tone:'light' },
   { id:'artist-scholar',    cat:'men',    name:'Artist scholar',      ko:'묵화 선비',     art:'art-53-artist-scholar',    alt:'Scholar painting an orchid with an ink brush', tone:'light' },
@@ -254,6 +254,7 @@ const CHARACTERS = [
   { id:'subway-scholar',    cat:'men',    name:'Subway scholar',      ko:'지하철 선비',   art:'art-25-subway-scholar',    alt:'Scholar standing on the subway', tone:'light' },
   { id:'bike-scholar',      cat:'men',    name:'Bike scholar',        ko:'자전거 선비',   art:'art-30-bike-scholar',      alt:'Scholar riding a bicycle', tone:'light' },
   { id:'bamboo-scholar',    cat:'men',    name:'Bamboo scholar',      ko:'대나무 선비',   art:'art-42-bamboo-scholar',    alt:'Scholar standing among bamboo', tone:'light' },
+  { id:'joyful-nobleman',   cat:'men',    name:'Joyful nobleman',     ko:'활짝 웃는 귀족', art:'art-87-joyful-nobleman',   alt:'Laughing nobleman in a black gat and crimson dragon robe with a jade bead necklace', tone:'light' },
 
   { id:'queen',             cat:'women',  name:'Queen',               ko:'중전',          art:'art-02-queen',             alt:'Queen in a red silk hanbok and royal headdress', tone:'light' },
   { id:'royal-phoenix-queen', cat:'women',name:'Royal phoenix queen', ko:'봉황 대례복 왕비', art:'art-64-royal-phoenix-queen', alt:'Empress in a red phoenix ceremonial robe with a gold crown', tone:'dark' },
@@ -272,6 +273,7 @@ const CHARACTERS = [
   { id:'selfie-princess',   cat:'women',  name:'Selfie princess',     ko:'셀카 옹주',     art:'art-43-selfie-princess',   alt:'Princess taking a selfie with a phone', tone:'light' },
   { id:'headset-princess',  cat:'women',  name:'Headset princess',    ko:'헤드셋 옹주',   art:'art-47-headset-princess',  alt:'Princess listening to music in headphones', tone:'light' },
   { id:'sunglasses-queen',  cat:'women',  name:'Sunglasses queen',    ko:'선글라스 중전', art:'art-45-sunglasses-queen',  alt:'Queen in sunglasses holding a fan', tone:'light' },
+  { id:'sapphire-queen',    cat:'women',  name:'Sapphire queen',      ko:'사파이어 중전', art:'art-86-sapphire-queen',    alt:'Smiling queen in a sapphire-blue embroidered robe with jeweled hairpins', tone:'light' },
 
   { id:'royal-prince',      cat:'boys',   name:'Crown prince',        ko:'세자',          art:'art-child-prince',         alt:'Crown prince portrait', tone:'light' },
   { id:'young-crown-prince',cat:'boys',   name:'Young crown prince',  ko:'어린 세자',     art:'art-38-young-crown-prince',alt:'Young crown prince smiling', tone:'light' },
@@ -280,6 +282,7 @@ const CHARACTERS = [
   { id:'young-scholar',     cat:'boys',   name:'Young scholar',       ko:'꼬마 선비',      art:'art-child-scholar',        alt:'Young scholar portrait', tone:'light' },
   { id:'modern-kid',        cat:'boys',   name:'Modern kid',          ko:'현대 아이',     art:'art-child-modern',         alt:'Kid in modern clothes, portrait', tone:'light' },
   { id:'doljanchi-boy',     cat:'boys',   name:'First birthday boy',  ko:'돌잡이 도령',   art:'art-49-doljanchi-boy',     alt:'Boy at his first birthday table', tone:'light' },
+  { id:'rosy-prince',       cat:'boys',   name:'Rosy prince',         ko:'볼 빨간 꼬마 왕자', art:'art-91-rosy-prince',       alt:'Rosy-cheeked little prince laughing in a navy dragon robe and winged royal cap', tone:'light' },
 
   { id:'royal-princess',    cat:'girls',  name:'Royal princess',      ko:'옹주',          art:'art-child-princess',       alt:'Royal princess portrait', tone:'light' },
   { id:'lavender-blossom-princess', cat:'girls', name:'Lavender blossom princess', ko:'연보라 꽃 옹주', art:'art-65-lavender-blossom-princess', alt:'Girl in a lavender hanbok before a blossom palace', tone:'light' },
@@ -290,6 +293,7 @@ const CHARACTERS = [
   { id:'plum-blossom-girl', cat:'girls',  name:'Plum blossom girl',   ko:'매화 옹주',     art:'art-40-plum-blossom-girl', alt:'Girl under plum blossoms', tone:'light' },
   { id:'flower-fan-girl',   cat:'girls',  name:'Flower fan girl',     ko:'부채 옹주',     art:'art-51-flower-fan-girl',   alt:'Girl in a lavender hanbok holding a flower fan', tone:'light' },
   { id:'doljanchi-girl',    cat:'girls',  name:'First birthday girl', ko:'돌잡이 옹주',   art:'art-50-doljanchi-girl',    alt:'Girl at her first birthday table', tone:'light' },
+  { id:'freckled-princess', cat:'girls',  name:'Freckled princess',   ko:'주근깨 공주',    art:'art-88-freckled-princess', alt:'Freckled princess smiling in a peach silk hanbok before a peony screen', tone:'light' },
 
   { id:'royal-couple',      cat:'couple', name:'Royal couple',        ko:'왕실 부부',     art:'art-21-royal-couple',      alt:'Royal couple portrait', tone:'light' },
   { id:'grand-royal-couple',cat:'couple', name:'Grand royal couple',  ko:'대례복 왕실 부부', art:'art-57-grand-royal-couple', alt:'Royal couple in red and navy ceremonial robes', tone:'dark' },
@@ -308,6 +312,7 @@ const CHARACTERS = [
   { id:'birthday-shiba',    cat:'dog',    name:'Birthday shiba',      ko:'돌상 시바',     art:'art-80-saekdong-shiba',    alt:'Shiba inu in a striped saekdong collar beside a rice cake birthday table', tone:'light' },
   { id:'rice-cake-poodle',  cat:'dog',    name:'Rice cake poodle',    ko:'떡케이크 푸들', art:'art-81-rice-cake-poodle',  alt:'White poodle in a pink hanbok beside a rice cake tower with a candle', tone:'light' },
   { id:'lotus-lantern-corgi', cat:'dog',  name:'Lotus lantern corgi', ko:'연등 웰시코기', art:'art-82-lotus-lantern-corgi', alt:'Corgi in a floral collar under lotus lanterns with a rice cake', tone:'light' },
+  { id:'smiling-samoyed',   cat:'dog',    name:'Smiling samoyed',     ko:'웃는 사모예드 왕', art:'art-89-smiling-samoyed',   alt:'Happy samoyed in a red dragon robe and gold crown before a mountain landscape', tone:'light' },
 
   { id:'pet-cat',           cat:'cat',    name:'Noble cat',           ko:'한복 반려묘',   art:'art-24-pet-cat',           alt:'Noble cat portrait', tone:'light' },
   { id:'pet-tabby',         cat:'cat',    name:'Royal tabby',         ko:'왕실 태비',     art:'art-35-royal-tabby',       alt:'Tabby cat in royal robes', tone:'light' },
@@ -316,6 +321,7 @@ const CHARACTERS = [
   { id:'plum-blossom-folk-cat', cat:'cat',name:'Plum blossom folk cat', ko:'매화 까치 민화묘', art:'art-72-plum-blossom-folk-cat', alt:'Black and white cat under blossoming plum branches with a magpie', tone:'light' },
   { id:'chaekgado-white-cat', cat:'cat',  name:'Chaekgado white cat', ko:'책가도 백묘',   art:'art-73-chaekgado-white-cat', alt:'White cat in a bookcase still life painting', tone:'light' },
   { id:'chaekgado-ginger-tabby', cat:'cat', name:'Chaekgado ginger tabby', ko:'책가도 치즈묘', art:'art-74-chaekgado-ginger-tabby', alt:'Ginger tabby cat in a bookcase still life painting', tone:'light' },
+  { id:'curious-scottish-fold', cat:'cat', name:'Curious Scottish fold', ko:'갸웃한 스코티시 폴드', art:'art-90-curious-scottish-fold', alt:'Scottish fold cat tilting its head in a green dragon robe and black royal hat', tone:'light' },
 
   /* ── Christmas edition (2026-12-09) — 겨울 기획. 기본 분류(Dogs·Women·Cats)에서도 보인다. ── */
   { id:'xmas-dog',   cat:'dog',   tags:['xmas'], name:'Christmas shiba',  ko:'크리스마스 시바',    art:'art-83-xmas-dog',   alt:'Shiba inu in a red dragon robe and black royal hat with Santa trim beside a Christmas tree', tone:'dark' },
@@ -813,6 +819,8 @@ const ART_LUM = {
   'art-80-saekdong-shiba':[0.43,0.3], 'art-81-rice-cake-poodle':[0.31,0.33],
   'art-82-lotus-lantern-corgi':[0.39,0.35],
   'art-83-xmas-dog':[0.36,0.3], 'art-84-xmas-queen':[0.3,0.28], 'art-85-xmas-cat':[0.34,0.3],
+  'art-86-sapphire-queen':[0.41,0.53], 'art-87-joyful-nobleman':[0.41,0.49], 'art-88-freckled-princess':[0.48,0.47],
+  'art-89-smiling-samoyed':[0.43,0.43], 'art-90-curious-scottish-fold':[0.34,0.33], 'art-91-rosy-prince':[0.37,0.32],
 };
 const nameTone = (place) => {
   const m = ART_LUM[currentChar().art];
